@@ -6,6 +6,14 @@
 <title>RAHMAT ESM FAMIL | بازی آنلاین اسم فامیل</title>
 <meta name="description" content="بازی آنلاین اسم فامیل چندنفره: اتاق بسازید، کد را برای دوستان بفرستید و مسابقه بدهید، یا با ربات بازی کنید. رایگان در مرورگر تلفن.">
 <link rel="canonical" href="https://rhmtgldydwrany-eng.github.io/RAHMAT-ESM-FAMIL/">
+<meta name="theme-color" content="#14102e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta property="og:image" content="https://rhmtgldydwrany-eng.github.io/RAHMAT-ESM-FAMIL/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RAHMAT ESM FAMIL | بازی آنلاین اسم فامیل">
 <meta property="og:description" content="بازی آنلاین اسم فامیل چندنفره: اتاق بسازید، کد را برای دوستان بفرستید و مسابقه بدهید، یا با ربات بازی کنید. رایگان در مرورگر تلفن.">
@@ -200,6 +208,34 @@ html,body{overscroll-behavior-y:contain}
 #reactions{bottom:0;background:#171232f2;border-top:1px solid #6a5db0;padding:7px 4px}
 body:has(#reactions:not([hidden])) .screen{padding-bottom:84px}body:has(#phrases:not([hidden])) .screen{padding-bottom:200px}
 body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
+#invite h3{margin-bottom:6px}#invite b{font-size:26px;letter-spacing:3px;direction:ltr;display:inline-block}
+body.invited #home>.panel:not(#invite):not(#rules),body.invited #home>.tiles,body.invited #openList,body.invited #practiceNote,body.invited #nav{display:none}
+
+/* ---------- نسخهٔ ۱۳ ---------- */
+#overlay{flex-direction:column;gap:18px}
+#ovSub{max-width:90vw;white-space:pre-line;text-align:center;font-size:21px;line-height:2;font-weight:bold;color:#fff}
+.screen.on{animation:fadein .25s ease-out}@keyframes fadein{from{opacity:0}}
+button.purple{background:linear-gradient(#9b6bff,#6a35d6);color:#fff}
+#letter{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a3aa0,#1b1345);border:3px solid #ffd36a;color:#ffd36a;font-size:32px;vertical-align:middle;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 6px #ffd36a80}50%{box-shadow:0 0 20px #ffd36a}}
+#time{--p:100;--ring:#2fae57;border:0;background:radial-gradient(closest-side,#fff3dc 0 78%,transparent 80%),conic-gradient(var(--ring) calc(var(--p)*1%),#ffffff30 0);color:#2b1a02}
+#time.low{--ring:#e23b3b;color:#c01919}
+#special{margin:10px 0 0;padding:8px 10px;border-radius:14px;white-space:pre-line;line-height:1.9;font-weight:bold;color:#2b1a02;background:linear-gradient(100deg,#ffd36a 30%,#fff3c4 50%,#ffd36a 70%) 0 0/250% 100%;animation:shine 2.6s linear infinite}
+#special.big{background-image:linear-gradient(100deg,#ff9f43 30%,#ffe9a8 50%,#ff9f43 70%)}
+@keyframes shine{to{background-position:-250% 0}}
+#hostCtl{flex-wrap:nowrap;margin-top:8px}#hostCtl button{flex:1;font-size:14px;padding:6px 4px;margin:0}
+.wrap{position:relative}.wrap input{width:100%}#fields .wrap.hasmic input{padding-left:42px}
+button.mic{position:absolute;left:4px;top:4px;width:36px;min-width:0;height:38px;margin:0;padding:0;font-size:18px;border-radius:10px;background:#f1ddb0;box-shadow:none;color:#2b1a02}
+button.mic.on{background:#e23b3b;animation:beat .8s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.14)}}
+button.mic:disabled{opacity:.35}
+#fields .gold input{border-color:#e8a400;box-shadow:0 0 0 3px #ffd36a}#fields .gold label::after{content:" ⭐×۲";color:#b36b00}
+#welcome{background:#fff3dc;color:#3a2405;border:3px solid #e0a52c;border-radius:16px;padding:8px 12px;font-weight:bold;overflow-wrap:anywhere}
+#admin textarea{width:100%;font:inherit;font-size:16px;border:2px solid #d9b46a;border-radius:12px;padding:8px;background:#fff;color:#2b1a02;margin:6px 0}
+#admin select,#admin input[type=text],#admin input:not([type]){margin:6px 0}
+#aLetters{gap:6px}#aLetters .letter{min-width:40px;font-size:19px;margin:0}
+.adj{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #e6cf9b}.adj span{flex:1;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.adj b{direction:ltr;width:40px}.adj button{width:auto;margin:0;direction:ltr}
+body.day #welcome{color:#3a2405}
+@media(prefers-reduced-motion:reduce){#letter,#special,button.mic.on,.screen.on{animation:none}}
 </style>
 </head>
 <body>
@@ -216,7 +252,7 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
       <rect x="96" y="12" width="128" height="34" rx="17" fill="url(#gold)" stroke="#7a4a00" stroke-width="2"/>
       <text x="160" y="35" text-anchor="middle" font-size="19" font-weight="900" letter-spacing="3" fill="#3a2405" direction="ltr">RAHMAT</text>
       <text x="160" y="94" text-anchor="middle" font-size="47" font-weight="900" fill="url(#gold)" stroke="#4a2a00" stroke-width="6" paint-order="stroke" direction="rtl">اسم فامیل</text>
-      <text x="160" y="119" text-anchor="middle" font-size="12" font-weight="bold" letter-spacing="5" fill="#fff" direction="ltr">ESM FAMIL • V11</text>
+      <text x="160" y="119" text-anchor="middle" font-size="12" font-weight="bold" letter-spacing="5" fill="#fff" direction="ltr">ESM FAMIL • V13</text>
       <g transform="translate(285 118) rotate(40)"><rect x="-7" y="-34" width="14" height="46" rx="2" fill="#ffd36a" stroke="#4a2a00" stroke-width="2"/><path d="M-7 12H7L0 28Z" fill="#f3d3a4" stroke="#4a2a00" stroke-width="2"/><rect x="-7" y="-42" width="14" height="9" rx="3" fill="#ff6b8a" stroke="#4a2a00" stroke-width="2"/></g>
       <g fill="url(#gold)"><path d="M28 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path d="M292 10l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M30 134l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></g>
     </svg>
@@ -226,6 +262,7 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
     <button id="face" class="face" aria-label="انتخاب آواتار"></button>
     <div class="who"><input id="name" maxlength="14" placeholder="نام شما"><div id="rankLine"></div><span class="coins" id="homeCoins"></span><div class="xp"><i id="xpFill"></i></div></div>
   </div>
+  <div id="invite" class="panel" hidden><h3>🎉 شما به بازی دعوت شده‌اید</h3><p>اتاق <b id="inviteCode"></b><br>نام خود را بالا بنویسید و وارد شوید.</p><button id="inviteJoin" class="green">▶️ ورود به بازی</button><button id="inviteNo" class="ghost">نمی‌خواهم، صفحهٔ اصلی</button></div>
   <div id="photoBox" hidden>
     <input type="file" id="photo" accept="image/*" hidden>
     <button id="pickPhoto" class="blue">📷 انتخاب عکس از گالری</button>
@@ -254,9 +291,11 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
   <div id="msg" role="status" aria-live="polite"></div>
   <p id="wins"></p>
   <div class="row"><button id="soundToggle" class="chip">صدا: روشن</button><button id="musicToggle" class="chip"></button><button id="themeToggle" class="chip"></button></div>
+  <button id="adminBtn" class="purple">⚙️ مدیریت بازی</button>
+  <button id="install" class="ghost" hidden>📲 نصب بازی روی تلفن</button>
   <button id="testBtn" class="ghost">🔌 آزمایش اتصال</button><div id="testList"></div>
   <button id="how" class="ghost">راهنمای بازی</button>
-  <div id="rules" class="panel" hidden><h2>روش بازی</h2><p>برای هر دسته واژه‌ای با حرف دور بنویسید. جواب یکتا ۱۰، تکراری ۵ و جواب خالی یا ردشده صفر امتیاز دارد. درستی واژه‌ها را بازیکنان بررسی می‌کنند. در بازی آنلاین سازنده باید صفحه را باز نگه دارد.</p></div>
+  <div id="rules" class="panel" hidden><h2>روش بازی</h2><p>برای هر دسته واژه‌ای با حرف دور بنویسید. جواب یکتا ۱۰، تکراری ۵ و جواب خالی یا ردشده صفر امتیاز دارد. درستی واژه‌ها را بازیکنان بررسی می‌کنند. در بازی آنلاین سازنده باید صفحه را باز نگه دارد.</p><p>⭐ دستهٔ طلایی دو برابر، ⚡ دور برق‌آسا هر جواب ۵ امتیاز بیشتر، 🏆 دور آخر دو برابر. کسی که همه را درست پر کند و «تمام!» بگوید ۵ امتیاز جایزه دارد.</p><p>🎤 کنار هر خانه را بزنید و واژه را بگویید (در کروم؛ صدا برای تبدیل به متن به سرویس مرورگر فرستاده می‌شود).</p></div>
   <p id="practiceNote">ربات و تمرین بدون انترنت کار می‌کنند</p>
 </section>
 
@@ -297,7 +336,34 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
   <button id="boardBack" class="ghost">برگشت</button>
 </section>
 
+<section id="admin" class="screen">
+  <h2>⚙️ مدیریت بازی</h2>
+  <p>این تنظیم‌ها روی همین تلفن می‌ماند و در اتاقی که شما می‌سازید و در تمرین اثر دارد.</p>
+  <div class="panel"><h3>⏱ دور و زمان</h3>
+    <div class="row" style="flex-wrap:nowrap"><select id="aRounds" aria-label="تعداد دور"><option value="3">۳ دور</option><option value="5">۵ دور</option><option value="7">۷ دور</option><option value="10">۱۰ دور</option></select><select id="aSecs" aria-label="زمان هر دور"><option value="30">۳۰ ثانیه</option><option value="45">۴۵ ثانیه</option><option value="60">۶۰ ثانیه</option><option value="90">۹۰ ثانیه</option><option value="120">۱۲۰ ثانیه</option><option value="180">۱۸۰ ثانیه</option></select></div>
+    <label class="check"><input type="checkbox" id="aSpecial"> دورهای ویژه و امتیاز جایزه</label>
+    <label class="check"><input type="checkbox" id="aShuffle"> هر دور فقط ۶ دستهٔ تصادفی</label>
+  </div>
+  <div class="panel"><h3>🗂 دسته‌های خودم</h3>
+    <input id="aCat" maxlength="16" placeholder="مثلاً: فلم، بازیکن، غذای مادر">
+    <button id="aCatAdd" class="green">➕ افزودن دسته</button>
+    <div id="aCatList" class="row"></div>
+  </div>
+  <div class="panel"><h3>📚 واژه‌های خودم</h3>
+    <p>ربات، «کمک» و نشان ✓ از این واژه‌ها استفاده می‌کنند.</p>
+    <select id="aWordCat" aria-label="دسته"></select>
+    <textarea id="aWords" rows="3" placeholder="واژه‌ها را با فاصله یا ویرگول بنویسید"></textarea>
+    <button id="aWordSave" class="blue">ذخیرهٔ واژه‌ها</button>
+  </div>
+  <div class="panel"><h3>🔤 حرف‌های بازی</h3><p>حرف‌های روشن در بازی می‌آیند.</p><div id="aLetters" class="row"></div></div>
+  <div class="panel"><h3>📢 پیام اتاق</h3><input id="aWelcome" maxlength="80" placeholder="مثلاً: خوش آمدید! برنده چای می‌دهد ☕"></div>
+  <button id="aClear" class="ghost">🧹 پاک کردن جدول برترین‌ها</button>
+  <button id="aReset" class="ghost">↺ برگشت به تنظیم اصلی</button>
+  <button id="aBack" class="green">ذخیره و برگشت</button>
+</section>
+
 <section id="lobby" class="screen">
+  <p id="welcome" hidden></p>
   <p>کد اتاق را به دوستان‌تان بفرستید</p>
   <div id="code"></div>
   <button id="share" class="ghost">📤 فرستادن دعوت</button>
@@ -306,10 +372,10 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
     <p>دسته‌ها</p>
     <div id="cats" class="row"></div>
     <div class="row" style="margin-top:10px;flex-wrap:nowrap">
-      <select id="rounds"><option value="3">۳ دور</option><option value="5" selected>۵ دور</option><option value="7">۷ دور</option></select>
-      <select id="secs"><option value="60">۶۰ ثانیه</option><option value="90" selected>۹۰ ثانیه</option><option value="120">۱۲۰ ثانیه</option></select>
+      <select id="rounds"><option value="3">۳ دور</option><option value="5" selected>۵ دور</option><option value="7">۷ دور</option><option value="10">۱۰ دور</option></select>
+      <select id="secs"><option value="30">۳۰ ثانیه</option><option value="45">۴۵ ثانیه</option><option value="60">۶۰ ثانیه</option><option value="90" selected>۹۰ ثانیه</option><option value="120">۱۲۰ ثانیه</option><option value="180">۱۸۰ ثانیه</option></select>
     </div>
-    <p id="selectedCount"></p><div class="row"><button id="allCats" class="chip">همه دسته‌ها</button><button id="defaultCats" class="chip">دسته‌های اصلی</button></div><button id="start" class="green">شروع بازی</button>
+    <button id="adminLobby" class="purple">⚙️ مدیریت بازی</button><p id="selectedCount"></p><div class="row"><button id="allCats" class="chip">همه دسته‌ها</button><button id="defaultCats" class="chip">دسته‌های اصلی</button></div><button id="start" class="green">شروع بازی</button>
   </div>
   <p id="wait">منتظر باشید تا سازندهٔ اتاق بازی را شروع کند…</p>
   <button class="ghost leave">خروج</button>
@@ -319,6 +385,8 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
   <div id="bar"><div>دور <span id="roundNo"></span></div><div>حرف <span id="letter"></span></div><div id="time"></div></div>
   <div id="progress" role="progressbar" aria-label="پیشرفت جواب‌ها" aria-valuemin="0" aria-valuemax="100"><div id="progressFill"></div></div>
   <div id="live"></div>
+  <div id="special" hidden></div>
+  <div id="hostCtl" class="row" hidden><button id="pauseBtn" class="chip">⏸ مکث</button><button id="skipBtn" class="chip">⏭ حرف دیگر</button><button id="plusBtn" class="chip">⏱ +۱۵ ثانیه</button></div>
   <div class="panel"><div id="fields"></div></div>
   <button id="stop" class="green" disabled>تمام! (همه را پر کنید)</button><button id="savePartial" class="ghost">ثبت جواب‌های فعلی</button><button id="resume" class="ghost" hidden>ویرایش جواب‌ها</button>
   <p id="playNote"></p><p id="statusCount"></p>
@@ -332,6 +400,7 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
   <p>جواب نادرست دیدید؟ «قبول نیست» را بزنید. اگر بیشتر بازیکنان رد کنند، امتیاز نمی‌گیرد.</p>
   <div id="table"></div>
   <div id="totals" class="players"></div>
+  <div id="adjust" class="panel" hidden><h3>⚙️ اصلاح امتیاز (فقط سازنده)</h3><div id="adjustList"></div></div>
   <button id="next" class="green"></button>
   <p id="reviewWait">سازندهٔ اتاق دور بعد را شروع می‌کند…</p>
   <button class="ghost leave">خروج</button>
@@ -347,7 +416,7 @@ body:has(#reactions:not([hidden])) #musicFab{bottom:auto;top:6px}
 </section>
 
 <div id="link" hidden>⚠️ ارتباط ضعیف است؛ در حال وصل شدن…</div>
-<div id="overlay" hidden><b></b></div>
+<div id="overlay" hidden><b></b><span id="ovSub"></span></div>
 <div id="reactions" hidden></div>
 
 <script>
@@ -411,6 +480,8 @@ function mqtt(url, topic, onMessage, onDown) {
 /* ---------- وضعیت ---------- */
 const CATS = ['اسم', 'فامیل', 'شهر', 'کشور', 'حیوان', 'میوه', 'غذا', 'رنگ', 'شغل', 'اشیا', 'ماشین', 'پایتخت', 'گل', 'لباس', 'ورزش', 'پرنده', 'نویسنده', 'رودخانه', 'سبزی', 'وسایل خانه', 'خوراکی', 'مکتب'];
 const LETTERS = [...'ابپتجچخدرزسشعفقکگلمنوهی'];
+const ALL_LETTERS = [...'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'];
+const BASE_CATS = CATS.length;
 const AVATARS = ['🦁', '🦊', '🐼', '🐯', '🦉', '🐰', '🐺', '🐸', '🐵', '🐨', '🦄', '🐙', '🦅', '🐬', '🐧', '🦖', '👨', '👩', '🧕', '👳', '👦', '👧', '🥷', '🧙'];
 const COLORS = ['#ffc93c', '#4fd1ff', '#ff6b8a', '#7dff8a', '#c792ff', '#ff9f43', '#ffffff', '#2ee6c5'];
 const MAX = 8;
@@ -422,7 +493,8 @@ let net = null, isHost = false, code = '', myName = '', myAv = AVATARS[0], joine
 let lastHeard = 0, lastSend = 0, lastTick = performance.now(), wonCounted = false, builtRound = '', submitted = false, deadline = 0, stopAsked = false, gone = new Map();
 let historyLog = [], soundOn = true, guestDeadline = 0;
 let myObj = new Set(), chosen = new Set([0, 1, 2, 4, 5, 9]);
-const fresh = () => ({ stopBy: '', ph: 'lobby', game: 0, round: 0, rounds: 5, secs: 90, letter: '', time: 0, cats: [], pl: [], ans: {}, obj: {}, pts: {} });
+const fresh = () => ({ stopBy: '', ph: 'lobby', game: 0, round: 0, rounds: 5, secs: 90, letter: '', time: 0, cats: [], pl: [], ans: {}, obj: {}, pts: {}, deal: 0, len: 90, paused: false, left: 0, special: '', gcat: -1, bonus: {}, adj: {}, fun: true, shuffle: false, pool: [], extra: [], welcome: '' });
+const roundKey = () => S.game + ':' + S.round + ':' + (S.deal || 0);
 let S = fresh(), used = [];
 
 const topicHost = () => `esmfamil/v1/${code}/h`;
@@ -468,11 +540,11 @@ BANK[21] = 'استاد امتحان بکس پنسل پاک‌کن تخته تب�
 const BOT = { id: 'bot', level: { easy: .4, mid: .68, hard: .93 } };
 let botLevel = 'mid', botStopAt = 0;
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const bankWords = (cat, letter) => (BANK[cat] || '').split(' ').filter(w => startsOk(w, letter));
+const bankWords = (cat, letter) => bankAll(cat).filter(w => startsOk(w, letter));
 function botRound() {
   S.ans.bot = S.cats.map(c => { const w = bankWords(c, S.letter); return w.length && Math.random() < BOT.level[botLevel] ? pick(w) : ''; });
   // ربات سخت گاهی زودتر «تمام» می‌گوید
-  botStopAt = botLevel === 'hard' ? Math.round(S.secs * (.2 + Math.random() * .25)) : 0;
+  botStopAt = botLevel === 'hard' ? Math.round(S.len * (.2 + Math.random() * .25)) : 0;
 }
 
 let hints = 3;
@@ -483,7 +555,7 @@ function useHint() {
   list[i].value = pick(bankWords(S.cats[i], S.letter)); if (hints > 0) hints--; else pay(w => w.hints--); checkFields(); showHint();
 }
 function showHint() { $('hint').hidden = !offline; const left = hints + wallet().hints; $('hint').disabled = !left || S.ph !== 'play'; $('hint').textContent = `💡 کمک (${left} تا مانده)`; }
-const known = (cat, word) => (BANK[cat] || '').split(' ').some(w => norm(w) === norm(word));
+const known = (cat, word) => bankAll(cat).some(w => norm(w) === norm(word));
 
 /* ---------- روشن ماندن صفحه ---------- */
 let wake = null, waking = false;
@@ -502,7 +574,8 @@ const INTRO = 3.4;
 let introSteps = [];
 function intro() {
   stopIntro();
-  if (S.time < S.secs - 1) return;              // وسط دور وارد شده‌ایم
+  $('ovSub').textContent = '';
+  if (S.time < S.len - 1) return;              // وسط دور وارد شده‌ایم
   const box = $('overlay'), b = box.querySelector('b'); box.hidden = false;
   const step = (at, text, sound) => introSteps.push(setTimeout(() => {
     b.textContent = text; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; if (sound) sfx(sound);
@@ -510,6 +583,7 @@ function intro() {
   step(0, '۳', 'count'); step(700, '۲', 'count'); step(1400, '۱', 'count');
   for (let i = 0; i < 8; i++) step(2100 + i * 80, pick(LETTERS));
   step(2750, S.letter, 'go');
+  introSteps.push(setTimeout(() => $('ovSub').textContent = specialText(), 1400));
   introSteps.push(setTimeout(stopIntro, INTRO * 1000));
 }
 function stopIntro() { introSteps.forEach(clearTimeout); introSteps = []; $('overlay').hidden = true; }
@@ -630,7 +704,7 @@ async function createRoom() {
     code = String(b + 1) + String(Math.floor(1000 + Math.random() * 9000));
     try { await connect(); } catch (_) { if (s !== session) return; continue; }
     if (s !== session) return;
-    S.pl = [player(myId, myName, myAv, 0, wallet().frame)]; joined = true; say(''); render(); announce(); return;
+    S.pl = [player(myId, myName, myAv, 0, wallet().frame)]; S.welcome = admin().welcome; joined = true; say(''); render(); announce(); return;
   }
   leave('وصل نشد. انترنت را ببینید و دوباره امتحان کنید.');
 }
@@ -648,6 +722,7 @@ function goodbye() {
 function leave(message) {
   goodbye(); if (net) net.close();
   banned = new Set(); try { sessionStorage.removeItem('ef-live'); } catch (_) {}
+  stopVoice(); setExtra(admin().cats);
   stopIntro(); seenPlayers.clear(); pics.clear(); lastPic = 0; letSleep(); publicRoom = false; rxSeen.clear(); $('reactions').hidden = true; session++; net = null; offline = false; historyLog=[]; gone = new Map(); stopAsked = false; $('history').replaceChildren(); lastPhase=''; guestDeadline=0; joined = false; submitted = false; lastKey = ''; code = ''; S = fresh(); used = []; myObj = new Set(); builtRound = ''; wonCounted = false;
   $('create').disabled = $('joinBtn').disabled = false; say(message || ''); show('home'); showWins();
 }
@@ -677,7 +752,7 @@ function fromPlayer(m) {
   if (m.t === 'rx') relayReaction(id, m.e);
   if (m.t === 'pic' && !publicRoom && gotPic(id, m.pic)) sendPic(id);
   if (m.t === 'bye') { removePlayer(id); broadcast(); render(); }
-  if (m.t === 'ans' && m.g === S.game && m.r === S.round && (S.ph === 'play' || S.ph === 'collect') && Array.isArray(m.a)) {
+  if (m.t === 'ans' && m.g === S.game && m.r === S.round && (m.d || 0) === S.deal && (S.ph === 'play' || S.ph === 'collect') && Array.isArray(m.a)) {
     S.ans[id] = S.cats.map((_, i) => clean(m.a[i], 24));
     if (m.stop) tryStop(id);
   }
@@ -695,25 +770,35 @@ function startBot() {
   S.pl.push({ ...player('bot', 'ربات', '🤖', 1), bot: true }); lastKey = ''; render();
 }
 function startGame() {
+  for (const i of chosen) if (i >= CATS.length) chosen.delete(i);
   if (!chosen.size) return;
   historyLog = []; $('history').replaceChildren();
   hints = 3; gone = new Map(); S.game++; S.round = 0;
   S.rounds = Number($('rounds').value); S.secs = Number($('secs').value);
-  S.cats = [...chosen].sort((a, b) => a - b); S.pl.forEach(p => p.score = 0);
+  S.pool = [...chosen].sort((a, b) => a - b); S.pl.forEach(p => p.score = 0);
+  const a = admin(); S.fun = a.special; S.shuffle = a.shuffle; S.extra = a.cats; S.welcome = a.welcome;
+  setAdmin(x => { x.rounds = S.rounds; x.secs = S.secs; });
   nextRound();
 }
-function nextRound() {
-  if (S.round >= S.rounds) { S.ph = 'end'; broadcast(); render(); return; }
-  if (LETTERS.every(l => used.includes(l))) used = [];
-  const pool = LETTERS.filter(l => !used.includes(l));
+function nextRound(redo) {
+  if (!redo && S.round >= S.rounds) { S.ph = 'end'; broadcast(); render(); return; }
+  stopVoice();
+  const letters = admin().letters;
+  if (letters.every(l => used.includes(l))) used = used.filter(l => l === S.letter);
+  let pool = letters.filter(l => !used.includes(l)); if (!pool.length) { used = []; pool = letters; }
   S.letter = pool[Math.floor(Math.random() * pool.length)]; used.push(S.letter);
-  S.round++; S.ph = 'play'; S.time = S.secs; deadline = Date.now() + (S.secs + INTRO) * 1000; stopAsked = false; submitted = false; S.stopBy = ''; S.ans = {}; S.obj = {}; S.pts = {}; myObj = new Set(); botStopAt = 0;
+  if (redo) S.deal++; else { S.round++; S.deal = 0; }
+  S.special = !S.fun || S.rounds < 3 ? '' : S.round === S.rounds ? 'final' : S.round === Math.ceil(S.rounds / 2) ? 'speed' : '';
+  S.cats = S.shuffle && S.pool.length > 6 ? shuffled(S.pool).slice(0, 6).sort((a, b) => a - b) : [...S.pool];
+  S.gcat = S.fun && S.cats.length > 1 ? Math.floor(Math.random() * S.cats.length) : -1;
+  S.len = S.special === 'speed' ? Math.max(20, Math.round(S.secs * .6)) : S.secs;
+  S.ph = 'play'; S.time = S.len; S.paused = false; S.left = 0; deadline = Date.now() + (S.len + INTRO) * 1000; stopAsked = false; submitted = false; S.stopBy = ''; S.ans = {}; S.obj = {}; S.pts = {}; S.bonus = {}; S.adj = {}; myObj = new Set(); botStopAt = 0;
   if (S.pl.some(p => p.bot)) botRound();
   broadcast(); render();
 }
 function tryStop(id) {
   const a = S.ans[id];
-  if (S.ph === 'play' && a && a.every(w => startsOk(w, S.letter)) && S.time > 5) { deadline = Date.now() + 5000; S.time = 5; S.stopBy = id; }
+  if (S.ph === 'play' && !S.paused && a && a.every(w => startsOk(w, S.letter)) && S.time > 5) { deadline = Date.now() + 5000; S.time = 5; S.stopBy = id; }
 }
 function objection(voter, pid, ci, on) {
   if ((!offline && voter === pid) || ci >= S.cats.length || !S.pl.some(p => p.id === pid)) return;
@@ -732,22 +817,25 @@ function score() {
     const good = S.pl.filter(p => { const w = (S.ans[p.id] || [])[ci] || ''; return startsOk(w, S.letter) && !rejected(p.id, ci); });
     for (const p of S.pl) {
       const mine = good.includes(p) ? norm(S.ans[p.id][ci]) : null;
-      (S.pts[p.id] = S.pts[p.id] || [])[ci] = !mine ? 0 : good.filter(q => norm(S.ans[q.id][ci]) === mine).length > 1 ? 5 : 10;
+      (S.pts[p.id] = S.pts[p.id] || [])[ci] = !mine ? 0 : ((good.filter(q => norm(S.ans[q.id][ci]) === mine).length > 1 ? 5 : 10) + (S.special === 'speed' ? 5 : 0)) * (ci === S.gcat ? 2 : 1) * (S.special === 'final' ? 2 : 1);
     }
   });
+  S.bonus = {};
+  const st = S.stopBy;
+  if (S.fun && st && S.cats.length && S.cats.every((_, i) => (S.pts[st] || [])[i] > 0)) S.bonus[st] = 5;
 }
-const roundTotal = id => (S.pts[id] || []).reduce((a, b) => a + b, 0);
+const roundTotal = id => (S.pts[id] || []).reduce((a, b) => a + b, 0) + ((S.bonus || {})[id] || 0) + ((S.adj || {})[id] || 0);
 function commitRound() { if (S.ph !== 'review') return;
   historyLog.push({round:S.round, letter:S.letter, scores:S.pl.map(p=>({name:p.name, points:roundTotal(p.id)}))});
-  S.pl.forEach(p => p.score += roundTotal(p.id)); nextRound(); }
+  S.pl.forEach(p => p.score = Math.max(0, p.score + roundTotal(p.id))); nextRound(); }
 function hostStep(dt, now) {
   const before = S.pl.length;
   S.pl.filter(p => p.id !== myId && !p.bot && now - p.seen > 30000).forEach(p => removePlayer(p.id));
   if (S.pl.length !== before) render();
   if (S.ph === 'play') {
-    S.ans[myId] = readFields(); S.time = Math.min(S.secs, Math.max(0, (deadline - Date.now()) / 1000)); hostProgress();
-    if (botStopAt && S.secs - S.time >= botStopAt && S.ans.bot.every(Boolean) && S.time > 5) { deadline = Date.now() + 5000; S.time = 5; botStopAt = -1; S.stopBy = 'bot'; }
-    if (S.time <= 0) { S.ph = 'collect'; S.time = 3; deadline = Date.now() + 3000; broadcast(); }
+    S.ans[myId] = readFields(); if (!S.paused) S.time = Math.min(S.len, Math.max(0, (deadline - Date.now()) / 1000)); hostProgress();
+    if (!S.paused && botStopAt > 0 && S.len - S.time >= botStopAt && S.ans.bot.every(Boolean) && S.time > 5) { deadline = Date.now() + 5000; S.time = 5; botStopAt = -1; S.stopBy = 'bot'; }
+    if (!S.paused && S.time <= 0) { S.ph = 'collect'; S.time = 3; deadline = Date.now() + 3000; broadcast(); }
     render();
   } else if (S.ph === 'collect') {
     S.ans[myId] = readFields(); S.time = Math.max(0, (deadline - Date.now()) / 1000);
@@ -776,24 +864,29 @@ function fromHost(m) {
   guestDeadline = Date.now() + num(m.time, 600)*1000;
   const pl = m.pl.slice(0, MAX).map(a => ({ id: clean(a[0], 12), name: clean(a[1], 14), av: AVATARS.includes(a[2]) ? a[2] : AVATARS[0], slot: num(a[3], MAX - 1), score: num(a[4], 99999), fr: Object.keys(FRAMES).includes(a[5]) ? a[5] : 'none' }));
   if (!pl.some(p => p.id === myId)) { joined = false; return; }
-  const sameRound = S.game === m.game && S.round === m.round, before = S.ph;
+  const sameRound = S.game === m.game && S.round === m.round && S.deal === (m.deal || 0), before = S.ph;
+  const extra = (Array.isArray(m.extra) ? m.extra : []).slice(0, 8).map(c => clean(c, 16));
+  setExtra(extra);
+  if (!sameRound) stopVoice();
   if (!sameRound) { myObj = new Set(); submitted = false; stopAsked = false; }
   S = { ph: ['lobby', 'play', 'collect', 'review', 'end'].includes(m.ph) ? m.ph : 'lobby',
     game: num(m.game, 1e6), round: num(m.round, 20), rounds: num(m.rounds, 20), secs: num(m.secs, 600),
-    letter: LETTERS.includes(m.letter) ? m.letter : '', stopBy: clean(m.stopBy, 12), time: num(m.time, 600),
+    letter: ALL_LETTERS.includes(m.letter) ? m.letter : '',
+    deal: num(m.deal, 1e4), len: num(m.len, 600) || num(m.secs, 600), paused: !!m.paused, left: 0, special: ['speed', 'final'].includes(m.special) ? m.special : '',
+    gcat: Number.isInteger(m.gcat) && m.gcat >= 0 && m.gcat < CATS.length ? m.gcat : -1, bonus: ints(m.bonus, 0, 5), adj: ints(m.adj, -50, 50), fun: !!m.fun, extra, welcome: clean(m.welcome, 80), stopBy: clean(m.stopBy, 12), time: num(m.time, 600),
     cats: m.cats.slice(0, CATS.length).map(c => num(c, CATS.length - 1)), pl,
     ans: m.ans || {}, obj: m.obj || {}, pts: m.pts || {}, prog: m.prog || {}, pub: !!m.pub };
   joined = true; say(''); render();
   if (before === 'play' && S.ph === 'collect') sendAnswers();
 }
 function sendAnswers(stop) {
-  if (net && !isHost) net.pub(topicPlayers(), { t: 'ans', id: myId, g: S.game, r: S.round, a: readFields(), stop: !!stop });
+  if (net && !isHost) net.pub(topicPlayers(), { t: 'ans', id: myId, g: S.game, r: S.round, d: S.deal, a: readFields(), stop: !!stop });
 }
 
 /* ---------- ساعت ---------- */
 setInterval(() => {
   const now = performance.now(), dt = Math.min(5, (now - lastTick) / 1000); if (now - lastTick > 5000) grace(); lastTick = now;
-  if (joined && !isHost && S.ph === 'play') { const t=Math.max(0,Math.ceil((guestDeadline-Date.now())/1000)); lowTick(t); $('time').textContent=t; $('time').classList.toggle('low',t<=10); }
+  if (joined && !isHost && S.ph === 'play' && !S.paused) { const t=Math.max(0,Math.ceil((guestDeadline-Date.now())/1000)); lowTick(t); setClock(t); }
   if (!code) return;
   sharePhotoWithRoom();
   if (isHost) {
@@ -812,17 +905,20 @@ setInterval(() => {
 
 /* ---------- نمایش ---------- */
 const fields = () => [...document.querySelectorAll('#fields input')];
-const readFields = () => builtRound === S.game + ':' + S.round ? fields().map(i => clean(i.value, 24)) : S.cats.map(() => '');
+const readFields = () => builtRound === roundKey() ? fields().map(i => clean(i.value, 24)) : S.cats.map(() => '');
 function buildFields() {
-  builtRound = S.game + ':' + S.round; liveKey = '';
-  $('fields').replaceChildren(...S.cats.map(c => {
+  stopVoice(); builtRound = roundKey(); liveKey = '';
+  $('fields').replaceChildren(...S.cats.map((c, ci) => {
     const box = el('div'), input = el('input');
     input.setAttribute('aria-label', CATS[c]); input.maxLength = 24; input.autocomplete = 'off'; input.placeholder = S.letter + '…';
     input.oninput = () => { checkFields(); keepTyped(); };
     input.enterKeyHint = 'next';
     input.onkeydown = e => { if (e.key !== 'Enter') return; e.preventDefault(); const all = fields(), next = all[all.indexOf(input) + 1]; if (next) next.focus(); else input.blur(); };
     input.onchange = () => { if (input.value.trim()) sfx(startsOk(input.value, S.letter) ? 'good' : 'bad'); };
-    box.append(el('label', CATS[c]), input); return box;
+    const wrap = el('div', null, 'wrap'); wrap.append(input);
+    if (Speech) { const mic = el('button', '🎤', 'mic'); mic.type = 'button'; mic.setAttribute('aria-label', 'گفتن ' + CATS[c]); mic.onclick = () => { if (document.activeElement) document.activeElement.blur(); listen(input, mic, c); }; wrap.classList.add('hasmic'); wrap.append(mic); }
+    if (ci === S.gcat) box.className = 'gold';
+    box.append(el('label', CATS[c]), wrap); return box;
   }));
   restoreTyped(); $('stop').textContent = 'تمام! (همه را پر کنید)'; submitted = false; scrollTo(0, 0); checkFields();
 }
@@ -835,7 +931,7 @@ function checkFields() {
   const filled = fields().filter(i => startsOk(i.value, S.letter)).length;
   const percent = Math.round(100 * filled / Math.max(1, fields().length));
   $('progressFill').style.width = percent + '%'; $('progress').setAttribute('aria-valuenow', percent);
-  $('stop').disabled = !all || S.ph !== 'play' || submitted;
+  $('stop').disabled = !all || S.ph !== 'play' || submitted || S.paused;
   if (all) $('stop').textContent = 'تمام!';
 }
 const seenPlayers = new Set();
@@ -854,40 +950,47 @@ let lastKey = '', lastPhase = '', audioCtx = null;
 function tone() { if (!soundOn) return; try { const A=window.AudioContext||window.webkitAudioContext; if(!A)return; audioCtx=audioCtx||new A(); if(audioCtx.state==='suspended') audioCtx.resume(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(), t=audioCtx.currentTime; o.type='sine'; o.frequency.value=660; g.gain.setValueAtTime(0.045,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.13); o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+0.14); } catch(_){} }
 function render() {
   if (!joined) return;
+  if (inviteCode) exitInvite();
   keepAwake();
-  const phase=S.game+':'+S.round+':'+S.ph; if(phase!==lastPhase){lastPhase=phase; if(['play','review','end'].includes(S.ph)) tone();
+  const phase=roundKey()+':'+S.ph; if(S.ph!=='play') stopVoice(); if(phase!==lastPhase){lastPhase=phase; if(['play','review','end'].includes(S.ph)) tone();
     lastBeep=-1; if(S.ph==='play') intro(); else stopIntro();
     if(S.ph==='end'){ const r=S.pl.slice().sort((a,b)=>b.score-a.score); record(r); if(r.length && r[0].id===myId) { confetti(); sfx('win'); } }
     onPhase();}
+  if ($('admin').classList.contains('on') && S.ph === 'lobby') { $('reactions').hidden = true; return; }
   $('reactions').hidden = offline || !['lobby','review','end'].includes(S.ph);
   if (S.ph === 'play' || S.ph === 'collect') {
-    if (builtRound !== S.game + ':' + S.round) buildFields();
+    if (builtRound !== roundKey()) buildFields();
     show('play');
     $('roundNo').textContent = `${S.round}/${S.rounds}`; $('letter').textContent = S.letter;
-    const t = S.ph === 'play' ? Math.max(0, Math.ceil(isHost ? S.time : (guestDeadline-Date.now())/1000)) : 0;
-    $('time').textContent = t; $('time').classList.toggle('low', t <= 10);
-    if (S.ph === 'play') lowTick(t);
-    fields().forEach(i => i.disabled = S.ph !== 'play' || submitted);
-    if (S.ph !== 'play') $('stop').disabled = true;
-    $('savePartial').disabled = S.ph !== 'play' || submitted; $('resume').hidden = !submitted || S.ph !== 'play';
+    const t = S.ph === 'play' ? Math.max(0, Math.ceil(isHost || S.paused ? S.time : (guestDeadline-Date.now())/1000)) : 0;
+    setClock(t);
+    if (S.ph === 'play' && !S.paused) lowTick(t);
+    const locked = S.ph !== 'play' || submitted || S.paused;
+    if (locked) stopVoice();
+    fields().forEach(i => i.disabled = locked);
+    document.querySelectorAll('#fields .mic').forEach(b => b.disabled = locked);
+    if (locked) $('stop').disabled = true; else if ($('stop').disabled) checkFields();
+    $('savePartial').disabled = locked;
+    showSpecial(); $('hostCtl').hidden = !isHost || S.ph !== 'play'; $('pauseBtn').textContent = S.paused ? '▶ ادامه' : '⏸ مکث'; $('resume').hidden = !submitted || S.ph !== 'play';
     showHint(); liveBoard(); $('statusCount').textContent = 'بازیکنان: '+S.pl.length+' / ۸';
-    $('playNote').textContent = S.ph === 'collect' ? 'وقت تمام شد! جواب‌ها جمع می‌شود…' : stopNotice() || (submitted ? 'جواب‌ها ثبت شد؛ منتظر پایان دور باشید.' : 'جواب‌ها را با حرف مشخص‌شده بنویسید.');
+    $('playNote').textContent = S.paused ? '⏸ سازنده بازی را مکث کرده است.' : S.ph === 'collect' ? 'وقت تمام شد! جواب‌ها جمع می‌شود…' : stopNotice() || (submitted ? 'جواب‌ها ثبت شد؛ منتظر پایان دور باشید.' : 'جواب‌ها را با حرف مشخص‌شده بنویسید.');
     return;
   }
-  const key = JSON.stringify([pics.size, S.ph, S.game, S.round, S.pl.map(p => [p.id, p.score]), S.ans, S.obj, S.pts]);
+  const key = JSON.stringify([pics.size, S.ph, S.game, S.round, S.pl.map(p => [p.id, p.score]), S.ans, S.obj, S.pts, S.bonus, S.adj, S.welcome]);
   if (key === lastKey && $(S.ph).classList.contains('on')) return;
   lastKey = key; show(S.ph);
   if (S.ph === 'lobby') {
     $('code').textContent = offline ? 'آفلاین' : code; $('share').style.display = offline ? 'none' : ''; chips('lobbyPlayers', false);
     $('selectedCount').textContent = 'دسته‌های انتخاب‌شده: ' + chosen.size;
     $('setup').style.display = isHost ? '' : 'none'; $('wait').style.display = isHost ? 'none' : '';
+    $('welcome').hidden = !S.welcome; $('welcome').textContent = '📢 ' + (S.welcome || '');
   } else if (S.ph === 'review') {
-    $('reviewTitle').textContent = `دور ${S.round} — حرف «${S.letter}»`;
+    $('reviewTitle').textContent = `دور ${S.round} — حرف «${S.letter}»` + (S.special === 'final' ? ' 🏆×۲' : S.special === 'speed' ? ' ⚡' : '');
     document.querySelector('#review > p').textContent = offline ? 'درستی واژه‌ها را بررسی کنید؛ برای حذف امتیاز «قبول نیست» را بزنید. ✓ یعنی واژه در واژه‌نامهٔ بازی است.' : 'جواب نادرست دیدید؟ «قبول نیست» را بزنید. اگر بیشتر بازیکنان رد کنند، امتیاز نمی‌گیرد. ✓ یعنی واژه در واژه‌نامهٔ بازی است.';
     $('table').replaceChildren(...S.cats.map((c, ci) => {
-      const panel = el('div', null, 'panel cat'); panel.append(el('h3', CATS[c]));
+      const panel = el('div', null, 'panel cat'); panel.append(el('h3', CATS[c] + (ci === S.gcat ? ' ⭐×۲' : '')));
       for (const p of S.pl) {
-        const word = clean((S.ans[p.id] || [])[ci], 24), pt = num((S.pts[p.id] || [])[ci], 10), k = p.id + ':' + ci;
+        const word = clean((S.ans[p.id] || [])[ci], 24), pt = num((S.pts[p.id] || [])[ci], 40), k = p.id + ':' + ci;
         const row = el('div', null, 'ans' + (word && !pt ? ' out' : ''));
         row.append((() => { const w = el('span', p.name, 'who'); w.prepend(avEl(p, true)); return w; })(), el('span', word || '—', 'word'));
         if (word && startsOk(word, S.letter) && known(S.cats[ci], word)) row.append(el('span', '✓', 'known'));
@@ -899,7 +1002,9 @@ function render() {
       }
       return panel;
     }));
-    chips('totals', true); showMvp();
+    chips('totals', true); showMvp(); showAdjust();
+    const winners = S.pl.filter(p => (S.bonus || {})[p.id]);
+    if (winners.length) $('table').prepend(el('p', `🎯 جایزهٔ «تمام!»: ${winners.map(p => p.name).join(' و ')} +۵`, 'bonus'));
     $('next').textContent = S.round >= S.rounds ? 'دیدن برنده 🏆' : 'دور بعد';
     $('next').style.display = isHost ? '' : 'none'; $('reviewWait').style.display = isHost ? 'none' : '';
   } else if (S.ph === 'end') {
@@ -997,7 +1102,7 @@ function onPhase() {
   if (S.ph === 'review') {
     const pts = S.pts[myId] || [];
     sfx(roundTotal(myId) > 0 ? 'good' : 'bad');
-    progressStats(s => { s.unique += pts.filter(p => p === 10).length; if (S.cats.length >= 4 && S.cats.every((_, i) => pts[i] > 0)) s.perfect++; if (stopAsked) s.fast++; });
+    progressStats(s => { s.unique += pts.filter((p, i) => p === fullValue(i)).length; if (S.cats.length >= 4 && S.cats.every((_, i) => pts[i] > 0)) s.perfect++; if (stopAsked) s.fast++; });
   }
   if (S.ph === 'end') {
     const me = S.pl.find(p => p.id === myId); if (!me) return;
@@ -1026,7 +1131,7 @@ function showBadges() {
 const filled = id => (S.ans[id] || []).filter(w => startsOk(w, S.letter)).length;
 function hostProgress() {
   S.prog = {};
-  for (const p of S.pl) S.prog[p.id] = p.bot ? Math.min(filled(p.id), Math.floor(filled(p.id) * (S.secs - S.time) / (S.secs * .6))) : filled(p.id);
+  for (const p of S.pl) S.prog[p.id] = p.bot ? Math.min(filled(p.id), Math.floor(filled(p.id) * (S.len - S.time) / (S.len * .6))) : filled(p.id);
 }
 let liveKey = '';
 function liveBoard() {
@@ -1213,6 +1318,7 @@ PRIZES.forEach((p, i) => { const s = el('span'), t = el('em', p); s.style.transf
 /* ---------- دکمهٔ برگشت تلفن ---------- */
 function guardBack() { try { if (!history.state || !history.state.ef) history.pushState({ ef: 1 }, ''); } catch (_) {} }
 addEventListener('popstate', () => {
+  if ($('admin').classList.contains('on')) { closeAdmin(); return guardBack(); }
   if (!joined) return show('home');
   if (confirm('از بازی خارج می‌شوید؟')) leave(''); else guardBack();
 });
@@ -1259,7 +1365,7 @@ function resume() {
   if (!m || !/^\d{5}$/.test(m.code) || !BROKERS[Number(m.code[0]) - 1] || !(Date.now() - m.t < 120000)) return false;
   $('name').value = m.name; if (AVATARS.includes(m.av)) myAv = m.av;
   if (!m.host) { joinRoom(m.code); return true; }
-  begin(); isHost = true; code = m.code; S = m.S; used = m.used; gone = new Map(m.gone); hints = m.hints; publicRoom = m.publicRoom; deadline = m.deadline; historyLog = m.historyLog; stopAsked = m.stopAsked; myObj = new Set(m.myObj); banned = new Set(m.banned);
+  begin(); isHost = true; code = m.code; S = { ...fresh(), ...m.S }; setExtra(S.extra || []); used = m.used; gone = new Map(m.gone); hints = m.hints; publicRoom = m.publicRoom; deadline = m.deadline; historyLog = m.historyLog; stopAsked = m.stopAsked; myObj = new Set(m.myObj); banned = new Set(m.banned);
   S.pl.forEach(p => p.seen = performance.now()); joined = true; snapshot(); render();
   const s = session;
   connect().catch(() => { if (s === session) reconnect(); });
@@ -1274,7 +1380,7 @@ function firstTime(tag) {
   try { sessionStorage.setItem('ef-seen', JSON.stringify(a.concat(k).slice(-80))); } catch (_) {}
   return true;
 }
-const typedKey = () => code + ':' + S.game + ':' + S.round;
+const typedKey = () => code + ':' + roundKey();
 function keepTyped() { if (!offline) try { sessionStorage.setItem('ef-typed', JSON.stringify({ k: typedKey(), a: fields().map(i => i.value) })); } catch (_) {} }
 function restoreTyped() {
   if (offline) return;
@@ -1297,7 +1403,7 @@ let stopSeen = '';
 function stopNotice() {
   const p = S.ph === 'play' && S.stopBy && S.stopBy !== myId && S.pl.find(x => x.id === S.stopBy);
   if (!p) return '';
-  const k = S.game + ':' + S.round;
+  const k = roundKey();
   if (stopSeen !== k) { stopSeen = k; sfx('go'); if (navigator.vibrate) try { navigator.vibrate([200, 100, 200]); } catch (_) {} }
   return `${p.av} ${p.name} گفت تمام! عجله کنید!`;
 }
@@ -1309,17 +1415,199 @@ function kick(p) {
   removePlayer(p.id); gone.delete(p.id); broadcast(); render();
 }
 
+/* ---------- آمدن با لینک دعوت ---------- */
+let inviteCode = '';
+function startInvite(c) {
+  inviteCode = c; $('inviteCode').textContent = c; $('invite').hidden = false; document.body.classList.add('invited'); say('');
+}
+function exitInvite() {
+  inviteCode = ''; $('invite').hidden = true; document.body.classList.remove('invited'); $('join').value = ''; say('');
+  try { history.replaceState(history.state, '', location.pathname); } catch (_) {}
+}
+function acceptInvite() {
+  if (!clean($('name').value, 14)) { say('اول نام خود را بنویسید.'); return $('name').focus(); }
+  joinRoom(inviteCode);
+}
+
+/* ---------- نصب روی تلفن ---------- */
+let installEvent = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('install').hidden = false; });
+addEventListener('appinstalled', () => $('install').hidden = true);
+async function install() { if (!installEvent) return; const e = installEvent; installEvent = null; $('install').hidden = true; e.prompt(); }
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- مدیریت بازی (نسخهٔ ۱۳) ---------- */
+const ROUND_OPTS = [3, 5, 7, 10], SEC_OPTS = [30, 45, 60, 90, 120, 180];
+function admin() {
+  const a = load('ef-admin', {}) || {};
+  const letters = Array.isArray(a.letters) ? ALL_LETTERS.filter(l => a.letters.includes(l)) : [];
+  return {
+    cats: (Array.isArray(a.cats) ? a.cats : []).map(c => clean(c, 16)).filter(Boolean).slice(0, 8),
+    words: a.words && typeof a.words === 'object' ? a.words : {},
+    letters: letters.length >= 3 ? letters : [...LETTERS],
+    chosen: Array.isArray(a.chosen) ? a.chosen : null,
+    special: a.special !== false, shuffle: !!a.shuffle,
+    rounds: ROUND_OPTS.includes(a.rounds) ? a.rounds : 5, secs: SEC_OPTS.includes(a.secs) ? a.secs : 90,
+    welcome: clean(a.welcome, 80)
+  };
+}
+function setAdmin(change) { const a = admin(); change(a); if (!store('ef-admin', a)) toast('ذخیره نشد؛ حافظهٔ مرورگر بسته است.'); }
+// دسته‌های دلخواه بعد از دسته‌های اصلی می‌نشینند
+function setExtra(list) { CATS.length = BASE_CATS; CATS.push(...list); }
+const customWords = cat => { const w = admin().words[CATS[cat]]; return Array.isArray(w) ? w : []; };
+const bankAll = cat => (cat < BASE_CATS && BANK[cat] ? BANK[cat].split(' ') : []).concat(customWords(cat));
+const rememberChosen = () => setAdmin(a => a.chosen = [...chosen].map(i => CATS[i]).filter(Boolean));
+function countChosen() { $('start').disabled = !chosen.size; $('selectedCount').textContent = 'دسته‌های انتخاب‌شده: ' + chosen.size; }
+function buildCatChips() {
+  $('cats').replaceChildren(...CATS.map((name, i) => {
+    const b = el('button', name, 'chip' + (chosen.has(i) ? ' on' : ''));
+    b.onclick = () => { chosen.has(i) ? chosen.delete(i) : chosen.add(i); b.classList.toggle('on', chosen.has(i)); countChosen(); rememberChosen(); };
+    return b;
+  }));
+  countChosen();
+}
+function applyAdmin() {
+  const a = admin(), names = a.chosen;
+  setExtra(a.cats);
+  if (names) chosen = new Set(CATS.map((n, i) => names.includes(n) ? i : -1).filter(i => i >= 0));
+  buildCatChips(); $('rounds').value = a.rounds; $('secs').value = a.secs;
+  if (joined && isHost) { S.welcome = a.welcome; }
+}
+
+function fillAdmin() {
+  const a = admin();
+  $('aRounds').value = a.rounds; $('aSecs').value = a.secs; $('aSpecial').checked = a.special; $('aShuffle').checked = a.shuffle; $('aWelcome').value = a.welcome;
+  $('aCatList').replaceChildren(...a.cats.map(name => {
+    const b = el('button', name + ' ✕', 'chip on');
+    b.onclick = () => { if (!confirm(`دستهٔ «${name}» حذف شود؟`)) return; setAdmin(x => { x.cats = x.cats.filter(c => c !== name); delete x.words[name]; if (x.chosen) x.chosen = x.chosen.filter(c => c !== name); }); applyAdmin(); fillAdmin(); };
+    return b;
+  }));
+  const keep = $('aWordCat').value;
+  $('aWordCat').replaceChildren(...CATS.map(n => { const o = el('option', n); o.value = n; return o; }));
+  if (CATS.includes(keep)) $('aWordCat').value = keep;
+  showWords();
+  $('aLetters').replaceChildren(...ALL_LETTERS.map(l => {
+    const b = el('button', l, 'chip letter' + (a.letters.includes(l) ? ' on' : ''));
+    b.onclick = () => {
+      const now = admin().letters, next = now.includes(l) ? now.filter(x => x !== l) : [...now, l];
+      if (next.length < 3) return toast('دست‌کم ۳ حرف باید روشن باشد.');
+      setAdmin(x => x.letters = next); b.classList.toggle('on', next.includes(l));
+    };
+    return b;
+  }));
+}
+function showWords() { const w = admin().words[$('aWordCat').value]; $('aWords').value = Array.isArray(w) ? w.join('، ') : ''; }
+function openAdmin() { stopBrowsing(); applyAdmin(); fillAdmin(); show('admin'); }
+function closeAdmin() { applyAdmin(); $('admin').classList.remove('on'); lastKey = ''; if (joined) { render(); if (isHost) broadcast(); } else { showWins(); show('home'); } }
+function addCat() {
+  const name = clean($('aCat').value.replace(/\s+/g, ' '), 16);
+  if (name.length < 2) return toast('نام دسته را بنویسید.');
+  if (CATS.includes(name)) return toast('این دسته از قبل هست.');
+  if (admin().cats.length >= 8) return toast('بیشتر از ۸ دستهٔ دلخواه نمی‌شود.');
+  setAdmin(a => { a.cats.push(name); if (a.chosen) a.chosen.push(name); else a.chosen = [...chosen].map(i => CATS[i]).concat(name); });
+  $('aCat').value = ''; applyAdmin(); fillAdmin(); $('aWordCat').value = name; showWords(); toast(`دستهٔ «${name}» اضافه شد ✓`);
+}
+function saveWords() {
+  const name = $('aWordCat').value, list = [...new Set($('aWords').value.split(/[\s,،]+/).map(w => clean(w, 24)).filter(w => norm(w).length > 1))].slice(0, 200);
+  setAdmin(a => { if (list.length) a.words[name] = list; else delete a.words[name]; });
+  showWords(); toast(list.length ? `${list.length} واژه برای «${name}» ذخیره شد ✓` : 'واژه‌های این دسته پاک شد.');
+}
+
+/* ---------- کنترل وسط بازی ---------- */
+const hostActive = () => isHost && joined && S.ph === 'play';
+function togglePause() {
+  if (!hostActive()) return;
+  if (S.paused) { deadline = Date.now() + S.left; S.paused = false; }
+  else { S.left = Math.max(0, deadline - Date.now()); S.paused = true; stopIntro(); stopVoice(); }
+  broadcast(); render();
+}
+function addTime() {
+  if (!hostActive() || S.len >= 600) return;
+  S.len = Math.min(600, S.len + 15);
+  if (S.paused) { S.left += 15000; S.time = Math.min(S.len, S.left / 1000); } else deadline += 15000;
+  broadcast(); render(); toast('⏱ ۱۵ ثانیه اضافه شد');
+}
+function skipLetter() { if (hostActive() && confirm('این حرف رد شود و حرف تازه بیاید؟')) nextRound(true); }
+function adjust(id, by) {
+  if (!isHost || S.ph !== 'review') return;
+  S.adj[id] = Math.max(-50, Math.min(50, (S.adj[id] || 0) + by));
+  lastKey = ''; broadcast(); render();
+}
+function showAdjust() {
+  $('adjust').hidden = !isHost || offline && S.pl.length < 2;
+  $('adjustList').replaceChildren(...S.pl.map(p => {
+    const row = el('div', null, 'adj'), minus = el('button', '−۵', 'chip'), plus = el('button', '+۵', 'chip'), n = S.adj[p.id] || 0;
+    minus.onclick = () => adjust(p.id, -5); plus.onclick = () => adjust(p.id, 5);
+    row.append(el('span', p.name), minus, el('b', (n > 0 ? '+' : '') + n), plus); return row;
+  }));
+}
+
+/* ---------- دورهای ویژه ---------- */
+const shuffled = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+const fullValue = ci => (10 + (S.special === 'speed' ? 5 : 0)) * (ci === S.gcat ? 2 : 1) * (S.special === 'final' ? 2 : 1);
+const SPECIAL_TEXT = { final: '🏆 دور آخر طلایی: همهٔ امتیازها دو برابر!', speed: '⚡ دور برق‌آسا: وقت کمتر، هر جواب ۵ امتیاز بیشتر!' };
+const specialText = () => [SPECIAL_TEXT[S.special], S.gcat >= 0 && S.cats[S.gcat] != null ? `⭐ دستهٔ طلایی «${CATS[S.cats[S.gcat]]}» — دو برابر` : ''].filter(Boolean).join('\n');
+function showSpecial() {
+  const text = specialText(); $('special').hidden = !text; $('special').textContent = text;
+  $('special').classList.toggle('big', !!S.special);
+}
+const ints = (o, lo, hi) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).slice(0, MAX + 1).map(([k, v]) => [clean(k, 12), Math.max(lo, Math.min(hi, Math.floor(Number(v) || 0)))]));
+
+/* ---------- نوشتن با صدا ---------- */
+const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recInput = null;
+function voiceDone() { document.querySelectorAll('.mic.on').forEach(b => b.classList.remove('on')); recInput = null; if (musicOn) startMusic(); }
+function stopVoice() { if (!rec) return; const r = rec; rec = null; try { r.abort(); } catch (_) {} voiceDone(); }
+function heard(alts, letter, cat) {
+  const tidy = t => clean(String(t).replace(/[.،,؟?!۔:؛]/g, ' ').replace(/\s+/g, ' ').trim(), 24);
+  const list = alts.map(tidy).filter(Boolean), words = list.flatMap(w => w.split(' '));
+  const known_ = w => bankAll(cat).some(b => norm(b) === norm(w));
+  const good = [...list, ...words].filter(w => startsOk(w, letter));
+  return good.find(known_) || good[0] || list[0] || '';
+}
+function listen(input, button, cat) {
+  if (rec) { const same = recInput === input; stopVoice(); if (same) return; }
+  if (input.disabled) return;
+  const r = new Speech(); r.lang = 'fa-IR'; r.interimResults = false; r.continuous = false; r.maxAlternatives = 5;
+  rec = r; recInput = input; button.classList.add('on'); stopMusic();
+  r.onresult = e => {
+    if (rec !== r || input.disabled || !input.isConnected) return;
+    const word = heard([...e.results[0]].map(a => a.transcript), S.letter, cat);
+    if (word) { input.value = word; input.oninput(); input.onchange(); }
+  };
+  r.onerror = e => {
+    const blocked = 'اجازهٔ مایک داده نشده. در تنظیمات مرورگر برای این سایت Microphone را روشن کنید.';
+    const text = { 'not-allowed': blocked, 'service-not-allowed': blocked, network: 'نوشتن با صدا به انترنت نیاز دارد.', 'no-speech': 'صدایی شنیده نشد؛ دوباره بزنید.', 'audio-capture': 'مایک پیدا نشد.', 'language-not-supported': 'این مرورگر فارسی را با صدا نمی‌شناسد؛ کروم را امتحان کنید.' }[e.error];
+    if (text && rec === r) toast(text);
+  };
+  r.onend = () => { if (rec === r) { rec = null; voiceDone(); } };
+  try { r.start(); } catch (_) { rec = null; voiceDone(); toast('مایک آماده نشد؛ دوباره بزنید.'); }
+}
+function setClock(t) {
+  $('time').textContent = t; $('time').classList.toggle('low', t <= 10);
+  $('time').style.setProperty('--p', Math.round(100 * t / Math.max(1, S.len || S.secs)));
+}
+
 /* ---------- دکمه‌ها ---------- */
 AVATARS.forEach(a => {
   const b = el('button', a, 'chip av');
   b.onclick = () => { myAv = a; [...$('avatars').children].forEach(x => x.classList.toggle('on', x === b)); };
   $('avatars').append(b);
 });
-CATS.forEach((name, i) => {
-  const b = el('button', name, 'chip' + (chosen.has(i) ? ' on' : ''));
-  b.onclick = () => { chosen.has(i) ? chosen.delete(i) : chosen.add(i); b.classList.toggle('on', chosen.has(i)); $('start').disabled = !chosen.size; $('selectedCount').textContent = 'دسته‌های انتخاب‌شده: ' + chosen.size; };
-  $('cats').append(b);
-});
+applyAdmin();
+$('adminBtn').onclick = openAdmin; $('adminLobby').onclick = openAdmin; $('aBack').onclick = closeAdmin;
+$('aRounds').onchange = e => { setAdmin(a => a.rounds = Number(e.target.value)); $('rounds').value = e.target.value; };
+$('aSecs').onchange = e => { setAdmin(a => a.secs = Number(e.target.value)); $('secs').value = e.target.value; };
+$('rounds').onchange = e => setAdmin(a => a.rounds = Number(e.target.value));
+$('secs').onchange = e => setAdmin(a => a.secs = Number(e.target.value));
+$('aSpecial').onchange = e => setAdmin(a => a.special = e.target.checked);
+$('aShuffle').onchange = e => setAdmin(a => a.shuffle = e.target.checked);
+$('aWelcome').oninput = e => setAdmin(a => a.welcome = clean(e.target.value, 80));
+$('aCatAdd').onclick = addCat; $('aCat').onkeydown = e => { if (e.key === 'Enter') addCat(); };
+$('aWordCat').onchange = showWords; $('aWordSave').onclick = saveWords;
+$('aClear').onclick = () => { if (confirm('جدول برترین‌ها پاک شود؟')) { try { localStorage.removeItem('ef-board'); } catch (_) {} toast('جدول برترین‌ها پاک شد ✓'); } };
+$('aReset').onclick = () => { if (!confirm('دسته‌ها، واژه‌ها و تنظیم‌های خودتان پاک شود؟')) return; try { localStorage.removeItem('ef-admin'); } catch (_) {} chosen = new Set([0, 1, 2, 4, 5, 9]); applyAdmin(); fillAdmin(); toast('تنظیم اصلی برگشت ✓'); };
+$('pauseBtn').onclick = togglePause; $('skipBtn').onclick = skipLetter; $('plusBtn').onclick = addTime;
 $('practice').onclick = () => { stopBrowsing(); startPractice(); };
 $('vsBot').onclick = () => { stopBrowsing(); startBot(); };
 $('findOpen').onclick = findOpen;
@@ -1337,16 +1625,16 @@ $('create').onclick = createRoom;
 $('joinBtn').onclick = () => joinRoom($('join').value);
 $('start').onclick = () => { if (isHost) startGame(); };
 function submitAnswers(early) {
-  if (submitted || S.ph !== 'play') return;
+  if (submitted || S.ph !== 'play' || S.paused) return;
   $('stop').disabled = true; submitted = true; stopAsked = early;
-  if (offline) { S.ans[myId] = readFields(); S.ph = 'review'; S.time = 0; score(); render(); return; }
+  if (offline) { S.ans[myId] = readFields(); if (early && S.ans[myId].every(w => startsOk(w, S.letter))) S.stopBy = myId; stopVoice(); S.paused = false; S.ph = 'review'; S.time = 0; score(); render(); return; }
   if (isHost) { S.ans[myId] = readFields(); if (early) tryStop(myId); broadcast(); render(); } else { sendAnswers(early); render(); }
 }
 $('stop').onclick = () => submitAnswers(true);
 $('savePartial').onclick = () => submitAnswers(false);
-$('resume').onclick = () => { if(S.ph !== 'play') return; submitted=false; stopAsked=false; if(!isHost && net) net.pub(topicPlayers(),{t:'ans',id:myId,g:S.game,r:S.round,a:readFields(),stop:false}); render(); checkFields(); };
+$('resume').onclick = () => { if(S.ph !== 'play') return; submitted=false; stopAsked=false; if(!isHost && net) net.pub(topicPlayers(),{t:'ans',id:myId,g:S.game,r:S.round,d:S.deal,a:readFields(),stop:false}); render(); checkFields(); };
 $('how').onclick=()=>{ $('rules').hidden=!$('rules').hidden; };
-function setCats(values){ chosen=new Set(values); [...$('cats').children].forEach((b,i)=>b.classList.toggle('on',chosen.has(i))); $('start').disabled=!chosen.size; $('selectedCount').textContent='دسته‌های انتخاب‌شده: '+chosen.size; }
+function setCats(values){ chosen=new Set(values); buildCatChips(); rememberChosen(); }
 $('allCats').onclick=()=>setCats(CATS.map((_,i)=>i));
 $('defaultCats').onclick=()=>setCats([0,1,2,4,5,9]);
 
@@ -1371,6 +1659,8 @@ addEventListener('pagehide', e => { snapshot(); if (!e.persisted && !(isHost && 
 $('face').onclick = () => { $('avatars').hidden = !$('avatars').hidden; $('photoBox').hidden = $('avatars').hidden; };
 $('avatars').addEventListener('click', e => { if (e.target.closest('button')) removePhoto(); refreshProfile(); try { localStorage.setItem('ef-av', myAv); } catch (_) {} });
 $('testBtn').onclick = testLink;
+$('inviteJoin').onclick = acceptInvite; $('inviteNo').onclick = exitInvite; $('install').onclick = install;
+$('name').addEventListener('keydown', e => { if (e.key === 'Enter' && inviteCode) acceptInvite(); });
 $('tourOk').onclick = () => { $('tour').hidden = true; store('ef-tour', true); };
 $('homeBtn').onclick = () => { showWins(); show('home'); };
 $('shopBtn').onclick = () => { stopBrowsing(); showShop(); };
@@ -1394,7 +1684,8 @@ $('avatars').children[AVATARS.indexOf(myAv)].classList.add('on');
 $('join').value = new URLSearchParams(location.search).get('room') || saved('ef-room') || '';
 if ($('join').value) say($('name').value ? 'برای برگشتن، «پیوستن به دوستان» را بزنید.' : 'نام خود را بنویسید و به اتاق بپیوندید.');
 showWins();
-resume();
+const asked = new URLSearchParams(location.search).get('room') || '';
+if (!resume() && /^\d{5}$/.test(asked)) startInvite(asked);
 </script>
 </body>
 </html>
