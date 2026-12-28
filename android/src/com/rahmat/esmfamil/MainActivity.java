@@ -1,0 +1,174 @@
+package com.rahmat.esmfamil;
+
+import android.app.Activity;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.speech.RecognizerIntent;
+import android.util.Base64;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+
+import java.io.OutputStream;
+import java.util.ArrayList;
+
+/** بازی را از سایت می‌گیرد تا همیشه تازه باشد؛ بدون انترنت نسخهٔ داخل برنامه را باز می‌کند. */
+public class MainActivity extends Activity {
+    private static final String HOME = "https://rhmtgldydwrany-eng.github.io/RAHMAT-ESM-FAMIL/";
+    private static final String OFFLINE = "file:///android_asset/index.html";
+    private static final int PICK = 1, VOICE = 2;
+    private WebView web;
+    private ValueCallback<Uri[]> chooser;
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        web = new WebView(this);
+        web.setBackgroundColor(0xFF14102E);
+        setContentView(web);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
+        web.addJavascriptInterface(new Bridge(), "AndroidApp");
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                String url = request.getUrl().toString();
+                if (url.startsWith(HOME) || url.startsWith(OFFLINE)) return false;
+                open(new Intent(Intent.ACTION_VIEW, request.getUrl()));
+                return true;
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame() && request.getUrl().toString().startsWith(HOME)) view.loadUrl(OFFLINE);
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (chooser != null) chooser.onReceiveValue(null);
+                chooser = callback;
+                try {
+                    startActivityForResult(params.createIntent(), PICK);
+                } catch (Exception e) {
+                    chooser = null;
+                    return false;
+                }
+                return true;
+            }
+        });
+        web.loadUrl(HOME);
+    }
+
+    private void open(Intent intent) {
+        try {
+            startActivity(intent);
+        } catch (Exception e) {
+            toast("برنامه‌ای برای این کار پیدا نشد.");
+        }
+    }
+
+    private void toast(String text) {
+        Toast.makeText(this, text, Toast.LENGTH_LONG).show();
+    }
+
+    private void voice(String json) {
+        web.evaluateJavascript("window.androidVoice && window.androidVoice(" + json + ")", null);
+    }
+
+    private class Bridge {
+        @JavascriptInterface
+        public void listen() {
+            runOnUiThread(() -> {
+                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "fa-IR");
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "fa-IR");
+                i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+                i.putExtra(RecognizerIntent.EXTRA_PROMPT, "واژه را بگویید");
+                try {
+                    startActivityForResult(i, VOICE);
+                } catch (Exception e) {
+                    toast("برای نوشتن با صدا، برنامهٔ Google را در گوشی فعال کنید.");
+                    voice("null");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void share(String text) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_TEXT, text);
+                open(Intent.createChooser(i, "فرستادن"));
+            });
+        }
+
+        @JavascriptInterface
+        public void shareImage(String base64) {
+            runOnUiThread(() -> {
+                if (Build.VERSION.SDK_INT < 29) {
+                    toast("برای فرستادن نتیجه، از صفحه عکس بگیرید.");
+                    return;
+                }
+                try {
+                    ContentValues v = new ContentValues();
+                    v.put(MediaStore.Images.Media.DISPLAY_NAME, "esm-famil-" + System.currentTimeMillis() + ".png");
+                    v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                    Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                    try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                        out.write(Base64.decode(base64, Base64.DEFAULT));
+                    }
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("image/png");
+                    i.putExtra(Intent.EXTRA_STREAM, uri);
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    open(Intent.createChooser(i, "فرستادن نتیجه"));
+                } catch (Exception e) {
+                    toast("عکس ساخته نشد.");
+                }
+            });
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        if (request == PICK && chooser != null) {
+            chooser.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+            chooser = null;
+        }
+        if (request == VOICE) {
+            ArrayList<String> words = data == null ? null : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
+            voice(result == RESULT_OK && words != null ? new JSONArray(words).toString() : "null");
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    @Override
+    protected void onDestroy() {
+        web.destroy();
+        super.onDestroy();
+    }
+}

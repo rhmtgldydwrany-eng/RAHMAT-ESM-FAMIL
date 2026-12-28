@@ -1307,6 +1307,7 @@ function resultCard() {
 }
 async function shareResult() {
   const blob = await new Promise(r => resultCard().toBlob(r, 'image/png')); if (!blob) return;
+  if (window.AndroidApp) { const read = new FileReader(); read.onload = () => window.AndroidApp.shareImage(read.result.split(',')[1]); read.readAsDataURL(blob); return; }
   const file = new File([blob], 'rahmat-esm-famil.png', { type: 'image/png' });
   try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; } } catch (e) { if (e.name === 'AbortError') return; }
   const a = el('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -1554,7 +1555,18 @@ function showSpecial() {
 const ints = (o, lo, hi) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).slice(0, MAX + 1).map(([k, v]) => [clean(k, 12), Math.max(lo, Math.min(hi, Math.floor(Number(v) || 0)))]));
 
 /* ---------- نوشتن با صدا ---------- */
-const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+// در برنامهٔ اندروید، صدا و اشتراک‌گذاری از خود گوشی گرفته می‌شود
+class AndroidSpeech {
+  start() { window.voiceWaiting = this; window.AndroidApp.listen(); }
+  abort() { if (window.voiceWaiting === this) window.voiceWaiting = null; if (this.onend) this.onend(); }
+}
+window.androidVoice = list => {
+  const r = window.voiceWaiting; window.voiceWaiting = null; if (!r) return;
+  if (list && list.length && r.onresult) r.onresult({ results: [list.map(t => ({ transcript: t }))] });
+  if (r.onend) r.onend();
+};
+if (window.AndroidApp) navigator.share = d => { window.AndroidApp.share(String((d && d.text) || '')); return Promise.resolve(); };
+const Speech = window.AndroidApp ? AndroidSpeech : window.SpeechRecognition || window.webkitSpeechRecognition;
 let rec = null, recInput = null;
 function voiceDone() { document.querySelectorAll('.mic.on').forEach(b => b.classList.remove('on')); recInput = null; if (musicOn) startMusic(); }
 function stopVoice() { if (!rec) return; const r = rec; rec = null; try { r.abort(); } catch (_) {} voiceDone(); }
