@@ -2,7 +2,13 @@ package com.rahmat.esmfamil;
 
 import android.app.Activity;
 import android.content.ContentValues;
+import android.content.Context;
 import android.content.Intent;
+import android.net.ConnectivityManager;
+import android.net.LinkProperties;
+import android.net.Network;
+import android.net.NetworkCapabilities;
+import android.net.RouteInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -22,14 +28,22 @@ import android.widget.Toast;
 
 import org.json.JSONArray;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
 import java.util.ArrayList;
+import java.util.Collections;
 
 /** بازی را از سایت می‌گیرد تا همیشه تازه باشد؛ بدون انترنت نسخهٔ داخل برنامه را باز می‌کند. */
 public class MainActivity extends Activity {
     private static final String HOME = "https://rhmtgldydwrany-eng.github.io/RAHMAT-ESM-FAMIL/";
     private static final String OFFLINE = "file:///android_asset/index.html";
-    private static final int PICK = 1, VOICE = 2;
+    private static final int PICK = 1, VOICE = 2, PORT = 8765;
+    private LanServer lan;
+    private int lanPort;
     private WebView web;
     private ValueCallback<Uri[]> chooser;
 
@@ -44,6 +58,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
+        s.setAllowFileAccess(true);
         web.addJavascriptInterface(new Bridge(), "AndroidApp");
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -92,7 +107,107 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.androidVoice && window.androidVoice(" + json + ")", null);
     }
 
+    // ---------- بازی بدون انترنت با هات‌سپات ----------
+
+    private void openLan(String address, boolean host, String name, String avatar) {
+        web.loadUrl(OFFLINE + "?lan=" + address + "&me=" + (host ? "1" : "0")
+                + "&n=" + Uri.encode(name) + "&a=" + Uri.encode(avatar));
+    }
+
+    private byte[] asset() throws java.io.IOException {
+        try (InputStream in = getAssets().open("index.html")) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] part = new byte[16384];
+            int n;
+            while ((n = in.read(part)) > 0) out.write(part, 0, n);
+            return out.toByteArray();
+        }
+    }
+
+    /** نشانی‌های این موبایل در شبکهٔ هات‌سپات، تا موبایل دوم بنویسد. */
+    private String addresses() {
+        ArrayList<String> list = new ArrayList<>();
+        try {
+            for (NetworkInterface net : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                String name = net.getName();
+                if (!net.isUp() || net.isLoopback() || name.startsWith("rmnet") || name.startsWith("ccmni")
+                        || name.startsWith("tun") || name.startsWith("ppp") || name.startsWith("dummy")) continue;
+                for (InetAddress a : Collections.list(net.getInetAddresses()))
+                    if (a instanceof Inet4Address && a.isSiteLocalAddress()) list.add(a.getHostAddress() + ":" + lanPort);
+            }
+        } catch (Exception ignored) {
+        }
+        return new JSONArray(list).toString();
+    }
+
+    /** موبایل دوم: نشانی موبایلِ هات‌سپات همان دروازهٔ وای‌فای است. */
+    private String hotspot() {
+        ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+        for (Network network : cm.getAllNetworks()) {
+            NetworkCapabilities caps = cm.getNetworkCapabilities(network);
+            LinkProperties link = cm.getLinkProperties(network);
+            if (caps == null || link == null || !caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) continue;
+            for (RouteInfo route : link.getRoutes()) {
+                InetAddress gateway = route.getGateway();
+                if (route.isDefaultRoute() && gateway instanceof Inet4Address && !gateway.isAnyLocalAddress()) {
+                    // حتی اگر دیتای موبایل روشن باشد، از وای‌فای برود
+                    cm.bindProcessToNetwork(network);
+                    return gateway.getHostAddress() + ":" + PORT;
+                }
+            }
+        }
+        return null;
+    }
+
+    private void leaveLan() {
+        if (lan != null) lan.stop();
+        lan = null;
+        ((ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE)).bindProcessToNetwork(null);
+    }
+
     private class Bridge {
+        @JavascriptInterface
+        public void hostLan(String name, String avatar) {
+            runOnUiThread(() -> {
+                try {
+                    leaveLan();
+                    lan = new LanServer(asset());
+                    lanPort = lan.start(PORT);
+                    openLan("127.0.0.1:" + lanPort, true, name, avatar);
+                } catch (Exception e) {
+                    toast("میزبانی شروع نشد. برنامه را ببندید و دوباره باز کنید.");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void joinLan(String name, String avatar, String typed) {
+            runOnUiThread(() -> {
+                leaveLan();
+                String address = typed.trim();
+                if (address.isEmpty()) address = hotspot();
+                else if (address.matches("[0-9.]{7,15}")) address += ":" + PORT;
+                if (address == null || !address.matches("[0-9.]{7,15}:[0-9]{2,5}")) {
+                    toast("اول به هات‌سپاتِ دوست‌تان وصل شوید.");
+                    return;
+                }
+                openLan(address, false, name, avatar);
+            });
+        }
+
+        @JavascriptInterface
+        public String lanAddresses() {
+            return addresses();
+        }
+
+        @JavascriptInterface
+        public void online() {
+            runOnUiThread(() -> {
+                leaveLan();
+                web.loadUrl(HOME);
+            });
+        }
+
         @JavascriptInterface
         public void listen() {
             runOnUiThread(() -> {
@@ -168,6 +283,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        leaveLan();
         web.destroy();
         super.onDestroy();
     }

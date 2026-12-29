@@ -145,11 +145,6 @@ button.chip{box-shadow:0 3px 0 #0005}
 #live b{display:block;color:#ffd36a;font-size:15px}
 #mvp{background:linear-gradient(90deg,#b77400,#ffcf50,#b77400);color:#2b1a02;font-weight:bold;border-radius:14px;padding:10px;margin:8px 0;animation:enter .7s}
 #trophy{font-size:0;margin-top:6px}#trophy svg{width:130px;height:130px;animation:bob 2s ease-in-out infinite;filter:drop-shadow(0 0 22px #ffcf50aa)}
-#podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin:8px 0;direction:ltr}
-#podium div{width:30%;border-radius:12px 12px 0 0;background:linear-gradient(#ffd966,#c98a00);color:#2b1a02;padding:6px 2px;font-weight:bold;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;animation:grow .8s ease-out}
-#podium div.p1{background:linear-gradient(#eef2f8,#9aa6bd)}#podium div.p2{background:linear-gradient(#f0b27a,#a5622a)}
-#podium i{display:block;font-style:normal;font-size:30px}
-@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}}
 .badge{display:flex;gap:12px;align-items:center;text-align:right;padding:9px 0;border-top:1px solid #e6cf9b}.badge b{font-size:32px}.badge.locked{opacity:.4;filter:grayscale(1)}
 .toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:40;width:max-content;max-width:92vw;background:#fff3dc;color:#2b1a02;border:3px solid #e0a52c;border-radius:16px;padding:10px 16px;font-weight:bold;pointer-events:none;animation:enter .5s}
 #musicFab{position:fixed;left:6px;bottom:10px;z-index:16;width:40px;height:40px;margin:0;padding:0;border-radius:50%;font-size:18px;background:#2b2455;box-shadow:0 3px 0 #0006;border:1px solid #6a5db0}
@@ -162,7 +157,7 @@ body.day h2,body.day #code{color:#8a4f00}
 body.day button.ghost{color:#3f376e;border-color:#8b7fc4;background:#ffffffa0}
 body.day #msg{color:#a3420a}
 body.day #bg span{color:#8a4f00}
-@media(prefers-reduced-motion:reduce){#bg i,#bg span,#logo,#trophy svg,.pl.enter,#mvp,#podium div,.toast{animation:none}}
+@media(prefers-reduced-motion:reduce){#bg i,#bg span,#logo,#trophy svg,.pl.enter,#mvp,.toast{animation:none}}
 /* ---------- نسخهٔ ۹ ---------- */
 #splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:linear-gradient(160deg,#0e1a4a,#2a1262);pointer-events:none;animation:bye .4s 1.3s forwards}
 #splash b{font-size:42px;color:#ffd36a;text-shadow:0 4px 0 #7a4a00}#splash small{letter-spacing:6px;color:#fff}
@@ -236,6 +231,201 @@ button.mic:disabled{opacity:.35}
 .adj{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #e6cf9b}.adj span{flex:1;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.adj b{direction:ltr;width:40px}.adj button{width:auto;margin:0;direction:ltr}
 body.day #welcome{color:#3a2405}
 @media(prefers-reduced-motion:reduce){#letter,#special,button.mic.on,.screen.on{animation:none}}
+#lanBox h3{margin:0 0 6px}.lanHelp{font-size:14px;line-height:1.9}#lanWeb a{color:inherit;font-weight:bold}
+#lanInfo p{margin:6px 0;font-size:14px}#lanInfo b{display:block;font-size:22px;text-align:center;margin:6px 0;user-select:all}
+body.lan #friendsBtn,body.lan #invitePanel,body.lan #findOpen,body.lan #openList,body.lan #join,body.lan #install,body.lan #testBtn,body.lan button.mic,body.lanHost #joinBtn,body.lanGuest #create{display:none!important}
+body.lan .tiles{grid-template-columns:1fr}
+/* ---------- ظاهر نسخهٔ ۱۴: شیشه، نئون، سه‌بعدی ---------- */
+:root{--accent:#ffd36a;--glass:rgba(32,28,78,.56);--ink:#fff;--ink2:#d3cdf7;--line:#ffffff26}
+body.day{--glass:rgba(255,255,255,.66);--ink:#241c52;--ink2:#453c74;--line:#241c5226}
+h2,#code{color:var(--accent)}#nav{border-top-color:var(--accent)}#nav button.on{color:var(--accent)}
+.panel,.card,.pl,#welcome{background:var(--glass);color:var(--ink);border:1.5px solid var(--accent);border-color:color-mix(in srgb,var(--accent) 60%,transparent);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);
+  box-shadow:0 10px 28px #0007,0 0 18px -5px var(--accent),inset 0 1px 0 #ffffff40}
+.panel{border-radius:22px}
+.pl{border-right:6px solid}
+body.day #welcome{color:var(--ink)}
+.panel p,body.day .panel p,.check,.panel h3,.card #rankLine{color:var(--ink2)}
+.panel h3,body.day .card #rankLine{color:var(--ink)}
+.chip,.ans button,#aLetters .letter{background:var(--line);color:var(--ink)}
+.chip.on{background:#2b50d6;color:#fff}.ans button.on{background:#d33;color:#fff}
+.ans,.badge,.mission,.adj,td{border-top-color:var(--line)}
+.ans .who,.pl span{color:var(--ink2)}.pl{color:var(--ink)}
+.ans.out .word{color:#ff7d7d}.known{color:#54e08a}body.day .known{color:#17733a}
+.item{background:var(--line);border-color:var(--line)}
+#fields .gold label::after{color:var(--accent)}body.day #fields .gold label::after{color:#a35f00}
+#fields label{color:var(--ink)}
+/* لوگوی نئونی */
+#logo svg{filter:drop-shadow(0 0 7px var(--accent)) drop-shadow(0 8px 14px #0007)}
+.q-high #logo svg{animation:neon 3.2s ease-in-out infinite}
+@keyframes neon{50%{filter:drop-shadow(0 0 16px var(--accent)) drop-shadow(0 0 30px #3df0ff)}}
+#logo .run{fill:none;stroke:#8ff6ff;stroke-width:4;stroke-linecap:round;stroke-dasharray:12 38;animation:run 3s linear infinite}
+@keyframes run{to{stroke-dashoffset:-100}}
+/* پس‌زمینهٔ سه‌بعدی */
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bg i:nth-child(3){background:radial-gradient(circle,var(--accent) 0,transparent 62%);opacity:.22}
+.q-high #bg::after{content:"";position:absolute;left:-60%;right:-60%;bottom:-6%;height:46%;opacity:.28;
+  background:repeating-linear-gradient(90deg,var(--accent) 0 1px,transparent 1px 46px),repeating-linear-gradient(0deg,var(--accent) 0 1px,transparent 1px 46px);
+  transform:perspective(320px) rotateX(58deg);transform-origin:bottom;animation:floor 5s linear infinite;
+  -webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
+@keyframes floor{to{background-position:0 46px,0 46px}}
+/* ورود و خروج بخش‌ها */
+.screen.on{animation:scrin .32s ease-out}@keyframes scrin{from{opacity:0;transform:scale(.96)}}
+:where(.screen.on>*){animation:lift .45s cubic-bezier(.2,.9,.3,1.2) backwards}
+:where(.screen.on>*:nth-child(2)){animation-delay:.05s}:where(.screen.on>*:nth-child(3)){animation-delay:.1s}:where(.screen.on>*:nth-child(4)){animation-delay:.15s}:where(.screen.on>*:nth-child(n+5)){animation-delay:.2s}
+@keyframes lift{from{opacity:0;transform:translateY(22px)}}
+.screen.leaving{display:block;position:absolute;top:0;left:0;right:0;pointer-events:none;animation:scrout .22s ease-in forwards}
+@keyframes scrout{to{opacity:0;transform:translateY(-26px) scale(.97)}}
+/* حرف دور و شمارش */
+#overlay{perspective:600px;background:radial-gradient(circle,#2b2470f2,#0b0b22f5)}
+#overlay b{animation:flip3d .45s cubic-bezier(.2,1.5,.4,1);text-shadow:0 0 24px var(--accent),0 6px 0 #7a4a00}
+@keyframes flip3d{from{transform:rotateY(100deg) scale(.3);opacity:0}}
+#overlay b.final{display:flex;align-items:center;justify-content:center;width:210px;height:210px;border-radius:50%;border:6px solid var(--accent);background:radial-gradient(circle at 35% 30%,#5a48c0,#191044);box-shadow:0 0 40px var(--accent),inset 0 0 30px #0008;font-size:120px}
+.ring{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px;border:3px solid var(--accent);border-radius:50%;pointer-events:none;animation:ring .7s ease-out forwards}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(2.1);opacity:0}}
+#letter.flip{animation:flip3d .8s,glow 1.6s .8s infinite}
+/* نور هنگام ثبت پاسخ و امتیاز */
+#fields input.ok{animation:okflash .8s}
+@keyframes okflash{35%{box-shadow:0 0 0 4px #54e08a,0 0 26px #54e08a}}
+#fields input.sent{animation:sent .9s}
+@keyframes sent{30%{box-shadow:0 0 0 4px var(--accent),0 0 30px var(--accent);transform:scale(1.04)}}
+.spark{position:fixed;z-index:45;width:8px;height:8px;border-radius:50%;pointer-events:none;background:#fff;box-shadow:0 0 8px 3px var(--accent);animation:spark .85s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
+.gain{position:fixed;z-index:45;left:0;right:0;top:36%;text-align:center;pointer-events:none;font-size:64px;font-weight:900;direction:ltr;color:#fff;text-shadow:0 0 18px var(--accent),0 0 40px var(--accent);animation:gain 1.6s ease-out forwards}
+@keyframes gain{0%{transform:scale(.3);opacity:0}25%{transform:scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+/* سکوی سه‌بعدی */
+#podium{display:flex;align-items:flex-end;justify-content:center;gap:16px;margin:12px 0 18px;direction:ltr;padding-right:12px}
+#podium .col{width:28%;min-width:0;display:flex;flex-direction:column;align-items:center;color:var(--ink);--a:#ffe27a;--b:#c98a00;--c:#8a5d00;--d:#fff1b8}
+#podium .col.p1{--a:#f2f6fc;--b:#9aa6bd;--c:#6b768c;--d:#fff}#podium .col.p2{--a:#f4b980;--b:#a5622a;--c:#74421a;--d:#ffd9b0}
+#podium .crown{font-size:30px;line-height:1;animation:bob 2s ease-in-out infinite}
+#podium .ava{width:54px;height:54px;font-size:34px;margin:4px 0;box-shadow:0 0 0 3px var(--a),0 0 18px var(--b)}
+#podium strong{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;margin-bottom:16px}
+#podium .block{position:relative;width:100%;background:linear-gradient(var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-size:36px;color:#2b1a02;animation:grow .9s cubic-bezier(.2,1.3,.4,1) backwards;transform-origin:bottom}
+#podium .block::before{content:"";position:absolute;left:0;bottom:100%;width:100%;height:12px;background:var(--d);transform-origin:bottom;transform:skewX(-45deg)}
+#podium .block::after{content:"";position:absolute;left:100%;top:0;width:12px;height:100%;background:var(--c);transform-origin:left;transform:skewY(-45deg)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--accent);border-radius:12px;padding:0 7px;margin:0 4px;white-space:nowrap}
+/* قاب‌ها و رنگ‌ها */
+.fr-ice{box-shadow:0 0 0 3px #cdf4ff,0 0 14px 3px #5ab8ff}
+.fr-rose{box-shadow:0 0 0 3px #ff9ac6,0 0 14px 2px #ff3d8b}
+.fr-leaf{box-shadow:0 0 0 3px #8cf08c,0 0 12px 2px #1fae5a}
+.fr-galaxy{box-shadow:0 0 0 3px #b98cff,0 0 16px 5px #5a2bff;animation:galaxy 2.4s linear infinite}
+@keyframes galaxy{to{filter:hue-rotate(360deg)}}
+#framePick{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;background:#0003;border-radius:16px;padding:14px 8px;margin:8px 0}
+#framePick button{width:auto;margin:0;padding:0;background:none;box-shadow:none;font-size:12px;color:inherit}
+#framePick .ava{background:#261c55;display:flex;margin:0 auto 6px}#framePick button.on{color:var(--accent);font-weight:bold}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;align-items:center;margin:8px 0}
+.dots button{width:36px;height:36px;margin:0;padding:0;border-radius:50%;box-shadow:0 0 10px #0006;border:2px solid #fff8}
+.dots button.on{border:4px solid var(--ink);transform:scale(1.15)}
+.dots input{width:44px;height:38px;padding:2px}
+/* کیفیت گرافیک */
+.q-low .panel,.q-low .card,.q-low .pl,.q-low #welcome{-webkit-backdrop-filter:none;backdrop-filter:none;background:#24205a;box-shadow:0 5px 0 #0006}
+body.day.q-low .panel,body.day.q-low .card,body.day.q-low .pl,body.day.q-low #welcome{background:#fff}
+.q-low #fx,.q-low #logo .run{display:none}
+.q-low #bg i,.q-low #bg span,.q-low #logo,.q-low .screen.on,.q-low .screen.on>*,.q-low #podium .block,.q-low #podium .crown,.q-low #letter,.q-low .fr-galaxy,.q-low .fr-fire{animation:none}
+@media(prefers-reduced-motion:reduce){#fx,#logo .run,.spark,.gain,.ring{display:none}.screen.on,.screen.on>*,.screen.leaving,#overlay b,#podium .block,#podium .crown,.fr-galaxy,#bg::after,#logo svg{animation:none!important}}
+/* ---------- میز بازی و کارت‌ها ---------- */
+.screen{overflow-x:clip}
+.players.table{display:block;position:relative;height:400px;margin:10px 0}
+.table::before{content:"";position:absolute;left:12%;right:12%;top:17%;bottom:19%;border-radius:50%;border:11px solid #8a5a2b;
+  background:radial-gradient(ellipse at 50% 35%,#35b277,#146a47 65%,#0b4029);
+  box-shadow:0 14px 0 #4a2f14,0 30px 34px #000a,inset 0 0 30px #0008,0 0 26px -4px var(--accent);transform:perspective(600px) rotateX(34deg)}
+.table .center{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);white-space:pre-line;font-weight:900;font-size:19px;line-height:1.7;color:#fff;text-shadow:0 2px 6px #000a}
+.table .pl{position:absolute;width:94px;margin:-48px 0 0 -47px;padding:6px 4px;flex-direction:column;gap:2px;text-align:center;border-width:2px 2px 5px;border-style:solid}
+.table .pl>div{width:100%}.table .pl b{font-size:13px;line-height:1.35;overflow:hidden;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.table .pl button.kick{position:absolute;top:-9px;left:-9px;width:26px;height:26px;margin:0;padding:0;border-radius:50%;background:#d33;color:#fff;border:0}
+.pl.enter .ava{animation:popin .8s cubic-bezier(.2,1.8,.4,1) .15s backwards}
+@keyframes popin{from{transform:translateY(-70px) scale(2.4) rotate(-200deg);opacity:0}}
+.cat.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cat.cards h3{grid-column:1/-1;margin:0}
+.cards .ans{flex-direction:column;flex-wrap:nowrap;gap:5px;text-align:center;padding:9px 6px;border:2px solid var(--line);border-radius:16px;background:var(--line);box-shadow:0 5px 0 #0004}
+.cards .ans .who{width:100%;padding-top:5px}.cards .ans .word{flex:none;width:100%;font-size:23px}.cards .ans button{width:100%}.cards .ans .pt{width:auto;font-size:18px;color:var(--accent)}
+body.day .cards .ans .pt{color:var(--ink)}
+.cards .ans.twin{border-color:var(--twin);background:color-mix(in srgb,var(--twin) 30%,transparent);box-shadow:0 5px 0 #0004,0 0 16px -3px var(--twin)}
+.same{font-size:12px;font-weight:bold;background:var(--twin);color:#1c1240;border-radius:10px;padding:0 8px}
+.cards .ans.reveal{animation:turn .6s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes turn{from{transform:perspective(500px) rotateY(95deg) scale(.8);opacity:0}}
+#time.last{color:#c01919;background:radial-gradient(closest-side,#fff3dc 0 70%,transparent 72%),#ff1f1f;animation:alarm .5s ease-in-out infinite alternate}
+@keyframes alarm{to{box-shadow:0 0 0 6px #ff1f1f55,0 0 28px 8px #ff1f1f;transform:scale(1.1)}}
+body:has(#play.on #time.last)::after{content:"";position:fixed;inset:0;z-index:13;pointer-events:none;box-shadow:inset 0 0 40px 8px #ff1f1fb0}
+#champ{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0}
+#champ div{display:flex;align-items:center;gap:10px;background:linear-gradient(100deg,#ffd36a,#fff3c4,#ffd36a);color:#2b1a02;border-radius:40px;padding:6px 16px;font-size:22px;font-weight:900;box-shadow:0 0 26px #ffd36a;animation:enter .8s .3s backwards;max-width:100%}
+#champ b{font-size:38px;animation:bob 1.6s ease-in-out infinite}#champ span.name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.q-low .pl.enter .ava,.q-low .cards .ans.reveal,.q-low #champ b,.q-low #time.last{animation:none}
+@media(prefers-reduced-motion:reduce){.pl.enter .ava,.cards .ans.reveal,#champ div,#champ b,#time.last{animation:none}}
+/* ---------- دوستان، فضا و منوی اصلی ---------- */
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:5px;background:#8a8aa0;flex:none}
+.table .dot,.friend.on .dot{background:#37e26a;box-shadow:0 0 8px 2px #37e26a}
+.pl i.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin:0 0 0 5px;padding:0;font-size:0;background:#37e26a;flex:none}
+.friend{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.friend .ava{width:46px;height:46px;font-size:28px;flex:none;background:linear-gradient(135deg,#5b46c8,#2b6fd6)}
+.friend .who2{flex:1;min-width:0;display:flex;flex-direction:column}.friend .who2 b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.friend .who2 span{font-size:12px;color:var(--ink2)}
+.friend button{width:auto;margin:0;padding:8px 14px;flex:none}
+#myFid{display:block;font-size:30px;font-weight:900;letter-spacing:4px;text-align:center;color:var(--accent);user-select:all;direction:ltr}
+body.day #myFid{color:var(--ink)}
+#ask{position:fixed;inset:auto 12px 90px;z-index:60;max-width:460px;margin:0 auto;padding:14px;border-radius:20px;text-align:center;font-weight:bold;color:#2b1a02;background:linear-gradient(#fff6d5,#ffd36a);box-shadow:0 10px 30px #000a;animation:lift .4s}
+#ask div{display:flex;gap:10px;margin-top:10px}#ask button{margin:0}
+.seat{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border-radius:50%;border:2px dashed #ffffff80;background:#0005;color:#fff;font-size:24px;box-shadow:none}
+body.day .seat{border-color:#241c5280;color:#241c52;background:#fff8}
+.table .pl.enter{animation:lightup 1.5s ease-out}
+@keyframes lightup{0%{opacity:0;box-shadow:0 0 0 0 #fff}30%{opacity:1;box-shadow:0 0 0 7px #fff,0 0 44px 18px var(--accent)}}
+#bg b{position:absolute;display:block;border-radius:50%;pointer-events:none}
+#bg .planet{width:74px;height:74px;top:13%;left:-18px;opacity:.75;background:radial-gradient(circle at 34% 30%,#ffd9a0,#c2538f 55%,#3a1a5e);box-shadow:0 0 26px #c2538f88;animation:bob 7s ease-in-out infinite}
+#bg .planet::after{content:"";position:absolute;left:-24px;right:-24px;top:31px;height:13px;border:3px solid #ffd9a0aa;border-radius:50%;transform:rotate(-18deg)}
+#bg .moon{width:40px;height:40px;bottom:24%;right:5%;opacity:.7;background:radial-gradient(circle at 34% 30%,#d8f6ff,#4a8fd8 60%,#1c2f6b);box-shadow:0 0 18px #4a8fd888;animation:bob 9s ease-in-out -3s infinite}
+#bg .shoot{width:110px;height:2px;top:9%;right:-120px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:shoot 7s linear infinite}
+#bg .shoot.two{top:42%;animation-delay:-3.5s}
+@keyframes shoot{0%{opacity:0;transform:rotate(-28deg) translateX(0)}4%{opacity:1}18%,100%{opacity:0;transform:rotate(-28deg) translateX(-130vw)}}
+body.day #bg b{opacity:.35}
+#create,#start,#joinBtn{position:relative;overflow:hidden}
+#create::after,#start::after{content:"";position:absolute;top:0;bottom:0;width:45px;left:-70px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffffd0,transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{55%,100%{left:120%}}
+#overlay b.final{animation:spinin .6s cubic-bezier(.2,1.35,.4,1)}
+@keyframes spinin{from{transform:rotate(-720deg) scale(.15);opacity:0}}
+#time.last{animation:blink .7s step-end infinite}
+@keyframes blink{0%{box-shadow:0 0 0 6px #ff1f1f66,0 0 30px 10px #ff1f1f}50%{background:radial-gradient(closest-side,#fff3dc 0 70%,transparent 72%),#ffd5d5;box-shadow:none}}
+.q-high .panel,.q-high .card{box-shadow:0 18px 40px #000a,0 0 26px -4px var(--accent),inset 0 1px 0 #ffffff55,inset 0 -12px 24px #0003}
+.q-high #bg::before{content:"";position:absolute;left:50%;top:-40vmax;width:120vmax;height:120vmax;margin-left:-60vmax;border-radius:50%;opacity:.13;
+  background:repeating-conic-gradient(from 0deg,var(--accent) 0 5deg,transparent 5deg 30deg);-webkit-mask-image:radial-gradient(#000,transparent 68%);mask-image:radial-gradient(#000,transparent 68%);animation:rays 60s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.q-high #trophy svg{filter:drop-shadow(0 0 18px #ffd36a)}
+.q-mid #bg .shoot.two,.q-low #bg .shoot,.q-low #create::after,.q-low #start::after{display:none}
+.q-low #bg b,.q-low #time.last,.q-low #overlay b.final,.q-low .table .pl.enter{animation:none}
+@media(prefers-reduced-motion:reduce){#bg .shoot,#create::after,#start::after{display:none}#bg b,#bg::before,#overlay b.final,#time.last,.table .pl.enter,#ask{animation:none!important}}
+/* ---------- گرافیک سینمایی ---------- */
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body.gl #bg>i,body.gl #bg::before,body.gl #bg::after{display:none!important}
+body.gl.q-high .panel,body.gl.q-high .card,body.gl.q-high .pl,body.gl.q-high #welcome,body.gl.q-mid .panel,body.gl.q-mid .card,body.gl.q-mid .pl,body.gl.q-mid #welcome{-webkit-backdrop-filter:none;backdrop-filter:none}
+:is(.q-mid,.q-high) :is(.panel,.card,#welcome){border:2px solid transparent;
+  background:linear-gradient(165deg,#ffffff1f,#ffffff05 34%,#0000 60%,#0003) padding-box,linear-gradient(var(--metal),var(--metal)) padding-box,
+  linear-gradient(135deg,#fff8d6,var(--accent) 18%,#6b4a12 38%,#3b2d78 55%,var(--accent) 78%,#fff8d6) border-box;
+  box-shadow:0 2px 0 #ffffff30 inset,0 16px 30px #000b,0 0 24px -8px var(--accent)}
+body{--metal:rgba(22,18,62,.76)}body.day{--metal:rgba(255,255,255,.78)}
+:is(.q-mid,.q-high) :is(#create,#start,#again,#savePartial,#askYes,#shareFid){color:#3a1f00;text-shadow:0 1px 0 #fff8;border:1px solid #fff3b0;
+  background:linear-gradient(180deg,#fff7c2 0,#ffd95a 44%,#f0a400 52%,#ffbe1f 82%,#ffe27a 100%);
+  box-shadow:0 5px 0 #9a5f00,0 8px 0 #5c3800,0 16px 24px #0009,inset 0 2px 0 #fff,inset 0 -3px 6px #a86400a0}
+:is(.q-mid,.q-high) button:active{transform:translateY(5px) scale(.985);filter:brightness(1.12)}
+:is(.q-mid,.q-high) #overlay b:not(.word){background:linear-gradient(180deg,#fffdf0 8%,#ffe07a 38%,#c47c00 52%,#ffd04a 66%,#fff2b0 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;font-weight:900;
+  filter:drop-shadow(0 2px 0 #9a6200) drop-shadow(0 3px 0 #7a4a00) drop-shadow(0 3px 0 #4d2d00) drop-shadow(0 0 26px var(--accent))}
+:is(.q-mid,.q-high) #overlay b.final{-webkit-background-clip:border-box;background-clip:border-box;color:#ffe07a;border:8px solid transparent;
+  background:radial-gradient(circle at 35% 26%,#8f7bff,#3b2a9a 42%,#0e0830 75%) padding-box,conic-gradient(from 20deg,#fff6c0,#b47200,#ffe27a,#7a4a00,#fff6c0,#b47200,#ffe27a,#7a4a00,#fff6c0) border-box;
+  text-shadow:0 2px 0 #c98a00,0 4px 0 #9a6200,0 6px 0 #6b4200,0 8px 0 #3d2400,0 12px 18px #000,0 0 34px var(--accent);filter:none;box-shadow:0 0 60px var(--accent),0 24px 40px #000c,inset 0 0 40px #000a}
+:is(.q-mid,.q-high) #letter{color:#ffe68a;border-color:transparent;background:radial-gradient(circle at 35% 28%,#8f7bff,#35238c 50%,#0e0830) padding-box,conic-gradient(#fff6c0,#b47200,#ffe27a,#7a4a00,#fff6c0) border-box;
+  text-shadow:0 2px 0 #9a6200,0 4px 0 #4d2d00,0 0 14px var(--accent)}
+:is(.q-mid,.q-high) .pl .ava,:is(.q-mid,.q-high) .friend .ava{filter:drop-shadow(0 4px 4px #000a) saturate(1.2)}
+:is(.q-mid,.q-high) .pl .ava{box-shadow:inset 0 3px 6px #ffffff50,inset 0 -6px 10px #0006,0 0 0 2px #ffe27a,0 0 0 4px #7a4a00,0 6px 10px #000a}
+:is(.q-mid,.q-high) .table::before{border:14px solid transparent;
+  background:radial-gradient(ellipse 46% 36% at 50% 30%,#ffffff45,#0000 70%) padding-box,repeating-radial-gradient(circle at 50% 50%,#0000 0 2px,#00000014 2px 4px) padding-box,
+  radial-gradient(ellipse at 50% 40%,#2fc487,#107a4e 55%,#043323) padding-box,
+  conic-gradient(from 0deg,#e9b96a,#5a3210 9%,#b97a34 20%,#3d1f08 33%,#d9a04e 47%,#4a2509 60%,#b97a34 74%,#3d1f08 87%,#e9b96a) border-box;
+  box-shadow:inset 0 0 0 2px #ffd36ab0,inset 0 8px 34px #000b,0 0 0 2px #ffd36a,0 8px 0 #6b3f15,0 15px 0 #3a2008,0 20px 0 #241203,0 40px 46px #000d,0 0 46px -6px var(--accent)}
+:is(.q-mid,.q-high) .table .center{font-size:21px;color:#ffe9a8;text-shadow:0 2px 0 #7a4a00,0 4px 8px #000c,0 0 18px #ffd36a80}
+:is(.q-mid,.q-high) #logo{filter:drop-shadow(0 10px 6px #000a)}
+.q-high #trophy{position:relative;isolation:isolate}
+.q-high #trophy::before{content:"";position:absolute;left:50%;top:50%;width:330px;height:330px;margin:-165px 0 0 -165px;z-index:-1;border-radius:50%;opacity:.5;
+  background:repeating-conic-gradient(#ffe27a 0 6deg,#0000 6deg 22deg);-webkit-mask-image:radial-gradient(#000 10%,#0000 68%);mask-image:radial-gradient(#000 10%,#0000 68%);animation:rays 14s linear infinite}
+:is(.q-mid,.q-high) #podium .block{box-shadow:inset 0 3px 0 #ffffffb0,inset 12px 0 18px #ffffff30,inset -14px 0 20px #0006,0 14px 22px #000a,0 0 22px -6px var(--a)}
+#pop,#flash{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:44}
+#flash{z-index:46;background:radial-gradient(circle,#fffdf0,#ffd36a80 45%,#0000 75%);opacity:0}
+@media(prefers-reduced-motion:reduce){#pop,#flash{display:none}#trophy::before{animation:none!important}}
 </style>
 </head>
 <body>
@@ -245,14 +435,15 @@ body.day #welcome{color:#3a2405}
 
 <section id="home" class="screen on">
   <div id="logo">
-    <svg viewBox="0 0 320 156" role="img" aria-label="RAHMAT ESM FAMIL">
+    <svg viewBox="0 -26 320 182" role="img" aria-label="RAHMAT ESM FAMIL">
       <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".55" stop-color="#ffc52e"/><stop offset="1" stop-color="#d68a00"/></linearGradient>
       <linearGradient id="royal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f6ff0"/><stop offset="1" stop-color="#7b2fc4"/></linearGradient></defs>
       <path d="M38 30H282Q300 30 300 48V112Q300 130 282 130H38Q20 130 20 112V48Q20 30 38 30Z" fill="url(#royal)" stroke="url(#gold)" stroke-width="5"/>
       <rect x="96" y="12" width="128" height="34" rx="17" fill="url(#gold)" stroke="#7a4a00" stroke-width="2"/>
+      <path d="M128 13L121-13L143-1L160-23L177-1L199-13L192 13Z" fill="url(#gold)" stroke="#7a4a00" stroke-width="2.5" stroke-linejoin="round"/><g fill="#ff5f8f" stroke="#7a4a00"><circle cx="121" cy="-14" r="4"/><circle cx="160" cy="-21" r="5"/><circle cx="199" cy="-14" r="4"/></g>
       <text x="160" y="35" text-anchor="middle" font-size="19" font-weight="900" letter-spacing="3" fill="#3a2405" direction="ltr">RAHMAT</text>
       <text x="160" y="94" text-anchor="middle" font-size="47" font-weight="900" fill="url(#gold)" stroke="#4a2a00" stroke-width="6" paint-order="stroke" direction="rtl">اسم فامیل</text>
-      <text x="160" y="119" text-anchor="middle" font-size="12" font-weight="bold" letter-spacing="5" fill="#fff" direction="ltr">ESM FAMIL • V13</text>
+      <text x="160" y="119" text-anchor="middle" font-size="12" font-weight="bold" letter-spacing="5" fill="#fff" direction="ltr">ESM FAMIL • V14</text>
       <g transform="translate(285 118) rotate(40)"><rect x="-7" y="-34" width="14" height="46" rx="2" fill="#ffd36a" stroke="#4a2a00" stroke-width="2"/><path d="M-7 12H7L0 28Z" fill="#f3d3a4" stroke="#4a2a00" stroke-width="2"/><rect x="-7" y="-42" width="14" height="9" rx="3" fill="#ff6b8a" stroke="#4a2a00" stroke-width="2"/></g>
       <g fill="url(#gold)"><path d="M28 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path d="M292 10l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/><path d="M30 134l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></g>
     </svg>
@@ -271,6 +462,7 @@ body.day #welcome{color:#3a2405}
     <p style="font-size:13px">عکس از سرور رایگان عمومی می‌گذرد؛ عکس شخصی و خانوادگی نگذارید.</p>
   </div>
   <div id="avatars" class="row" hidden></div>
+  <div id="framePick" hidden></div>
   <div class="panel">
     <button id="create">🎮 ساختن اتاق</button>
     <label class="check"><input type="checkbox" id="public"> اتاق عمومی (بازیکنان ناشناس هم آن را می‌بینند)</label>
@@ -279,6 +471,17 @@ body.day #welcome{color:#3a2405}
     <input id="join" inputmode="numeric" maxlength="7" placeholder="کد اتاق (۵ رقم)">
     <button id="joinBtn" class="blue">پیوستن به دوستان</button>
   </div>
+  <div id="lanBox" class="panel">
+    <h3>📶 بدون انترنت (هات‌سپات)</h3>
+    <div id="lanApp" hidden>
+      <p class="lanHelp">یک موبایل هات‌سپات روشن کند و «میزبان» را بزند. دومی به آن وصل شود و «پیوستن» را بزند.</p>
+      <button id="lanHost">میزبان (هات‌سپات من)</button>
+      <button id="lanJoin" class="blue">پیوستن به هات‌سپات دوستم</button>
+      <input id="lanAt" inputmode="decimal" maxlength="21" dir="ltr" placeholder="نشانی (فقط اگر وصل نشد)">
+    </div>
+    <p id="lanWeb" class="lanHelp">برای این کار موبایلِ میزبان باید <a href="https://github.com/rhmtgldydwrany-eng/RAHMAT-ESM-FAMIL/releases/download/app/rahmat-esm-famil.apk">اپ تازهٔ اندروید</a> را نصب کند.</p>
+  </div>
+  <button id="friendsBtn" class="blue">👥 دوستان و دعوت</button>
   <div class="tiles">
     <button id="findOpen" class="tile t1"><b>🌍</b>پیدا کردن حریف</button>
     <button id="practice" class="tile t2"><b>✏️</b>تمرین آفلاین</button>
@@ -291,6 +494,10 @@ body.day #welcome{color:#3a2405}
   <div id="msg" role="status" aria-live="polite"></div>
   <p id="wins"></p>
   <div class="row"><button id="soundToggle" class="chip">صدا: روشن</button><button id="musicToggle" class="chip"></button><button id="themeToggle" class="chip"></button></div>
+  <div class="panel" id="look"><h3>🎨 ظاهر دلخواه</h3>
+    <div id="accents" class="dots"><input type="color" id="custom" aria-label="رنگ دلخواه"></div>
+    <select id="gfx" aria-label="کیفیت گرافیک"><option value="low">گرافیک: کم</option><option value="mid">گرافیک: متوسط</option><option value="high">گرافیک: بالا</option></select>
+  </div>
   <button id="adminBtn" class="purple">⚙️ مدیریت بازی</button>
   <button id="install" class="ghost" hidden>📲 نصب بازی روی تلفن</button>
   <button id="testBtn" class="ghost">🔌 آزمایش اتصال</button><div id="testList"></div>
@@ -362,9 +569,18 @@ body.day #welcome{color:#3a2405}
   <button id="aBack" class="green">ذخیره و برگشت</button>
 </section>
 
+<section id="friends" class="screen">
+  <h2>👥 دوستان</h2>
+  <div class="panel"><p>آیدی شما:</p><b id="myFid"></b><button id="shareFid">📤 فرستادن آیدی</button></div>
+  <div class="panel"><input id="friendId" inputmode="numeric" maxlength="8" placeholder="آیدی دوست (۸ رقم)"><button id="addFriend" class="green">➕ افزودن دوست</button></div>
+  <div class="panel" id="friendList"></div>
+  <button id="friendsBack" class="ghost">برگشت</button>
+</section>
+
 <section id="lobby" class="screen">
   <p id="welcome" hidden></p>
-  <p>کد اتاق را به دوستان‌تان بفرستید</p>
+  <p id="codeHelp">کد اتاق را به دوستان‌تان بفرستید</p>
+  <div id="lanInfo" class="panel" hidden></div>
   <div id="code"></div>
   <button id="share" class="ghost">📤 فرستادن دعوت</button>
   <div id="lobbyPlayers" class="players"></div>
@@ -378,6 +594,7 @@ body.day #welcome{color:#3a2405}
     <button id="adminLobby" class="purple">⚙️ مدیریت بازی</button><p id="selectedCount"></p><div class="row"><button id="allCats" class="chip">همه دسته‌ها</button><button id="defaultCats" class="chip">دسته‌های اصلی</button></div><button id="start" class="green">شروع بازی</button>
   </div>
   <p id="wait">منتظر باشید تا سازندهٔ اتاق بازی را شروع کند…</p>
+  <div class="panel" id="invitePanel"><h3>👥 دعوت دوستان</h3><div id="inviteList"></div></div>
   <button class="ghost leave">خروج</button>
 </section>
 
@@ -409,12 +626,14 @@ body.day #welcome{color:#3a2405}
 <section id="end" class="screen">
   <div id="trophy"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 12H72V36Q72 58 50 60Q28 58 28 36Z" fill="#ffcf50" stroke="#9a6200" stroke-width="3"/><path d="M28 20H14Q14 42 32 44M72 20H86Q86 42 68 44" fill="none" stroke="#ffcf50" stroke-width="6"/><rect x="45" y="59" width="10" height="17" fill="#e0a52c"/><rect x="30" y="76" width="40" height="14" rx="3" fill="#7b2fc4" stroke="#ffcf50" stroke-width="3"/><path d="M50 21l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#fff"/></svg></div>
   <h1 id="winner"></h1>
+  <div id="champ"></div>
   <div id="podium"></div>
   <div class="panel"><table id="ranking"></table></div>
   <button id="again">بازی دوباره</button><button id="shareResult" class="blue">📤 فرستادن نتیجه</button><button id="summary" class="ghost">جزئیات امتیازها</button><div id="history"></div>
   <button class="ghost leave">خروج</button>
 </section>
 
+<div id="ask" hidden role="alertdialog"><span id="askText"></span><div><button id="askYes" class="green"></button><button id="askNo">نه</button></div></div>
 <div id="link" hidden>⚠️ ارتباط ضعیف است؛ در حال وصل شدن…</div>
 <div id="overlay" hidden><b></b><span id="ovSub"></span></div>
 <div id="reactions" hidden></div>
@@ -430,6 +649,17 @@ const BROKERS = [
   'wss://broker.hivemq.com:8884/mqtt',
   'wss://test.mosquitto.org:8081/mqtt'
 ];
+/* ---------- بازی بدون انترنت (هات‌سپات) ---------- */
+// LAN = وصل به موبایلِ میزبان؛ سرور آن داخل برنامهٔ اندروید است
+const LAN = (() => {
+  if (window.LAN_GUEST) return { at: location.host, host: false };
+  const q = new URLSearchParams(location.search), at = q.get('lan') || '';
+  if (location.protocol !== 'file:' || !/^[0-9.]+:[0-9]+$/.test(at)) return null;
+  try { if (q.get('n')) localStorage.setItem('ef-name', q.get('n').slice(0, 14)); if (q.get('a')) localStorage.setItem('ef-av', q.get('a')); } catch (_) {}
+  return { at, host: q.get('me') === '1' };
+})();
+const LAN_CODE = '10000';
+if (LAN) BROKERS.splice(0, BROKERS.length, `ws://${LAN.at}/mqtt`);
 const enc = new TextEncoder(), dec = new TextDecoder();
 const str = s => { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; };
 function packet(type, body) {
@@ -482,7 +712,7 @@ const CATS = ['اسم', 'فامیل', 'شهر', 'کشور', 'حیوان', 'می�
 const LETTERS = [...'ابپتجچخدرزسشعفقکگلمنوهی'];
 const ALL_LETTERS = [...'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی'];
 const BASE_CATS = CATS.length;
-const AVATARS = ['🦁', '🦊', '🐼', '🐯', '🦉', '🐰', '🐺', '🐸', '🐵', '🐨', '🦄', '🐙', '🦅', '🐬', '🐧', '🦖', '👨', '👩', '🧕', '👳', '👦', '👧', '🥷', '🧙'];
+const AVATARS = ['🦁', '🦊', '🐼', '🐯', '🦉', '🐰', '🐺', '🐸', '🐵', '🐨', '🦄', '🐙', '🦅', '🐬', '🐧', '🦖', '👨', '👩', '🧕', '👳', '👦', '👧', '🥷', '🧙', '🐲', '🦋', '🦚', '🐢', '🦈', '🐝', '🤠', '👑', '🚀', '⚽', '🌟', '💎'];
 const COLORS = ['#ffc93c', '#4fd1ff', '#ff6b8a', '#7dff8a', '#c792ff', '#ff9f43', '#ffffff', '#2ee6c5'];
 const MAX = 8;
 const myId = saved('ef-id') || (typeof crypto !== 'undefined' && crypto.getRandomValues ? Array.from(crypto.getRandomValues(new Uint32Array(2)), n => n.toString(36)).join('') : Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 12);
@@ -502,7 +732,7 @@ const topicPlayers = () => `esmfamil/v1/${code}/p`;
 const num = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
 const clean = (v, n) => String(v == null ? '' : v).slice(0, n).trim();
 const say = t => $('msg').textContent = t;
-const show = id => { document.body.classList.toggle('nav', ['home', 'shop', 'gift', 'badges', 'board'].includes(id)); if (id !== 'home') guardBack(); document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.id === { home: 'homeBtn', shop: 'shopBtn', gift: 'giftBtn', badges: 'badgeBtn', board: 'boardBtn' }[id])); if (!$(id).classList.contains('on')) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); scrollTo(0, 0); } };
+const show = id => { document.body.classList.toggle('nav', ['home', 'shop', 'gift', 'badges', 'board', 'friends'].includes(id)); if (id !== 'home') guardBack(); document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.id === { home: 'homeBtn', shop: 'shopBtn', gift: 'giftBtn', badges: 'badgeBtn', board: 'boardBtn' }[id])); if (!$(id).classList.contains('on')) { const old = document.querySelector('.screen.on'); $(id).classList.remove('leaving'); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); if (old && !document.body.classList.contains('q-low')) { old.classList.add('leaving'); setTimeout(() => old.classList.remove('leaving'), 230); } scrollTo(0, 0); } };
 const norm = w => String(w).replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[آأإ]/g, 'ا').replace(/ة/g, 'ه').replace(/[\u064B-\u065F\u200c\u200d\s]/g, '');
 const startsOk = (w, letter) => norm(w).length > 1 && norm(w)[0] === letter;
 
@@ -578,7 +808,7 @@ function intro() {
   if (S.time < S.len - 1) return;              // وسط دور وارد شده‌ایم
   const box = $('overlay'), b = box.querySelector('b'); box.hidden = false;
   const step = (at, text, sound) => introSteps.push(setTimeout(() => {
-    b.textContent = text; b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; if (sound) sfx(sound);
+    b.textContent = text; introLight(at === 2750); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; if (sound) sfx(sound);
   }, at));
   step(0, '۳', 'count'); step(700, '۲', 'count'); step(1400, '۱', 'count');
   for (let i = 0; i < 8; i++) step(2100 + i * 80, pick(LETTERS));
@@ -701,18 +931,19 @@ function begin() {
 async function createRoom() {
   begin(); isHost = true; publicRoom = $('public').checked; say('در حال وصل شدن…'); const s = session;
   for (let b = 0; b < BROKERS.length; b++) {
-    code = String(b + 1) + String(Math.floor(1000 + Math.random() * 9000));
+    code = LAN ? LAN_CODE : String(b + 1) + String(Math.floor(1000 + Math.random() * 9000));
     try { await connect(); } catch (_) { if (s !== session) return; continue; }
     if (s !== session) return;
     S.pl = [player(myId, myName, myAv, 0, wallet().frame)]; S.welcome = admin().welcome; joined = true; say(''); render(); announce(); return;
   }
-  leave('وصل نشد. انترنت را ببینید و دوباره امتحان کنید.');
+  leave(LAN ? 'میزبانی شروع نشد. برنامه را ببندید و دوباره باز کنید.' : 'وصل نشد. انترنت را ببینید و دوباره امتحان کنید.');
 }
 async function joinRoom(c) {
   c = c.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+  if (LAN) c = LAN_CODE;
   if (c.length !== 5 || !BROKERS[Number(c[0]) - 1]) return say('کد اتاق ۵ رقم است.');
-  begin(); isHost = false; code = c; try { sessionStorage.setItem('ef-room', c); } catch (_) {} say('در حال وصل شدن…'); const s = session;
-  try { await connect(); } catch (_) { if (s === session) leave('وصل نشد. انترنت را ببینید.'); return; }
+  begin(); isHost = false; code = c; if (!LAN) try { sessionStorage.setItem('ef-room', c); } catch (_) {} say('در حال وصل شدن…'); const s = session;
+  try { await connect(); } catch (_) { if (s === session) leave(LAN ? 'وصل نشد. هات‌سپات را ببینید؛ VPN خاموش باشد و میزبان منتظر باشد.' : 'وصل نشد. انترنت را ببینید.'); return; }
   lastHeard = performance.now();
 }
 function goodbye() {
@@ -936,15 +1167,30 @@ function checkFields() {
 }
 const seenPlayers = new Set();
 function chips(box, withRound) {
-  $(box).replaceChildren(...S.pl.map(p => {
+  const mine = Math.max(0, S.pl.findIndex(p => p.id === myId));
+  $(box).classList.add('table');
+  const seats = withRound ? S.pl.length : MAX, order = [0, 4, 2, 6, 1, 7, 3, 5];
+  const place = slot => ({ angle: Math.PI / 2 + 2 * Math.PI * slot / seats });
+  $(box).replaceChildren(...S.pl.map((p, i) => {
     const d = el('div', null, 'pl'), t = el('div'); d.style.borderColor = COLORS[p.slot];
     t.append(el('b', p.name + (p.id === myId ? ' (شما)' : '')));
+    if (!withRound) t.firstChild.prepend(el('i', null, 'dot'));
     if (withRound) t.append(el('span', '★ ' + (p.score + roundTotal(p.id))));
     d.append(avEl(p), t);
+    // خودم همیشه پایین میز می‌نشینم
+    const nth = i === mine ? 0 : i < mine ? i + 1 : i;
+    const { angle } = place(withRound ? nth : order[nth]);
+    d.style.left = 50 + 36 * Math.cos(angle) + '%'; d.style.top = 49 + 38 * Math.sin(angle) + '%';
     if (box === 'lobbyPlayers' && isHost && !offline && p.id !== myId) { const x = el('button', '✕', 'ghost kick'); x.setAttribute('aria-label', 'بیرون کردن ' + p.name); x.onclick = () => kick(p); d.append(x); }
-    if (box === 'lobbyPlayers' && !seenPlayers.has(p.id)) { seenPlayers.add(p.id); d.classList.add('enter'); if (p.id !== myId) sfx('join'); }
+    if (box === 'lobbyPlayers' && !seenPlayers.has(p.id)) { seenPlayers.add(p.id); d.classList.add('enter'); if (p.id !== myId) sfx('join'); setTimeout(() => { if (d.isConnected && d.offsetParent) burstAt(d); }, 650); }
     return d;
-  }));
+  }), ...(withRound ? [] : order.slice(S.pl.length).map(slot => {
+    const b = el('button', '＋', 'seat'), { angle } = place(slot);
+    b.type = 'button'; b.setAttribute('aria-label', 'جای خالی؛ دعوت دوست');
+    b.style.left = 50 + 36 * Math.cos(angle) + '%'; b.style.top = 49 + 38 * Math.sin(angle) + '%';
+    b.onclick = () => (offline || LAN ? null : $('invitePanel').scrollIntoView({ behavior: 'smooth' }));
+    return b;
+  })), el('div', withRound ? `دور ${S.round} از ${S.rounds}` : `اسم فامیل\n${S.pl.length} / ${MAX}`, 'center'));
 }
 let lastKey = '', lastPhase = '', audioCtx = null;
 function tone() { if (!soundOn) return; try { const A=window.AudioContext||window.webkitAudioContext; if(!A)return; audioCtx=audioCtx||new A(); if(audioCtx.state==='suspended') audioCtx.resume(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(), t=audioCtx.currentTime; o.type='sine'; o.frequency.value=660; g.gain.setValueAtTime(0.045,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.13); o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+0.14); } catch(_){} }
@@ -954,8 +1200,8 @@ function render() {
   keepAwake();
   const phase=roundKey()+':'+S.ph; if(S.ph!=='play') stopVoice(); if(phase!==lastPhase){lastPhase=phase; if(['play','review','end'].includes(S.ph)) tone();
     lastBeep=-1; if(S.ph==='play') intro(); else stopIntro();
-    if(S.ph==='end'){ const r=S.pl.slice().sort((a,b)=>b.score-a.score); record(r); if(r.length && r[0].id===myId) { confetti(); sfx('win'); } }
-    onPhase();}
+    if(S.ph==='end'){ const r=S.pl.slice().sort((a,b)=>b.score-a.score); record(r); if(r.length && r[0].id===myId) { confetti(); sfx('win'); } fireworks(); }
+    onPhase(); lookRound();}
   if ($('admin').classList.contains('on') && S.ph === 'lobby') { $('reactions').hidden = true; return; }
   $('reactions').hidden = offline || !['lobby','review','end'].includes(S.ph);
   if (S.ph === 'play' || S.ph === 'collect') {
@@ -980,24 +1226,31 @@ function render() {
   if (key === lastKey && $(S.ph).classList.contains('on')) return;
   lastKey = key; show(S.ph);
   if (S.ph === 'lobby') {
-    $('code').textContent = offline ? 'آفلاین' : code; $('share').style.display = offline ? 'none' : ''; chips('lobbyPlayers', false);
+    $('invitePanel').hidden = offline; if (!offline && !LAN) dial().then(ping);
+    $('code').textContent = offline ? 'آفلاین' : LAN ? '📶' : code; $('share').style.display = offline || LAN ? 'none' : ''; chips('lobbyPlayers', false);
     $('selectedCount').textContent = 'دسته‌های انتخاب‌شده: ' + chosen.size;
     $('setup').style.display = isHost ? '' : 'none'; $('wait').style.display = isHost ? 'none' : '';
     $('welcome').hidden = !S.welcome; $('welcome').textContent = '📢 ' + (S.welcome || '');
   } else if (S.ph === 'review') {
     $('reviewTitle').textContent = `دور ${S.round} — حرف «${S.letter}»` + (S.special === 'final' ? ' 🏆×۲' : S.special === 'speed' ? ' ⚡' : '');
     document.querySelector('#review > p').textContent = offline ? 'درستی واژه‌ها را بررسی کنید؛ برای حذف امتیاز «قبول نیست» را بزنید. ✓ یعنی واژه در واژه‌نامهٔ بازی است.' : 'جواب نادرست دیدید؟ «قبول نیست» را بزنید. اگر بیشتر بازیکنان رد کنند، امتیاز نمی‌گیرد. ✓ یعنی واژه در واژه‌نامهٔ بازی است.';
+    const opening = revealed !== roundKey(); revealed = roundKey();
     $('table').replaceChildren(...S.cats.map((c, ci) => {
-      const panel = el('div', null, 'panel cat'); panel.append(el('h3', CATS[c] + (ci === S.gcat ? ' ⭐×۲' : '')));
-      for (const p of S.pl) {
+      const panel = el('div', null, 'panel cat cards'); panel.append(el('h3', CATS[c] + (ci === S.gcat ? ' ⭐×۲' : '')));
+      const twins = twinColors(ci);
+      for (const [pi, p] of S.pl.entries()) {
         const word = clean((S.ans[p.id] || [])[ci], 24), pt = num((S.pts[p.id] || [])[ci], 40), k = p.id + ':' + ci;
         const row = el('div', null, 'ans' + (word && !pt ? ' out' : ''));
+        const twin = word && twins.get(norm(word));
+        if (twin) { row.classList.add('twin'); row.style.setProperty('--twin', twin); }
+        if (opening) { row.classList.add('reveal'); row.style.animationDelay = Math.min(ci, 3) * .25 + pi * .12 + 's'; }
         row.append((() => { const w = el('span', p.name, 'who'); w.prepend(avEl(p, true)); return w; })(), el('span', word || '—', 'word'));
         if (word && startsOk(word, S.letter) && known(S.cats[ci], word)) row.append(el('span', '✓', 'known'));
         if (word && (offline || p.id !== myId) && startsOk(word, S.letter)) {
           const n = (S.obj[k] || []).length, b = el('button', 'قبول نیست' + (n ? ` (${n})` : ''), myObj.has(k) ? 'on' : '');
           b.onclick = () => vote(p.id, ci, k); row.append(b);
         }
+        if (twin) row.append(el('span', '👥 تکراری', 'same'));
         row.append(el('span', '+' + pt, 'pt')); panel.append(row);
       }
       return panel;
@@ -1011,12 +1264,23 @@ function render() {
     const ranked = S.pl.slice().sort((a, b) => b.score - a.score), best = ranked.filter(p => p.score === (ranked[0] || {}).score);
     const iWon = best.some(p => p.id === myId);
     $('winner').textContent = offline && S.pl.length === 1 ? `امتیاز تمرین شما: ${(ranked[0] || {}).score || 0}` : !best.length ? 'پایان بازی' : best.length > 1 ? 'مساوی! 🤝' : iWon ? 'شما بردید! 🏆' : `${best[0].name} برد! 🏆`;
-    $('ranking').replaceChildren(...ranked.map((p, i) => { const tr = el('tr'); const who = el('td', p.name); who.prepend(avEl(p, true)); tr.append(el('td', i + 1), who, el('td', '★ ' + p.score)); return tr; }));
+    $('ranking').replaceChildren(...ranked.map((p, i) => { const tr = el('tr'); const who = el('td', p.name); who.prepend(avEl(p, true)); who.append(...honors(p, ranked)); tr.append(el('td', i + 1), who, el('td', '★ ' + p.score)); return tr; }));
     $('again').style.display = isHost ? '' : 'none'; showPodium(ranked);
+    $('champ').replaceChildren(...(ranked.length > 1 ? best : []).map(p => {
+      const d = el('div'); d.append(el('b', '🏆'), avEl(p, true), el('span', p.name, 'name'), el('b', '🏆')); return d;
+    }));
     if (offline && S.pl.length === 1 && !wonCounted) { wonCounted=true; try { const best=Number(localStorage.getItem('ef-best')||0); if((ranked[0]?.score||0)>best) localStorage.setItem('ef-best',ranked[0].score); } catch(_){} }
     if (iWon && best.length === 1 && S.pl.length > 1 && !offline && !wonCounted && firstTime('wins')) { wonCounted = true; try { localStorage.setItem('ef-wins', Number(localStorage.getItem('ef-wins') || 0) + 1); } catch (_) {} }
   }
   if (S.ph !== 'end') wonCounted = false;
+}
+// جواب‌های یکسان یک رنگ می‌گیرند؛ هر گروه رنگ خودش
+const TWINS = ['#ffb020', '#ff5fa2', '#35d6ff', '#7be04a'];
+let revealed = '';
+function twinColors(ci) {
+  const count = new Map();
+  for (const p of S.pl) { const w = norm(clean((S.ans[p.id] || [])[ci], 24)); if (w) count.set(w, (count.get(w) || 0) + 1); }
+  return new Map([...count].filter(x => x[1] > 1).map((x, i) => [x[0], TWINS[i % TWINS.length]]));
 }
 function vote(pid, ci, k) {
   const on = !myObj.has(k); on ? myObj.add(k) : myObj.delete(k);
@@ -1081,11 +1345,15 @@ const BADGES = [
   ['✨', 'بی‌نقص', 'در یک دور از همهٔ دسته‌ها امتیاز بگیرید', s => s.perfect >= 1],
   ['🧠', 'ذهن خلاق', '۲۵ جواب یکتا', s => s.unique >= 25],
   ['⚡', 'برق‌آسا', '۵ بار «تمام!» بگویید', s => s.fast >= 5],
-  ['🎖️', 'کهنه‌کار', '۲۰ مسابقه', s => s.games >= 20]
+  ['🎖️', 'کهنه‌کار', '۲۰ مسابقه', s => s.games >= 20],
+  ['👑', 'سلطان میدان', '۱۰ مسابقه را ببرید', s => s.wins >= 10],
+  ['⭐', 'ستارهٔ دور', '۵ بار بهترینِ دور شوید', s => s.mvp >= 5],
+  ['🚀', 'بازیکن فعال', '۱۰ مسابقه بازی کنید', s => s.games >= 10],
+  ['📅', 'همیشه حاضر', '۳ روز پشت سر هم هدیه بگیرید', () => (load('ef-daily', {}) || {}).streak >= 3]
 ];
 function stats() {
   let raw = {}; try { raw = JSON.parse(localStorage.getItem('ef-stats') || '{}') || {}; } catch (_) {}
-  const s = {}; for (const k of ['xp', 'games', 'wins', 'best', 'perfect', 'unique', 'fast']) s[k] = num(raw[k], 1e7);
+  const s = {}; for (const k of ['xp', 'games', 'wins', 'best', 'perfect', 'unique', 'fast', 'mvp']) s[k] = num(raw[k], 1e7);
   return s;
 }
 const rankOf = xp => RANKS.reduce((n, r, i) => xp >= r[0] ? i : n, 0);
@@ -1102,7 +1370,7 @@ function onPhase() {
   if (S.ph === 'review') {
     const pts = S.pts[myId] || [];
     sfx(roundTotal(myId) > 0 ? 'good' : 'bad');
-    progressStats(s => { s.unique += pts.filter((p, i) => p === fullValue(i)).length; if (S.cats.length >= 4 && S.cats.every((_, i) => pts[i] > 0)) s.perfect++; if (stopAsked) s.fast++; });
+    progressStats(s => { s.unique += pts.filter((p, i) => p === fullValue(i)).length; if (S.cats.length >= 4 && S.cats.every((_, i) => pts[i] > 0)) s.perfect++; if (stopAsked) s.fast++; const top = Math.max(...S.pl.map(p => roundTotal(p.id))); if (top > 0 && roundTotal(myId) === top) s.mvp++; });
   }
   if (S.ph === 'end') {
     const me = S.pl.find(p => p.id === myId); if (!me) return;
@@ -1151,8 +1419,9 @@ function showMvp() {
 function showPodium(ranked) {
   const contest = ranked.length > 1;
   $('podium').replaceChildren(...(contest ? [1, 0, 2].filter(i => ranked[i]) : []).map(i => {
-    const d = el('div', null, 'p' + i); d.style.height = [130, 104, 88][i] + 'px';
-    d.append(avEl(ranked[i]), document.createTextNode(['🥇', '🥈', '🥉'][i] + ' ' + ranked[i].name)); return d;
+    const d = el('div', null, 'col p' + i), block = el('div', ['۱', '۲', '۳'][i], 'block'); block.style.height = [108, 78, 58][i] + 'px'; block.style.animationDelay = [.5, .25, 0][i] + 's';
+    if (!i) d.append(el('span', '👑', 'crown'));
+    d.append(avEl(ranked[i]), el('strong', ['🥇', '🥈', '🥉'][i] + ' ' + ranked[i].name), block); return d;
   }));
 }
 
@@ -1170,7 +1439,7 @@ const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); retu
 const today = (offset = 0) => { const d = new Date(Date.now() - offset * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 
 /* ---------- سکه و فروشگاه ---------- */
-const FRAMES = { none: ['ساده', 0], gold: ['طلایی', 150], neon: ['نیون', 250], rainbow: ['رنگین‌کمان', 400], fire: ['آتشین', 600] };
+const FRAMES = { none: ['ساده', 0], gold: ['طلایی', 150], neon: ['نیون', 250], rainbow: ['رنگین‌کمان', 400], fire: ['آتشین', 600], ice: ['یخی', 0], rose: ['گلابی', 0], leaf: ['برگ', 0], galaxy: ['کهکشان', 500] };
 const THEMES = { royal: ['شاهانه', 0, '#0e1a4a,#2a1262'], ocean: ['دریا', 200, '#04344f,#0a6c7d'], sunset: ['غروب', 300, '#4a1550,#c2465a'], emerald: ['زمرد', 300, '#06352a,#0f7a52'] };
 function wallet() {
   const w = load('ef-wallet', {}) || {};
@@ -1363,7 +1632,7 @@ function snapshot() {
 }
 function resume() {
   let m; try { m = JSON.parse(sessionStorage.getItem('ef-live')); } catch (_) {}
-  if (!m || !/^\d{5}$/.test(m.code) || !BROKERS[Number(m.code[0]) - 1] || !(Date.now() - m.t < 120000)) return false;
+  if (!m || !/^\d{5}$/.test(m.code) || (m.code === LAN_CODE) !== !!LAN || !BROKERS[Number(m.code[0]) - 1] || !(Date.now() - m.t < 120000)) return false;
   $('name').value = m.name; if (AVATARS.includes(m.av)) myAv = m.av;
   if (!m.host) { joinRoom(m.code); return true; }
   begin(); isHost = true; code = m.code; S = { ...fresh(), ...m.S }; setExtra(S.extra || []); used = m.used; gone = new Map(m.gone); hints = m.hints; publicRoom = m.publicRoom; deadline = m.deadline; historyLog = m.historyLog; stopAsked = m.stopAsked; myObj = new Set(m.myObj); banned = new Set(m.banned);
@@ -1429,6 +1698,390 @@ function acceptInvite() {
   if (!clean($('name').value, 14)) { say('اول نام خود را بنویسید.'); return $('name').focus(); }
   joinRoom(inviteCode);
 }
+
+/* ---------- ظاهر نسخهٔ ۱۴ ---------- */
+const ACCENTS = [['طلایی', '#ffd36a'], ['فیروزه‌ای', '#3df0ff'], ['گلابی', '#ff6fb5'], ['سبز', '#5cf28e'], ['بنفش', '#b98cff'], ['نارنجی', '#ff9f43']];
+const still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+let gfx = load('ef-gfx', ''), accent = load('ef-accent', '#ffd36a');
+if (!['low', 'mid', 'high'].includes(gfx)) gfx = still || navigator.deviceMemory <= 2 ? 'low' : 'high';
+if (!/^#[0-9a-f]{6}$/i.test(accent)) accent = '#ffd36a';
+
+/* ذرات نور در فضای سه‌بعدی */
+const fxBox = el('canvas'); fxBox.id = 'fx'; $('bg').append(fxBox);
+let dots = [], sprite = null, fxFrame = 0, fxLast = 0;
+function makeSprite() {
+  sprite = el('canvas'); sprite.width = sprite.height = 64;
+  const g = sprite.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, '#ffffff'); r.addColorStop(.18, accent); r.addColorStop(1, accent + '00');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+}
+const newDot = z => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z });
+function drawFx(now) {
+  fxFrame = requestAnimationFrame(drawFx);
+  if (now - fxLast < 32) return;                 // حدود ۳۰ تصویر در ثانیه
+  const dt = Math.min(100, now - fxLast) / 1000; fxLast = now;
+  const w = innerWidth, h = innerHeight;
+  if (fxBox.width !== w || fxBox.height !== h) { fxBox.width = w; fxBox.height = h; }
+  const g = fxBox.getContext('2d'); g.clearRect(0, 0, w, h);
+  const turn = dt * .05, c = Math.cos(turn), s = Math.sin(turn);
+  for (const d of dots) {
+    d.z -= dt * .045;
+    const x = d.x * c - d.y * s; d.y = d.x * s + d.y * c; d.x = x;
+    if (d.z < .12) Object.assign(d, newDot(1));
+    const sx = w / 2 + d.x * w * .34 / d.z, sy = h / 2 + d.y * h * .34 / d.z, size = Math.min(46, 6 / d.z);
+    if (sx < -size || sx > w + size || sy < -size || sy > h + size) { Object.assign(d, newDot(1)); continue; }
+    g.globalAlpha = Math.min(1, (1 - d.z) * 1.6 + .15);
+    g.drawImage(sprite, sx - size / 2, sy - size / 2, size, size);
+  }
+}
+function runFx() {
+  cancelAnimationFrame(fxFrame);
+  const count = gfx === 'high' ? 90 : gfx === 'mid' ? 40 : 0;
+  dots = Array.from({ length: count }, () => newDot(.15 + Math.random() * .85));
+  if (count && !still && !document.hidden) fxFrame = requestAnimationFrame(drawFx);
+}
+document.addEventListener('visibilitychange', runFx);
+
+/* لوگو: خط نور دور قاب */
+const frameLine = document.querySelector('#logo path[fill="url(#royal)"]');
+if (frameLine) {
+  const run = frameLine.cloneNode(); run.removeAttribute('fill'); run.removeAttribute('stroke'); run.removeAttribute('stroke-width');
+  run.setAttribute('class', 'run'); run.setAttribute('pathLength', '100'); frameLine.after(run);
+}
+
+function burst(x, y, color) {
+  if (gfx === 'low' || still) return;
+  const n = gfx === 'high' ? 22 : 10;
+  for (let i = 0; i < n; i++) {
+    const s = el('i', null, 'spark'), a = i / n * 6.283, far = 45 + Math.random() * 75;
+    s.style.left = x + 'px'; s.style.top = y + 'px'; if (color) s.style.setProperty('--accent', color);
+    s.style.setProperty('--dx', Math.cos(a) * far + 'px'); s.style.setProperty('--dy', Math.sin(a) * far + 'px');
+    document.body.append(s); setTimeout(() => s.remove(), 900);
+  }
+}
+const burstAt = node => { const r = node.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2); };
+for (const id of ['savePartial', 'stop']) $(id).addEventListener('click', () => {
+  fields().filter(i => clean(i.value, 24)).forEach(i => { i.classList.remove('sent'); void i.offsetWidth; i.classList.add('sent'); });
+  burstAt($(id));
+});
+function introLight(final) {
+  const box = $('overlay'), b = box.querySelector('b'); b.classList.toggle('final', final);
+  if (gfx === 'low' || still) return;
+  const ring = el('i', null, 'ring'); box.append(ring); setTimeout(() => ring.remove(), 750);
+  if (final) { boom(.7); burst(innerWidth / 2, innerHeight / 2); const l = $('letter'); l.classList.remove('flip'); void l.offsetWidth; l.classList.add('flip'); }
+}
+
+/* نورافشانی در پایان بازی */
+function fireworks() {
+  boom(1); cannons(); setTimeout(() => { if ($('end').classList.contains('on')) cannons(); }, 2100);
+  for (let i = 0; i < 12; i++) setTimeout(() => {
+    if ($('end').classList.contains('on')) burst(innerWidth * (.15 + Math.random() * .7), innerHeight * (.1 + Math.random() * .45), pick(COLORS));
+  }, 300 + i * 330);
+}
+
+/* سیاره‌ها و ستاره‌های دنباله‌دار */
+for (const c of ['planet', 'moon', 'shoot', 'shoot two']) $('bg').append(el('b', null, c));
+
+/* فعال‌ترین بازیکن و امتیاز تازه، در هر دور */
+let tally = { game: -1, words: {} };
+function lookRound() {
+  if (S.ph !== 'review') return;
+  if (tally.game !== S.game) tally = { game: S.game, words: {} };
+  tally.words[S.round] = Object.fromEntries(S.pl.map(p => [p.id, filled(p.id)]));
+  const mine = roundTotal(myId);
+  if (mine > 0 && !still) {
+    const g = el('div', '+' + mine, 'gain'); document.body.append(g); setTimeout(() => g.remove(), 1700);
+    burst(innerWidth / 2, innerHeight * .4);
+  }
+}
+function honors(p, ranked) {
+  const tags = [], words = id => Object.values(tally.words).reduce((n, r) => n + (r[id] || 0), 0);
+  if (ranked.length > 1 && p.score > 0 && p.score === ranked[0].score) tags.push('👑 برنده');
+  const most = Math.max(0, ...ranked.map(q => words(q.id)));
+  if (ranked.length > 1 && tally.game === S.game && words(p.id) === most && ranked.some(q => words(q.id) < most)) tags.push('🔥 فعال‌ترین');
+  return tags.map(t => el('span', t, 'tag'));
+}
+
+/* قاب‌ها در صفحهٔ اصلی */
+function showFrames() {
+  const w = wallet();
+  $('framePick').replaceChildren(...Object.entries(FRAMES).map(([k, [name, price]]) => {
+    const has = !price || w.frames.includes(k), b = el('button', null, w.frame === k ? 'on' : ''), a = el('span', null, 'ava fr-' + k);
+    b.type = 'button'; fillAva(a, myAv, myPic); b.append(a, el('span', has ? name : '🔒 ' + price));
+    b.onclick = () => {
+      if (!has) return toast('این قاب را از فروشگاه با سکه بخرید.');
+      pay(x => { if (!x.frames.includes(k)) x.frames.push(k); x.frame = k; }); refreshProfile(); showFrames(); sfx('good');
+    };
+    return b;
+  }));
+}
+
+/* ---------- گرافیک سینمایی ---------- */
+// آسمان سه‌بعدی با WebGL: سحابی، ستاره، نورافکن و زمین صحنه. اگر گوشی نتواند، ظاهر ساده می‌ماند.
+const SKY = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 res,tilt;uniform float t,day;uniform vec3 acc,deep,mid;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return v;}
+float stars(vec2 p,float k){vec2 g=p*k,i=floor(g),f=fract(g)-.5;float r=h(i);if(r<.86)return 0.;
+ vec2 o=vec2(h(i+7.),h(i+13.))-.5;float d=length(f-o*.6),tw=.55+.45*sin(t*(1.+r*2.)+r*90.);
+ return (smoothstep(.09,0.,d)+.25*smoothstep(.34,0.,d)*step(.975,r))*tw;}
+void main(){
+ vec2 uv=gl_FragCoord.xy/res,p=(gl_FragCoord.xy-.5*res)/res.y;
+ vec3 c=mix(mid,deep,smoothstep(.1,.95,uv.y));
+ vec2 q=p*1.6+tilt*.06;
+ vec2 w=vec2(fbm(q+t*.025),fbm(q+vec2(5.2,1.3)-t*.02));
+ float f=fbm(q*1.3+w*2.2);
+ vec3 neb=mix(vec3(.1,.45,1.),vec3(.95,.22,.75),smoothstep(.3,.7,w.x));
+ c+=neb*smoothstep(.42,.9,f)*.75;
+ c+=acc*pow(max(f-.55,0.),2.)*3.2;
+ c*=.72+.5*smoothstep(.2,.75,fbm(q*2.6-w));
+ vec3 s=vec3(stars(p+tilt*.02+vec2(0,t*.004),14.))*.9+vec3(.7,.85,1.)*stars(p+tilt*.05+vec2(t*.006,0),26.)*.7+acc*stars(p+tilt*.09-vec2(t*.01,0),8.);
+ vec2 o=p-vec2(tilt.x*.12,.66);float a=atan(o.x,-o.y),l=length(o);
+ float beam=pow(n(vec2(a*8.+t*.12,t*.18)),3.)+.6*pow(n(vec2(a*17.-t*.2,3.)),4.);
+ c+=mix(acc,vec3(.65,.82,1.),.45)*beam*smoothstep(1.35,.05,l)*.55;
+ c+=acc*.22/(1.+l*l*38.);
+ c+=s;
+ float hz=.24;
+ if(uv.y<hz){float d=hz-uv.y,z=.11/(d+.012);
+  float gx=(p.x+tilt.x*.03)*z*5.,gz=z*2.4+t*.5;
+  float line=max(smoothstep(.455,.5,abs(fract(gx)-.5)),smoothstep(.43,.5,abs(fract(gz)-.5)));
+  vec3 fl=deep*.45+acc*line*smoothstep(0.,.14,d)*.55;
+  fl+=acc*.3*exp(-pow(p.x*3.2,2.))*smoothstep(0.,.2,d)*(.6+.4*n(vec2(p.x*30.,uv.y*90.-t*2.)));
+  c=mix(c,fl,smoothstep(0.,.025,d)*.92);}
+ c+=acc*exp(-abs(uv.y-hz)*34.)*.34;
+ c*=1.-.55*smoothstep(.25,.95,length(p*vec2(1.25,.8)));
+ c=c/(1.+c*.22)*1.12;
+ if(day>.5){vec3 d0=mix(vec3(1.,.94,.82),vec3(.74,.86,1.),uv.y);c=d0+neb*smoothstep(.45,.9,f)*.14+acc*beam*smoothstep(1.3,.1,l)*.18+s*.25;}
+ gl_FragColor=vec4(c+(h(gl_FragCoord.xy+t)-.5)/255.,1.);
+}`;
+const SKIES = { '': [[.025, .03, .12], [.16, .07, .4]], ocean: [[.01, .07, .15], [.02, .33, .44]], sunset: [[.11, .03, .14], [.55, .18, .27]], emerald: [[.01, .09, .08], [.04, .36, .26]] };
+const glBox = el('canvas'); glBox.id = 'gl'; $('bg').append(glBox);
+let glx = null, glU = null, glFrame = 0, glLast = 0, glScale = 0, slow = 0, frames = 0, glDead = false;
+const tilt = [0, 0], aim = [0, 0];
+addEventListener('pointermove', e => { aim[0] = e.clientX / innerWidth * 2 - 1; aim[1] = 1 - e.clientY / innerHeight * 2; }, { passive: true });
+addEventListener('deviceorientation', e => { if (e.gamma == null) return; aim[0] = Math.max(-1, Math.min(1, e.gamma / 25)); aim[1] = Math.max(-1, Math.min(1, (e.beta - 45) / -30)); });
+function glSetup() {
+  if (glx || glDead) return !!glx;
+  const g = glBox.getContext('webgl', { antialias: false, depth: false, powerPreference: 'low-power' });
+  if (!g) { glDead = true; return false; }
+  const prog = g.createProgram();
+  for (const [kind, src] of [[g.VERTEX_SHADER, 'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'], [g.FRAGMENT_SHADER, SKY]]) {
+    const s = g.createShader(kind); g.shaderSource(s, src); g.compileShader(s); g.attachShader(prog, s);
+  }
+  g.linkProgram(prog);
+  if (!g.getProgramParameter(prog, g.LINK_STATUS)) { glDead = true; return false; }
+  g.useProgram(prog);
+  g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+  const v = g.getAttribLocation(prog, 'v'); g.enableVertexAttribArray(v); g.vertexAttribPointer(v, 2, g.FLOAT, false, 0, 0);
+  glx = g; glU = Object.fromEntries(['res', 'tilt', 't', 'day', 'acc', 'deep', 'mid'].map(k => [k, g.getUniformLocation(prog, k)]));
+  glBox.addEventListener('webglcontextlost', () => { glDead = true; glOff(); });
+  return true;
+}
+function glOff() { cancelAnimationFrame(glFrame); document.body.classList.remove('gl'); glBox.hidden = true; }
+function glDraw(now) {
+  const w = Math.max(2, Math.round(innerWidth * glScale)), h = Math.max(2, Math.round((glBox.clientHeight || innerHeight) * glScale));
+  if (glBox.width !== w || glBox.height !== h) { glBox.width = w; glBox.height = h; glx.viewport(0, 0, w, h); }
+  tilt[0] += (aim[0] - tilt[0]) * .06; tilt[1] += (aim[1] - tilt[1]) * .06;
+  const theme = SKIES[Object.keys(SKIES).find(k => k && document.body.classList.contains('th-' + k)) || ''];
+  glx.uniform2f(glU.res, w, h); glx.uniform2f(glU.tilt, tilt[0], tilt[1]);
+  glx.uniform1f(glU.t, still ? 12 : (now / 1000) % 600); glx.uniform1f(glU.day, document.body.classList.contains('day') ? 1 : 0);
+  glx.uniform3f(glU.acc, ...[1, 3, 5].map(i => parseInt(accent.slice(i, i + 2), 16) / 255));
+  glx.uniform3f(glU.deep, ...theme[0]); glx.uniform3f(glU.mid, ...theme[1]);
+  glx.drawArrays(glx.TRIANGLES, 0, 3);
+}
+function glLoop(now) {
+  glFrame = requestAnimationFrame(glLoop);
+  const gap = now - glLast;
+  if (gap < (gfx === 'high' ? 32 : 41)) return;
+  glLast = now; glDraw(now);
+  // اگر گوشی کند بود، اول دقت تصویر کم می‌شود و بعد تصویر ثابت می‌ماند
+  if (gap < 1000 && ++frames > 8) { slow = gap > 75 ? slow + 1 : Math.max(0, slow - 1); }
+  if (slow > 20) { slow = 0; frames = 0; if (glScale > .3) glScale *= .65; else cancelAnimationFrame(glFrame); }
+}
+function runGl() {
+  cancelAnimationFrame(glFrame);
+  if (gfx === 'low' || !glSetup()) return glOff();
+  glBox.hidden = false; document.body.classList.add('gl');
+  glScale = gfx === 'high' ? .8 : .45; slow = frames = 0; glLast = 0;
+  glDraw(performance.now());
+  if (!still && !document.hidden) glFrame = requestAnimationFrame(glLoop);
+}
+document.addEventListener('visibilitychange', runGl);
+addEventListener('resize', () => { if (document.body.classList.contains('gl')) glDraw(performance.now()); });
+new MutationObserver(() => { if (still && document.body.classList.contains('gl')) glDraw(performance.now()); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+/* کاغذرنگی سه‌بعدی، برق و لرزش صحنه */
+const popBox = el('canvas'); popBox.id = 'pop'; const flashBox = el('div'); flashBox.id = 'flash'; document.body.append(popBox, flashBox);
+let bits = [], popFrame = 0, popLast = 0;
+function popDraw(now) {
+  const dt = Math.min(.05, (now - popLast) / 1000 || .016); popLast = now;
+  const w = popBox.width, h = popBox.height, g = popBox.getContext('2d'); g.clearRect(0, 0, w, h);
+  bits = bits.filter(b => b.y < h + 30);
+  for (const b of bits) {
+    b.vy += 620 * dt; b.vx *= 1 - 1.3 * dt; if (b.vy > 210) b.vy = 210;
+    b.x += (b.vx + Math.sin(now / 260 + b.p) * 30) * dt; b.y += b.vy * dt; b.a += b.s * dt; b.p += b.f * dt;
+    const k = Math.cos(b.p);
+    g.save(); g.translate(b.x, b.y); g.rotate(b.a); g.scale(1, k || .05); g.fillStyle = b.c; g.fillRect(-b.z / 2, -b.z / 3, b.z, b.z * .66);
+    if (k > .75) { g.fillStyle = '#ffffff90'; g.fillRect(-b.z / 2, -b.z / 3, b.z, b.z * .2); }
+    g.restore();
+  }
+  popFrame = bits.length ? requestAnimationFrame(popDraw) : 0;
+}
+function cannons() {
+  if (gfx === 'low' || still) return;
+  popBox.width = innerWidth; popBox.height = innerHeight;
+  const colors = ['#ffe27a', '#f0a400', '#fff3c4', accent, '#3df0ff', '#ff6fb5', '#8f7bff'], n = gfx === 'high' ? 240 : 100;
+  for (let i = 0; i < n; i++) {
+    const left = i % 2, a = (55 + Math.random() * 30) * Math.PI / 180, v = 400 + Math.random() * innerHeight * 1.3;
+    bits.push({ x: left ? -5 : innerWidth + 5, y: innerHeight * .92, vx: Math.cos(a) * v * (left ? 1 : -1), vy: -Math.sin(a) * v,
+      a: Math.random() * 6, s: Math.random() * 8 - 4, p: Math.random() * 6, f: 5 + Math.random() * 9, z: 7 + Math.random() * 9, c: colors[i % colors.length] });
+  }
+  if (!popFrame) { popLast = 0; popFrame = requestAnimationFrame(popDraw); }
+}
+function boom(power) {
+  if (gfx === 'low' || still || !flashBox.animate) return;
+  flashBox.animate([{ opacity: .85 * power }, { opacity: 0 }], { duration: 520, easing: 'ease-out' });
+  if (gfx !== 'high') return;
+  const screen = document.querySelector('.screen.on'), d = 9 * power;
+  if (screen) screen.animate([0, 1, -1, .7, -.5, 0].map((k, i) => ({ transform: `translate(${k * d}px,${(i % 2 ? -1 : 1) * k * d / 2}px)` })), { duration: 380 });
+}
+
+/* رنگ دلخواه و کیفیت */
+function applyLook() {
+  document.body.classList.remove('q-low', 'q-mid', 'q-high'); document.body.classList.add('q-' + gfx);
+  document.body.style.setProperty('--accent', accent); makeSprite(); runFx(); runGl();
+  $('gfx').value = gfx; $('custom').value = accent;
+  for (const b of $('accents').querySelectorAll('button')) b.classList.toggle('on', b.dataset.c === accent);
+}
+function setAccent(c) { accent = c; store('ef-accent', c); applyLook(); }
+for (const [name, c] of ACCENTS) {
+  const b = el('button'); b.type = 'button'; b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', name);
+  b.onclick = () => setAccent(c); $('accents').insertBefore(b, $('custom'));
+}
+$('custom').onchange = e => setAccent(e.target.value);
+$('gfx').onchange = e => { gfx = e.target.value; store('ef-gfx', gfx); applyLook(); };
+applyLook();
+
+/* ---------- دوستان و دعوت ---------- */
+// هر کس یک آیدی ۸ رقمی و یک «صندوق» در سرور رابط دارد. برای دیده شدن در هر سه سرور گوش می‌دهیم.
+let fid = load('ef-fid', '');
+if (!/^\d{8}$/.test(fid)) { fid = String(Math.floor(1e7 + Math.random() * 9e7)); store('ef-fid', fid); }
+let friends = load('ef-friends', []);
+friends = (Array.isArray(friends) ? friends : []).filter(f => f && /^\d{8}$/.test(f.id)).slice(0, 30);
+const seenFriends = new Map(), mail = [], dialing = [], asked2 = new Set(), usedInvites = new Set();
+let friendsKey = '';
+const inbox = id => 'esmfamil/v1/in/' + id;
+const saveFriends = () => store('ef-friends', friends);
+const online = id => Date.now() - (seenFriends.get(id) || 0) < 20000;
+const friendName = f => f.name || 'دوست ' + f.id.slice(-4);
+const me = () => ({ from: fid, n: clean($('name').value || myName, 14) || 'بازیکن', av: myAv, fr: wallet().frame });
+
+async function dial() {
+  if (LAN || document.hidden || (!friends.length && !$('friends').classList.contains('on'))) return;
+  await Promise.all(BROKERS.map(async (url, i) => {
+    if (mail[i] || dialing[i]) return;
+    dialing[i] = true;
+    try { mail[i] = await mqtt(url, inbox(fid), letter, () => { mail[i] = null; }); } catch (_) {}
+    dialing[i] = false;
+  }));
+}
+const post = (to, obj) => mail.forEach(c => c && c.pub(inbox(to), obj));
+function ping() { friends.forEach(f => post(f.id, { t: 'ping', ...me() })); }
+
+function letter(m) {
+  if (!m || typeof m.from !== 'string' || !/^\d{8}$/.test(m.from) || m.from === fid) return;
+  const name = clean(m.n, 14) || 'بازیکن', av = AVATARS.includes(m.av) ? m.av : AVATARS[0], fr = Object.keys(FRAMES).includes(m.fr) ? m.fr : 'none';
+  const f = friends.find(x => x.id === m.from);
+  if (!f) {
+    // کسی که هنوز دوست من نیست فقط می‌تواند یک بار درخواست بدهد
+    if (m.t !== 'ping' || asked2.has(m.from) || joined || !$('ask').hidden) return;
+    asked2.add(m.from);
+    return ask(`${av} ${name} می‌خواهد دوست شما شود.`, 'قبول', () => { addFriend(m.from, { name, av, fr }); seenFriends.set(m.from, Date.now()); post(m.from, { t: 'pong', ...me() }); });
+  }
+  seenFriends.set(f.id, Date.now());
+  if (f.name !== name || f.av !== av || f.fr !== fr) { Object.assign(f, { name, av, fr }); saveFriends(); }
+  if (m.t === 'ping') post(f.id, { t: 'pong', ...me() });
+  if (m.t === 'inv') invited(name, av, m);
+  showFriends();
+}
+function invited(name, av, m) {
+  const c = String(m.code || ''), k = String(m.from) + ':' + String(m.k);
+  if (usedInvites.has(k) || !/^\d{5}$/.test(c) || c === LAN_CODE || !BROKERS[Number(c[0]) - 1] || c === code && joined) return;
+  usedInvites.add(k);
+  if (joined && !['lobby', 'end'].includes(S.ph)) return toast(`${name} شما را دعوت کرد. بعد از این بازی بروید.`);
+  sfx('join');
+  ask(`${av} ${name} شما را به بازی دعوت کرد!`, 'بیا بازی', () => { if (joined) leave(''); show('home'); joinRoom(c); });
+}
+function ask(text, yes, go) {
+  $('askText').textContent = text; $('askYes').textContent = yes; $('ask').hidden = false;
+  $('askYes').onclick = () => { $('ask').hidden = true; go(); };
+}
+$('askNo').onclick = () => { $('ask').hidden = true; };
+
+function addFriend(id, info = {}) {
+  if (friends.some(f => f.id === id)) return true;
+  if (friends.length >= 30) { toast('فهرست دوستان پر است (۳۰ نفر).'); return false; }
+  friends.push({ id, name: '', av: AVATARS[0], fr: 'none', ...info }); saveFriends(); showFriends(); return true;
+}
+function sendInvite(f) {
+  if (!joined || offline) return;
+  post(f.id, { t: 'inv', ...me(), code, k: Date.now() });
+  toast(`دعوت برای ${friendName(f)} فرستاده شد.`);
+}
+async function invite(f) {
+  if (!joined) { show('home'); await createRoom(); }
+  sendInvite(f);
+}
+function friendRow(f, manage) {
+  const row = el('div', null, 'friend' + (online(f.id) ? ' on' : '')), who = el('div', null, 'who2');
+  const name = el('b', friendName(f)); name.prepend(el('i', null, 'dot'));
+  who.append(name, el('span', online(f.id) ? 'آنلاین' : 'آفلاین'));
+  const ava = el('span', null, 'ava fr-' + f.fr); ava.textContent = f.av; row.append(ava, who);
+  if (online(f.id)) { const b = el('button', 'دعوت', 'green inv'); b.onclick = () => invite(f); row.append(b); }
+  if (manage) {
+    const x = el('button', '✕', 'ghost del'); x.setAttribute('aria-label', 'حذف ' + friendName(f));
+    x.onclick = () => { if (!confirm(`${friendName(f)} از دوستان حذف شود؟`)) return; friends = friends.filter(g => g !== f); saveFriends(); showFriends(); };
+    row.append(x);
+  }
+  return row;
+}
+function showFriends() {
+  const key = JSON.stringify(friends.map(f => [f.id, f.name, f.av, f.fr, online(f.id)]));
+  if (key === friendsKey) return; friendsKey = key;
+  const sorted = friends.slice().sort((a, b) => online(b.id) - online(a.id));
+  $('friendList').replaceChildren(...(sorted.length ? sorted.map(f => friendRow(f, true)) : [el('p', 'هنوز دوستی ندارید. آیدی دوست‌تان را بالا بنویسید.')]));
+  $('inviteList').replaceChildren(...(sorted.length ? sorted.map(f => friendRow(f, false)) : [el('p', 'برای دعوت، اول از صفحهٔ خانه «دوستان» دوست اضافه کنید. یا دکمهٔ «فرستادن دعوت» را بزنید.')]));
+}
+async function openFriends() {
+  $('myFid').textContent = fid; friendsKey = ''; showFriends(); show('friends');
+  await dial(); ping();
+}
+$('friendsBtn').onclick = openFriends;
+$('friendsBack').onclick = () => show('home');
+$('addFriend').onclick = async () => {
+  const id = $('friendId').value.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+  if (id.length !== 8) return toast('آیدی ۸ رقم است.');
+  if (id === fid) return toast('این آیدی خود شماست.');
+  if (!addFriend(id)) return;
+  $('friendId').value = ''; await dial(); post(id, { t: 'ping', ...me() }); toast('اضافه شد. وقتی دوست‌تان قبول کند آنلاین دیده می‌شود.');
+};
+$('shareFid').onclick = () => {
+  const text = `آیدی من در بازی اسم فامیل: ${fid}\nمرا در «دوستان» اضافه کن: ${location.protocol === 'https:' ? location.origin + location.pathname : 'https://rhmtgldydwrany-eng.github.io/RAHMAT-ESM-FAMIL/'}`;
+  if (window.AndroidApp && AndroidApp.share) return AndroidApp.share(text);
+  if (navigator.share) return navigator.share({ text }).catch(() => {});
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => toast('آیدی کاپی شد.'), () => toast(fid)); else toast(fid);
+};
+setInterval(() => {
+  if (document.hidden) return;
+  dial().then(ping); showFriends();
+}, 7000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dial().then(ping); });
+showFriends(); dial().then(ping);
 
 /* ---------- نصب روی تلفن ---------- */
 let installEvent = null;
@@ -1596,7 +2249,7 @@ function listen(input, button, cat) {
   try { r.start(); } catch (_) { rec = null; voiceDone(); toast('مایک آماده نشد؛ دوباره بزنید.'); }
 }
 function setClock(t) {
-  $('time').textContent = t; $('time').classList.toggle('low', t <= 10);
+  $('time').textContent = t; $('time').classList.toggle('low', t <= 10); $('time').classList.toggle('last', t > 0 && t <= 5);
   $('time').style.setProperty('--p', Math.round(100 * t / Math.max(1, S.len || S.secs)));
 }
 
@@ -1668,9 +2321,43 @@ $('share').onclick = async () => {
   setTimeout(() => $('share').textContent = '📤 فرستادن دعوت', 2500);
 };
 addEventListener('pagehide', e => { snapshot(); if (!e.persisted && !(isHost && joined && !offline)) goodbye(); });
-$('face').onclick = () => { $('avatars').hidden = !$('avatars').hidden; $('photoBox').hidden = $('avatars').hidden; };
-$('avatars').addEventListener('click', e => { if (e.target.closest('button')) removePhoto(); refreshProfile(); try { localStorage.setItem('ef-av', myAv); } catch (_) {} });
+$('face').onclick = () => { $('avatars').hidden = !$('avatars').hidden; $('photoBox').hidden = $('framePick').hidden = $('avatars').hidden; showFrames(); };
+$('avatars').addEventListener('click', e => { if (e.target.closest('button')) removePhoto(); refreshProfile(); try { localStorage.setItem('ef-av', myAv); } catch (_) {} showFrames(); });
 $('testBtn').onclick = testLink;
+function lanAddresses() {
+  try { return JSON.parse(window.AndroidApp.lanAddresses()).filter(a => /^[0-9.]+:[0-9]+$/.test(a)); } catch (_) { return []; }
+}
+let lanShown = '';
+function showLanInfo() {
+  if (!LAN.host) return;
+  const list = lanAddresses(), key = 'x' + list.join();
+  if (key === lanShown) return; lanShown = key;
+  const lines = list.map(a => { const b = el('b', 'http://' + a); b.dir = 'ltr'; return b; });
+  $('lanInfo').replaceChildren(...(list.length
+    ? [el('p', '۱. دوست‌تان به هات‌سپات شما وصل شود.'), el('p', '۲. اگر اپ دارد «پیوستن به هات‌سپات دوستم» را بزند؛ اگر ندارد، در کروم این را بنویسد:'), ...lines]
+    : [el('p', '⚠️ هات‌سپات روشن نیست. آن را روشن کنید.')]));
+}
+function setupLan() {
+  const app = window.AndroidApp;
+  if (!LAN) {
+    if (!app) return;
+    if (!app.hostLan) return;   // اپ قدیمی: پیام «اپ تازه» می‌ماند
+    $('lanApp').hidden = false; $('lanWeb').hidden = true;
+    const who = () => [clean($('name').value, 14) || 'بازیکن', myAv];
+    $('lanHost').onclick = () => app.hostLan(...who());
+    $('lanJoin').onclick = () => app.joinLan(...who(), $('lanAt').value);
+    return;
+  }
+  document.body.classList.add('lan', LAN.host ? 'lanHost' : 'lanGuest');
+  $('lanApp').hidden = true; $('public').parentElement.hidden = true; $('public').checked = false;
+  if (!LAN.host) $('create').parentElement.hidden = true; else $('joinBtn').parentElement.hidden = true;
+  $('lanWeb').textContent = LAN.host ? 'شما میزبان هستید. «ساختن اتاق» را بزنید.' : 'نام خود را بنویسید و «پیوستن به دوستان» را بزنید.';
+  if (app && app.online) {
+    const back = el('button', '🌐 برگشت به بازی آنلاین', 'ghost'); back.onclick = () => app.online(); $('lanBox').append(back);
+  }
+  $('codeHelp').hidden = true; $('lanInfo').hidden = !LAN.host;
+  if (LAN.host) { showLanInfo(); setInterval(showLanInfo, 3000); }
+}
 $('inviteJoin').onclick = acceptInvite; $('inviteNo').onclick = exitInvite; $('install').onclick = install;
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter' && inviteCode) acceptInvite(); });
 $('tourOk').onclick = () => { $('tour').hidden = true; store('ef-tour', true); };
@@ -1695,7 +2382,7 @@ if (!AVATARS.includes(myAv)) myAv = AVATARS[0];
 $('avatars').children[AVATARS.indexOf(myAv)].classList.add('on');
 $('join').value = new URLSearchParams(location.search).get('room') || saved('ef-room') || '';
 if ($('join').value) say($('name').value ? 'برای برگشتن، «پیوستن به دوستان» را بزنید.' : 'نام خود را بنویسید و به اتاق بپیوندید.');
-showWins();
+showWins(); setupLan();
 const asked = new URLSearchParams(location.search).get('room') || '';
 if (!resume() && /^\d{5}$/.test(asked)) startInvite(asked);
 </script>
