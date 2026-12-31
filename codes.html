@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ساختن کد فعال‌سازی</title>
+<style>body{font-family:Tahoma,sans-serif;background:#0e1a4a;color:#fff;max-width:440px;margin:0 auto;padding:16px}input,select,textarea,button{width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:6px 0;border-radius:10px;border:0}button{background:#ffc52e;color:#2a1800;font-weight:bold}textarea{direction:ltr}p{font-size:13px;line-height:1.8}</style>
+</head>
+<body>
+<h2>🔑 کد فعال‌سازی (فقط مدیر بازی)</h2>
+<p>کلید محرمانه (متن فایل SUB_KEY.txt) را بچسبانید. فقط روی همین تلفن می‌ماند و جایی فرستاده نمی‌شود. اول مطمئن شوید پول رسیده است.</p>
+<textarea id="key" rows="4" placeholder="کلید محرمانه"></textarea>
+<input id="uid" inputmode="numeric" maxlength="8" placeholder="آیدی خریدار (۸ رقم)">
+<select id="product"><option value="w">اشتراک یک هفته</option><option value="m">اشتراک یک ماه</option><option value="y">اشتراک یک سال</option><option value="c1">۵۰۰ سکه</option><option value="c2">۳۰۰۰ سکه</option></select>
+<button id="make">ساختن کد</button>
+<textarea id="out" rows="5" readonly></textarea>
+<button id="copy">کاپی کد</button>
+<button id="forget">پاک کردن کلید از این تلفن</button>
+<p id="msg" role="status"></p>
+<script>
+const $ = id => document.getElementById(id);
+const b64 = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const digits = t => t.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '');
+try { $('key').value = localStorage.getItem('ef-sub-key') || ''; } catch (_) {}
+$('make').onclick = async () => {
+  $('out').value = ''; $('msg').textContent = '';
+  const u = digits($('uid').value);
+  if (u.length !== 8) return $('msg').textContent = 'آیدی ۸ رقم است.';
+  try {
+    const jwk = JSON.parse($('key').value.trim());
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const body = b64(new TextEncoder().encode(JSON.stringify({ u, p: $('product').value, n: b64(crypto.getRandomValues(new Uint8Array(6))) })));
+    const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(body));
+    $('out').value = 'EF1.' + body + '.' + b64(new Uint8Array(sig));
+    try { localStorage.setItem('ef-sub-key', $('key').value.trim()); } catch (_) {}
+    $('msg').textContent = 'کد ساخته شد ✓ برای خریدار بفرستید.';
+  } catch (_) { $('msg').textContent = 'کلید درست نیست، یا این صفحه با https باز نشده است.'; }
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('out').value); $('msg').textContent = 'کاپی شد ✓'; } catch (_) { $('out').select(); } };
+$('forget').onclick = () => { try { localStorage.removeItem('ef-sub-key'); } catch (_) {} $('key').value = ''; $('msg').textContent = 'کلید پاک شد.'; };
+</script>
+</body>
+</html>

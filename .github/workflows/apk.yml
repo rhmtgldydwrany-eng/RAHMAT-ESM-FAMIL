@@ -16,6 +16,9 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Build APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
         run: bash android/build.sh
       - name: Publish to release
         env:
@@ -23,3 +26,4 @@ jobs:
         run: |
           gh release view app >/dev/null 2>&1 || gh release create app --title "اسم فامیل برای اندروید" --notes "فایل rahmat-esm-famil.apk را دانلود و نصب کنید."
           gh release upload app android/out/rahmat-esm-famil.apk --clobber
+          gh release edit app --notes "فایل rahmat-esm-famil.apk را دانلود و نصب کنید. (signing: $(cat android/out/signing.txt))"

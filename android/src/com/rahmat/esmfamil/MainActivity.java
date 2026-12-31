@@ -210,11 +210,17 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public void listen() {
+            listenIn("fa-IR");
+        }
+
+        @JavascriptInterface
+        public void listenIn(String wanted) {
+            final String lang = "en-US".equals(wanted) ? "en-US" : "fa-IR";
             runOnUiThread(() -> {
                 Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
                 i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "fa-IR");
-                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "fa-IR");
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang);
                 i.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
                 i.putExtra(RecognizerIntent.EXTRA_PROMPT, "واژه را بگویید");
                 try {

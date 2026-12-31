@@ -1,2 +1,5 @@
 android/out/
 android/assets/
+*.jks
+*.keystore
+KEYSTORE_*
