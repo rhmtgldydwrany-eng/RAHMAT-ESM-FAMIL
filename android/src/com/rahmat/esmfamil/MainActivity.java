@@ -1,9 +1,11 @@
 package com.rahmat.esmfamil;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.LinkProperties;
 import android.net.Network;
@@ -17,6 +19,7 @@ import android.speech.RecognizerIntent;
 import android.util.Base64;
 import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -35,13 +38,15 @@ import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 
 /** بازی را از سایت می‌گیرد تا همیشه تازه باشد؛ بدون انترنت نسخهٔ داخل برنامه را باز می‌کند. */
 public class MainActivity extends Activity {
     private static final String HOME = "https://rhmtgldydwrany-eng.github.io/RAHMAT-ESM-FAMIL/";
     private static final String OFFLINE = "file:///android_asset/index.html";
-    private static final int PICK = 1, VOICE = 2, PORT = 8765;
+    private static final int PICK = 1, VOICE = 2, MIC = 3, PORT = 8765;
+    private PermissionRequest waiting;
     private LanServer lan;
     private int lanPort;
     private WebView web;
@@ -75,6 +80,25 @@ public class MainActivity extends Activity {
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
+            /** فقط مایک، و فقط برای خود بازی. */
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                String origin = String.valueOf(request.getOrigin());
+                if (!(origin.startsWith("https://rhmtgldydwrany-eng.github.io") || origin.startsWith("file:"))
+                        || !Arrays.asList(request.getResources()).contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) {
+                    request.deny();
+                    return;
+                }
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                    allowMic(request);
+                } else if (waiting == null) {
+                    waiting = request;
+                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, MIC);
+                } else {
+                    request.deny();
+                }
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
                 if (chooser != null) chooser.onReceiveValue(null);
@@ -89,6 +113,18 @@ public class MainActivity extends Activity {
             }
         });
         web.loadUrl(HOME);
+    }
+
+    private void allowMic(PermissionRequest request) {
+        request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        if (code != MIC || waiting == null) return;
+        if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) allowMic(waiting);
+        else waiting.deny();
+        waiting = null;
     }
 
     private void open(Intent intent) {
@@ -166,6 +202,12 @@ public class MainActivity extends Activity {
     }
 
     private class Bridge {
+        /** نشان می‌دهد این برنامه اجازهٔ مایک برای گفتگو دارد. */
+        @JavascriptInterface
+        public boolean canTalk() {
+            return true;
+        }
+
         @JavascriptInterface
         public void hostLan(String name, String avatar) {
             runOnUiThread(() -> {

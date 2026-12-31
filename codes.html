@@ -10,7 +10,8 @@
 <p>کلید محرمانه (متن فایل SUB_KEY.txt) را بچسبانید. فقط روی همین تلفن می‌ماند و جایی فرستاده نمی‌شود. اول مطمئن شوید پول رسیده است.</p>
 <textarea id="key" rows="4" placeholder="کلید محرمانه"></textarea>
 <input id="uid" inputmode="numeric" maxlength="8" placeholder="آیدی خریدار (۸ رقم)">
-<select id="product"><option value="w">اشتراک یک هفته</option><option value="m">اشتراک یک ماه</option><option value="y">اشتراک یک سال</option><option value="c1">۵۰۰ سکه</option><option value="c2">۳۰۰۰ سکه</option></select>
+<select id="product"><option value="w">اشتراک یک هفته</option><option value="m">اشتراک یک ماه</option><option value="y">اشتراک یک سال</option><option value="c">سکه</option></select>
+<input id="qty" inputmode="numeric" maxlength="6" placeholder="چند سکه؟ (فقط برای سکه)">
 <button id="make">ساختن کد</button>
 <textarea id="out" rows="5" readonly></textarea>
 <button id="copy">کاپی کد</button>
@@ -25,10 +26,12 @@ $('make').onclick = async () => {
   $('out').value = ''; $('msg').textContent = '';
   const u = digits($('uid').value);
   if (u.length !== 8) return $('msg').textContent = 'آیدی ۸ رقم است.';
+  const what = $('product').value, q = Number($('qty').value.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g, ''));
+  if (what === 'c' && !(q >= 1 && q <= 100000)) return $('msg').textContent = 'تعداد سکه را بنویسید.';
   try {
     const jwk = JSON.parse($('key').value.trim());
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
-    const body = b64(new TextEncoder().encode(JSON.stringify({ u, p: $('product').value, n: b64(crypto.getRandomValues(new Uint8Array(6))) })));
+    const body = b64(new TextEncoder().encode(JSON.stringify({ u, p: what, q: what === 'c' ? q : undefined, n: b64(crypto.getRandomValues(new Uint8Array(6))) })));
     const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(body));
     $('out').value = 'EF1.' + body + '.' + b64(new Uint8Array(sig));
     try { localStorage.setItem('ef-sub-key', $('key').value.trim()); } catch (_) {}
