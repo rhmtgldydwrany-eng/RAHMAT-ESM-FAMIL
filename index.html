@@ -458,6 +458,13 @@ body{--metal:rgba(22,18,62,.76)}body.day{--metal:rgba(255,255,255,.78)}
 body:has(#play.on) #musicFab{display:none}
 #muteBar{width:38px;height:38px;min-width:0;margin:0;padding:0;border-radius:50%;font-size:17px;flex:none}
 body.day #bar{color:#fff}
+.teamline{font-weight:700;font-size:18px}
+.ans.tm0{box-shadow:inset 0 0 0 2px #4fd1ff}.ans.tm1{box-shadow:inset 0 0 0 2px #ff5b5b}
+.suggest{font-size:13px}
+#walletNo{display:block;font-size:24px;letter-spacing:2px;color:var(--accent);user-select:all}
+#evBtn.new::after{content:"●";color:#ff4d4d;margin-inline-start:8px}
+.entry{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #ffffff22;text-align:start}.entry span{flex:1;overflow-wrap:anywhere}
+#ownTools textarea{width:100%;margin-top:8px}
 /* ---------- گفتگو ---------- */
 #talk{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:480px;margin:auto;max-height:78vh;display:flex;flex-direction:column;gap:8px;background:#1b1540;color:#fff;border:1.5px solid #6a5db0;border-bottom:0;border-radius:20px 20px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #000a}
 #talk[hidden],#talk [hidden],#talkBar[hidden],#talkBtn[hidden]{display:none}
@@ -466,6 +473,7 @@ body.day #bar{color:#fff}
 #callBox{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
 #callState{flex-basis:100%;margin:0;text-align:center;font-size:13px;color:#c9c2f2}
 #peers{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+#peers .pair{display:inline-flex;gap:2px}
 #talk #peers button{font-size:13px;padding:4px 9px;background:#2b2455;color:#fff;border:1px solid #6a5db0}
 #msgs{flex:1;min-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-start;background:#120e30;border-radius:12px;padding:8px}
 .msg{max-width:85%;background:#2f2866;border-radius:14px;padding:6px 10px;text-align:start;overflow-wrap:anywhere}
@@ -540,6 +548,7 @@ body.day #bar{color:#fff}
     <p id="lanWeb" class="lanHelp">برای این کار موبایلِ میزبان باید <a href="https://github.com/rhmtgldydwrany-eng/RAHMAT-ESM-FAMIL/releases/download/app/rahmat-esm-famil.apk">اپ تازهٔ اندروید</a> را نصب کند.</p>
   </div>
   <button id="ownerBtn" class="purple" hidden>👑 پنل مالک (واریز سکه)</button>
+  <button id="evBtn" class="green">🏆 مسابقه و چالش</button>
   <button id="vipBtn">💎 اشتراک</button>
   <button id="friendsBtn" class="blue">👥 دوستان و دعوت</button>
   <div class="tiles">
@@ -608,9 +617,16 @@ body.day #bar{color:#fff}
   <div class="panel"><h3>طرح‌ها</h3><select id="currency" aria-label="واحد پول"><option value="AFN">افغانی ؋</option><option value="USD">دالر $</option><option value="GBP">پوند انگلیسی £</option></select><div id="plans"></div></div>
   <div class="panel"><h3>خرید سکه</h3><div id="packs"></div>
     <input id="wantCoins" inputmode="numeric" maxlength="6" placeholder="چند سکه می‌خواهید؟"><button id="wantBuy" class="blue">درخواست خرید</button></div>
-  <div class="panel" id="payInfo" hidden><p id="payText"></p><button id="paySend" class="green">📤 فرستادن درخواست به مدیر</button></div>
+  <div class="panel" id="payInfo" hidden><p id="payText"></p><div id="payWallet" hidden><p>شمارهٔ بکسک حساب‌پی (HesabPay):</p><b id="walletNo" dir="ltr"></b><button id="copyWallet" class="ghost">📋 کاپی شمارهٔ بکسک</button></div><button id="paySend" class="green">📤 فرستادن درخواست به مدیر</button></div>
   <div class="panel"><h3>کد فعال‌سازی</h3><p>آیدی شما: <b id="vipId" dir="ltr"></b></p><input id="codeIn" dir="ltr" autocomplete="off" placeholder="EF1..."><button id="redeem" class="green">فعال کردن کد</button></div>
   <button id="vipBack" class="ghost">برگشت</button>
+</section>
+
+<section id="events" class="screen">
+  <h2>🏆 مسابقه و چالش</h2>
+  <p>شرکت رایگان است؛ هر نفر یک بار. هدیه بعد از معلوم شدن برنده فقط به خود او نشان داده می‌شود.</p>
+  <div id="evCards"></div>
+  <button id="evBack" class="ghost">برگشت</button>
 </section>
 
 <section id="owner" class="screen">
@@ -624,6 +640,18 @@ body.day #bar{color:#fff}
       <button id="ownSend" class="green">واریز کن</button>
       <p id="ownResult" role="status"></p><button id="ownCopy" class="ghost" hidden>کاپی کد (اگر نرسید)</button>
     </div>
+    <div class="panel"><h3>🏆 ساختن مسابقه و چالش</h3>
+      <select id="evKind" aria-label="نوع"><option value="q">سؤال چالش (قرعه‌کشی)</option><option value="m">مسابقهٔ رسمی (بیشترین امتیاز)</option></select>
+      <div id="evQBox"><input id="evQ" maxlength="160" dir="auto" placeholder="سؤال چالش"><input id="evA" maxlength="120" dir="auto" placeholder="جواب درست (اختیاری)"></div>
+      <div id="evMBox" hidden><select id="evLetter" aria-label="حرف"></select><select id="evSecs" aria-label="وقت"><option value="60">۶۰ ثانیه</option><option value="90" selected>۹۰ ثانیه</option><option value="120">۱۲۰ ثانیه</option></select></div>
+      <select id="evHours" aria-label="مدت"><option value="1">یک ساعت</option><option value="24" selected>یک روز</option><option value="72">سه روز</option><option value="168">یک هفته</option></select>
+      <select id="evPrize" aria-label="هدیه"><option value="c">هدیه: سکه</option><option value="w">هدیه: اشتراک یک هفته</option><option value="m">هدیه: اشتراک یک ماه</option><option value="y">هدیه: اشتراک یک سال</option><option value="t">هدیه: چیز دیگر</option></select>
+      <input id="evQty" inputmode="numeric" maxlength="6" placeholder="چند سکه؟">
+      <input id="evText" maxlength="80" dir="auto" placeholder="هدیه چیست؟" hidden>
+      <button id="evMake" class="green">اعلان به همه</button>
+    </div>
+    <div id="ownEvents"></div>
+    <div class="panel"><h3>📝 واژه‌های پیشنهادی</h3><div id="sugList"></div></div>
     <div class="panel"><h3>📒 واریزهای اخیر</h3><div id="ownLog"></div></div>
     <button id="ownForget" class="ghost">پاک کردن کلید از این تلفن</button>
   </div>
@@ -682,6 +710,7 @@ body.day #bar{color:#fff}
   <div id="setup" class="panel">
     <select id="glang" aria-label="زبان حرف‌ها"><option value="fa">حرف‌ها و واژه‌ها: دری / پښتو</option><option value="en">حرف‌ها و واژه‌ها: English</option></select>
     <label class="check"><input type="checkbox" id="rescueOk" checked> اجازهٔ «نجات» با سکه در این مسابقه</label>
+    <label class="check"><input type="checkbox" id="teamMode"> 👥 بازی تیمی: دو تیم (دست‌کم ۴ نفر)</label>
     <div id="modes"></div>
     <p>دسته‌ها</p>
     <div id="cats" class="row"></div>
@@ -701,6 +730,7 @@ body.day #bar{color:#fff}
   <div id="progress" role="progressbar" aria-label="پیشرفت جواب‌ها" aria-valuemin="0" aria-valuemax="100"><div id="progressFill"></div></div>
   <div id="live"></div>
   <div id="special" hidden></div>
+  <p id="myTeam" class="teamline" hidden></p>
   <div id="hostCtl" class="row" hidden><button id="pauseBtn" class="chip">⏸ مکث</button><button id="skipBtn" class="chip">⏭ حرف دیگر</button><button id="plusBtn" class="chip">⏱ +۱۵ ثانیه</button></div>
   <div class="panel"><div id="fields"></div></div>
   <div id="boosts"><button id="rescueBtn" class="purple"></button><button id="timeBtn" class="chip">⏱ +۲۰ ثانیه — 🪙 10</button><button id="letterBtn" class="chip">🔄 حرف تازه — 🪙 15</button></div>
@@ -716,6 +746,7 @@ body.day #bar{color:#fff}
   <div id="mvp" hidden></div>
   <p>جواب نادرست دیدید؟ «قبول نیست» را بزنید. اگر بیشتر بازیکنان رد کنند، امتیاز نمی‌گیرد.</p>
   <div id="table"></div>
+  <p id="teamScore" class="teamline" hidden></p>
   <div id="totals" class="players"></div>
   <div id="adjust" class="panel" hidden><h3>⚙️ اصلاح امتیاز (فقط سازنده)</h3><div id="adjustList"></div></div>
   <button id="next" class="green"></button>
@@ -726,6 +757,7 @@ body.day #bar{color:#fff}
 <section id="end" class="screen">
   <div id="trophy"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 12H72V36Q72 58 50 60Q28 58 28 36Z" fill="#ffcf50" stroke="#9a6200" stroke-width="3"/><path d="M28 20H14Q14 42 32 44M72 20H86Q86 42 68 44" fill="none" stroke="#ffcf50" stroke-width="6"/><rect x="45" y="59" width="10" height="17" fill="#e0a52c"/><rect x="30" y="76" width="40" height="14" rx="3" fill="#7b2fc4" stroke="#ffcf50" stroke-width="3"/><path d="M50 21l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#fff"/></svg></div>
   <h1 id="winner"></h1>
+  <p id="teamEnd" class="teamline" hidden></p>
   <div id="champ"></div>
   <div id="podium"></div>
   <div class="panel"><table id="ranking"></table></div>
@@ -1284,7 +1316,84 @@ const WORDS = `اسم فامیل|Name & Family|اسم فامیل
 این گوشی تماس زنده ندارد؛ پیام صوتی بفرستید.|This phone has no live talk; send a voice message.|دا موبایل ژوندۍ خبرې نه لري؛ غږیز پیغام ولیږئ.
 تماس زنده با {} وصل نشد؛ پیام صوتی بفرستید.|Live talk with {} did not connect; send a voice message.|له {} سره ژوندۍ اړیکه ونه نښته؛ غږیز پیغام ولیږئ.
 {} در گفتگوی زنده است؛ 🎙️ را بزنید.|{} is in live talk; tap 🎙️.|{} په ژوندیو خبرو کې دی؛ 🎙️ ووهئ.
-ارتباط قطع است؛ کمی صبر کنید.|Connection lost; wait a moment.|اړیکه پرې ده؛ لږ صبر وکړئ.`;
+ارتباط قطع است؛ کمی صبر کنید.|Connection lost; wait a moment.|اړیکه پرې ده؛ لږ صبر وکړئ.
+مسدود کردن|Block|بندول
+مسدود شد ✓|Blocked ✓|بند شو ✓
+{} مسدود شود؟ نوشته و صدای او را دیگر نمی‌بینید و نمی‌شنوید.|Block {}? You will no longer see their messages or hear them.|{} بند شي؟ نور به یې پیغامونه ونه وینئ او غږ به یې وانه ورئ.
+شمارهٔ بکسک حساب‌پی (HesabPay):|HesabPay wallet number:|د حساب‌پې بکس شمېره:
+📋 کاپی شمارهٔ بکسک|📋 Copy wallet number|📋 د بکس شمېره کاپي کړئ
+🏆 مسابقه و چالش|🏆 Contests|🏆 سیالي او ننګونه
+شرکت رایگان است؛ هر نفر یک بار. هدیه بعد از معلوم شدن برنده فقط به خود او نشان داده می‌شود.|Entry is free, once per person. The prize is shown only to the winner, after the winner is picked.|ګډون وړیا دی، هر کس یو ځل. ډالۍ د ګټونکي له ټاکلو وروسته یوازې هغه ته ښودل کېږي.
+❓ سؤال چالش|❓ Challenge question|❓ د ننګونې پوښتنه
+🏅 مسابقهٔ رسمی|🏅 Official contest|🏅 رسمي سیالي
+فعلاً چیزی نیست.|Nothing right now.|اوس مهال څه نشته.
+🏆 برنده: {}|🏆 Winner: {}|🏆 ګټونکی: {}
+🎉 شما برنده شدید!|🎉 You won!|🎉 تاسو وګټل!
+🎁 هدیهٔ شما:|🎁 Your prize:|🎁 ستاسو ډالۍ:
+وقت تمام شد؛ منتظر نتیجه باشید.|Time is up; wait for the result.|وخت پای ته ورسېد؛ پایلې ته انتظار وکړئ.
+⏳ تا: {}|⏳ Until: {}|⏳ تر: {}
+✓ ثبت شد؛ منتظر نتیجه باشید.|✓ Saved; wait for the result.|✓ ثبت شو؛ پایلې ته انتظار وکړئ.
+شما این مسابقه را شروع کرده‌اید.|You already started this contest.|تاسو دا سیالي پیل کړې ده.
+فرستادن جواب|Send answer|ځواب ولیږئ
+جواب شما|Your answer|ستاسو ځواب
+جواب را بنویسید.|Type your answer.|ځواب ولیکئ.
+اول در صفحهٔ خانه نام خود را بنویسید.|First type your name on the home screen.|لومړی په کور پاڼه کې خپل نوم ولیکئ.
+▶ شروع (فقط یک بار)|▶ Start (only once)|▶ پیل (یوازې یو ځل)
+فقط یک بار می‌توانید بازی کنید. آماده‌اید؟|You can play only once. Ready?|یوازې یو ځل لوبه کولای شئ. چمتو یاست؟
+🏆 مسابقهٔ تازه آمد!|🏆 A new contest is here!|🏆 نوې سیالي راغله!
+✓ ثبت شد|✓ Saved|✓ ثبت شو
+⚠️ فرستاده نشد؛ وقتی انترنت بود خودش دوباره می‌فرستد.|⚠️ Not sent; it will retry when you are online.|⚠️ ونه لیږل شو؛ انټرنټ چې راشي بیا به یې ولیږي.
+🏅 جواب‌های شما فرستاده شد|🏅 Your answers were sent|🏅 ستاسو ځوابونه ولیږل شول
+🏆 ساختن مسابقه و چالش|🏆 Create a contest|🏆 سیالي جوړول
+نوع|Type|ډول
+سؤال چالش (قرعه‌کشی)|Challenge question (draw)|پوښتنه (پچه)
+مسابقهٔ رسمی (بیشترین امتیاز)|Official contest (top score)|رسمي سیالي (تر ټولو ډېرې نمرې)
+سؤال چالش|Challenge question|د ننګونې پوښتنه
+جواب درست (اختیاری)|Correct answer (optional)|سم ځواب (اختیاري)
+وقت|Time|وخت
+مدت|Duration|موده
+یک ساعت|One hour|یو ساعت
+یک روز|One day|یوه ورځ
+سه روز|Three days|درې ورځې
+هدیه|Prize|ډالۍ
+هدیه: سکه|Prize: coins|ډالۍ: سکې
+هدیه: اشتراک یک هفته|Prize: one week plan|ډالۍ: د یوې اونۍ ګډون
+هدیه: اشتراک یک ماه|Prize: one month plan|ډالۍ: د یوې میاشتې ګډون
+هدیه: اشتراک یک سال|Prize: one year plan|ډالۍ: د یو کال ګډون
+هدیه: چیز دیگر|Prize: something else|ډالۍ: بل شی
+هدیه چیست؟|What is the prize?|ډالۍ څه ده؟
+اعلان به همه|Announce to everyone|ټولو ته اعلان
+سؤال را بنویسید.|Type the question.|پوښتنه ولیکئ.
+بنویسید هدیه چیست.|Type what the prize is.|ولیکئ چې ډالۍ څه ده.
+مسابقهٔ قبلیِ همین نوع بسته و این تازه اعلان شود؟|Close the previous one of this type and announce this?|د همدې ډول پخوانۍ سیالي بنده او دا اعلان شي؟
+به همه اعلان شود؟|Announce to everyone?|ټولو ته اعلان شي؟
+✓ اعلان شد|✓ Announced|✓ اعلان شو
+⚠️ فرستاده نشد؛ انترنت را ببینید و دوباره اعلان کنید.|⚠️ Not sent; check the internet and announce again.|⚠️ ونه لیږل شو؛ انټرنټ وګورئ او بیا اعلان کړئ.
+هنوز کسی نیست که برنده شود.|No eligible entry yet.|لا تر اوسه څوک نشته چې وګټي.
+🏆 برنده اعلان شد|🏆 Winner announced|🏆 ګټونکی اعلان شو
+⚠️ فرستاده نشد؛ «دوباره اعلان» را بزنید.|⚠️ Not sent; tap announce again.|⚠️ ونه لیږل شو؛ «بیا اعلان» ووهئ.
+این مسابقه لغو شود؟|Cancel this contest?|دا سیالي لغوه شي؟
+لغو شد.|Cancelled.|لغوه شوه.
+شرکت‌کننده‌ها: {}|Entries: {}|ګډونوال: {}
+🎲 قرعه‌کشی|🎲 Draw|🎲 پچه
+🏅 اعلان برنده|🏅 Announce winner|🏅 ګټونکی اعلان کړئ
+🔄 گرفتن جواب‌ها|🔄 Fetch answers|🔄 ځوابونه راوړل
+لغو|Cancel|لغوه
+📣 دوباره اعلان|📣 Announce again|📣 بیا اعلان
+در حال گرفتن جواب‌ها…|Fetching answers…|ځوابونه راوړل کېږي…
+✓ فرستاده شد|✓ Sent|✓ ولیږل شو
+👥 بازی تیمی: دو تیم (دست‌کم ۴ نفر)|👥 Team game: two teams (at least 4 players)|👥 ټیمي لوبه: دوه ټیمونه (لږ تر لږه ۴ کسان)
+برای بازی تیمی دست‌کم ۴ بازیکن لازم است.|A team game needs at least 4 players.|ټیمي لوبې ته لږ تر لږه ۴ لوبغاړي پکار دي.
+👥 شما در تیم آبی 🔵 هستید|👥 You are on the blue team 🔵|👥 تاسو په شین ټیم 🔵 کې یاست
+👥 شما در تیم سرخ 🔴 هستید|👥 You are on the red team 🔴|👥 تاسو په سور ټیم 🔴 کې یاست
+تیم آبی برد! 🏆|Blue team wins! 🏆|شین ټیم وګټله! 🏆
+تیم سرخ برد! 🏆|Red team wins! 🏆|سور ټیم وګټله! 🏆
+➕ پیشنهاد واژه|➕ Suggest word|➕ کلمه وړاندیز کړئ
+⚠️ فرستاده نشد. انترنت را ببینید.|⚠️ Not sent. Check the internet.|⚠️ ونه لیږل شو. انټرنټ وګورئ.
+📝 واژه‌های پیشنهادی|📝 Suggested words|📝 وړاندیز شوې کلمې
+پیشنهاد تازه‌ای نیست.|No new suggestions.|نوی وړاندیز نشته.
+رد|Reject|رد
+⚠️ فرستاده نشد؛ با تأیید واژهٔ بعدی دوباره فرستاده می‌شود.|⚠️ Not sent; it goes out with your next approval.|⚠️ ونه لیږل شو؛ له بل تایید سره به ولیږل شي.`;
 var LANG = 'fa';
 try { const v = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ef-lang'); if (v === 'en' || v === 'ps') LANG = v; } catch (_) {}
 const DICT = new Map(), PATTERNS = [];
@@ -1410,7 +1519,7 @@ let net = null, isHost = false, code = '', myName = '', myAv = AVATARS[0], joine
 let lastHeard = 0, lastSend = 0, lastTick = performance.now(), wonCounted = false, builtRound = '', submitted = false, deadline = 0, stopAsked = false, gone = new Map();
 let historyLog = [], soundOn = true, guestDeadline = 0;
 let myObj = new Set(), chosen = new Set([0, 1, 2, 4, 5, 9]);
-const fresh = () => ({ stopBy: '', ph: 'lobby', game: 0, round: 0, rounds: 5, secs: 90, letter: '', time: 0, cats: [], pl: [], ans: {}, obj: {}, pts: {}, deal: 0, len: 90, paused: false, left: 0, special: '', gcat: -1, bonus: {}, adj: {}, fun: true, shuffle: false, pool: [], extra: [], welcome: '', lang: 'fa', rescueOk: true, res: {} });
+const fresh = () => ({ teams: false, stopBy: '', ph: 'lobby', game: 0, round: 0, rounds: 5, secs: 90, letter: '', time: 0, cats: [], pl: [], ans: {}, obj: {}, pts: {}, deal: 0, len: 90, paused: false, left: 0, special: '', gcat: -1, bonus: {}, adj: {}, fun: true, shuffle: false, pool: [], extra: [], welcome: '', lang: 'fa', rescueOk: true, res: {} });
 const roundKey = () => S.game + ':' + S.round + ':' + (S.deal || 0);
 let S = fresh(), used = [];
 
@@ -1419,7 +1528,7 @@ const topicPlayers = () => `esmfamil/v1/${code}/p`;
 const num = (v, max) => Math.max(0, Math.min(max, Math.floor(Number(v) || 0)));
 const clean = (v, n) => String(v == null ? '' : v).slice(0, n).trim();
 const say = t => $('msg').textContent = t;
-const show = id => { document.body.classList.toggle('nav', ['home', 'shop', 'gift', 'badges', 'board', 'friends', 'vip', 'owner'].includes(id)); if (id !== 'home') guardBack(); document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.id === { home: 'homeBtn', shop: 'shopBtn', gift: 'giftBtn', badges: 'badgeBtn', board: 'boardBtn' }[id])); if (!$(id).classList.contains('on')) { const old = document.querySelector('.screen.on'); $(id).classList.remove('leaving'); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); if (old && !document.body.classList.contains('q-low')) { old.classList.add('leaving'); setTimeout(() => old.classList.remove('leaving'), 230); } scrollTo(0, 0); } };
+const show = id => { document.body.classList.toggle('nav', ['home', 'shop', 'gift', 'badges', 'board', 'friends', 'vip', 'owner', 'events'].includes(id)); if (id !== 'home') guardBack(); document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.id === { home: 'homeBtn', shop: 'shopBtn', gift: 'giftBtn', badges: 'badgeBtn', board: 'boardBtn' }[id])); if (!$(id).classList.contains('on')) { const old = document.querySelector('.screen.on'); $(id).classList.remove('leaving'); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); if (old && !document.body.classList.contains('q-low')) { old.classList.add('leaving'); setTimeout(() => old.classList.remove('leaving'), 230); } scrollTo(0, 0); } };
 const norm = w => String(w).replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[آأإ]/g, 'ا').replace(/ة/g, 'ه').toUpperCase().replace(/[\u064B-\u065F\u200c\u200d\s]/g, '');
 const startsOk = (w, letter) => norm(w).length > 1 && norm(w)[0] === letter;
 
@@ -1468,6 +1577,17 @@ const MORE = {
 };
 MORE[3] += ' ختا'; MORE[5] += ' داربی ولیک وانیل یاقوتی'; MORE[7] += ' روناسی';
 for (const [k, v] of Object.entries(MORE)) BANK[k] = [...new Set((BANK[k] + ' ' + v).split(' '))].join(' ');
+
+/* ---------- واژه‌های افغانی: دری و پشتو ---------- */
+const AFGHAN = {
+0: 'گلالی ملالی سپوژمی زرغونه نازو پلوشه فرشته شکیلا ودان ننگیالی توریالی اجمل احمدشاه میرویس خوشحال شکریه حسیبه مرسل هیله وژمه لیمه بهشته مژده سحر خاطول شبنم نجیب وحید فواد فرید نوید سهراب یما',
+2: 'کابل هرات قندهار مزارشریف کندز غزنی گردیز لشکرگاه فراه قلعه‌نو میمنه شبرغان سرپل تالقان فیض‌آباد مهترلام اسدآباد پارون محمودراقی بازارک میدان‌شهر پل‌علم شرنه قلات نیلی فیروزکوه پغمان استالف سروبی شکردره آقچه شولگره دهدادی خلم سپین‌بولدک گذره انجیل غوریان کوهسان شیندند سالنگ گلبهار خنجان دوشی نهرین امام‌صاحب رستاق کشم اشکاشم واخان یکاولنگ ورس جاغوری مالستان گرشک سنگین مارجه پنجوایی ارغنداب نجراب تگاب',
+4: 'مارخور آهو خرگوش روباه شغال پلنگ گرگ کبک بودنه کبوتر مینا خروس مرغ اسپ شتر گاو گاومیش گوسفند بز پشک',
+5: 'انار انگور سیب زردآلو شفتالو آلو آلوبالو گیلاس توت خربوزه تربوز بهی ناک انجیر چارمغز بادام پسته مالته سنتره کینو لیمو کیله منگو امرود سنجد عناب جلغوزه کشمش تلخان خسته مڼه انګور',
+6: 'قابلی چلو منتو آشک بولانی شوربا آش کیچری شوله دلده لاندی سمنک حلیم پکوره سمبوسه فرنی ماقوت جلبی بغلاوه قیماق چکه قروت قروتی دوغ ملیده روت کلچه مستاوه اوماچ کرایی دوپیازه کوفته دلمه چپلی‌کباب سیخ‌کباب تکه‌کباب نرنج‌پلو ماش‌پلو',
+};
+AFGHAN[20] = AFGHAN[5] + ' ' + AFGHAN[6];
+for (const [k, v] of Object.entries(AFGHAN)) BANK[k] = [...new Set((BANK[k] + ' ' + v).split(' '))].join(' ');
 
 /* ---------- ربات ---------- */
 const BOT = { id: 'bot', level: { easy: .4, mid: .68, hard: .93 } };
@@ -1552,10 +1672,17 @@ function react(e) {
   if (isHost) relayReaction(myId, e); else if (net) net.pub(topicPlayers(), { t: 'rx', id: myId, e });
 }
 
+/* ---------- فیلتر واژه‌های بد (نوشته و نام) ---------- */
+// فقط واژه‌های آشکارا زشت؛ «کس»، «خر» و «سگ» واژه‌های عادیِ بازی‌اند
+const wordKey = w => w.replace(/[\u064B-\u065F\u0640\u200c\u200d]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').toLowerCase().replace(/(.)\1+/g, '$1');
+const BAD = new Set('کیر کیرم کیرت کیری کص کسکش کصکش کسکشی جنده جندە قحبه کونی کونده کوس گاییدم گاییدمت گایید بگایم حرامزاده حرومزاده مادرجنده مادرقحبه مادرکونی خارکسه خواهرجنده دیوث دیوس قرمساق بیشرف بیناموس لاشی پدرسگ گوهخور گهخور fuck fucking fucker motherfucker shit bitch asshole dick pussy cunt whore slut bastard kos koskesh koni jende madarjende kirkhar'.split(' ').map(wordKey));
+const polite = text => String(text).split(/([^\p{L}\p{M}\u200c]+)/u).map(w => BAD.has(wordKey(w)) ? '***' : w).join('');
+const niceName = name => polite(name) === name ? name : 'بازیکن';
+
 /* ---------- گفتگو: نوشته، پیام صوتی و تماس زنده ---------- */
 const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'] }];
 const VOICE_TYPES = ['audio/webm', 'audio/mp4', 'audio/ogg'];
-const muted = new Set(), peers = new Map(), talkRate = new Map();
+const muted = new Set(), blocked = new Set(), peers = new Map(), talkRate = new Map();
 let unread = 0, talkStream = null, calling = false, micOff = false, micHeld = false, recorder = null, recBusy = false, recDrop = false, talkKey = '', talkRound = '', voicePlayer = null;
 const roomPublic = () => isHost ? publicRoom : !!S.pub;
 const talkName = id => (S.pl.find(p => p.id === id) || {}).name || '';
@@ -1567,7 +1694,7 @@ function talkSend(m) {
 }
 // صدا فقط به‌شکل متنِ base64 و از نوع‌های شناخته‌شده پذیرفته می‌شود
 function cleanTalk(m) {
-  if (m.t === 'chat') { const x = clean(m.x, 120); return x ? { t: 'chat', id: m.id, x } : null; }
+  if (m.t === 'chat') { const x = polite(clean(m.x, 120)); return x ? { t: 'chat', id: m.id, x } : null; }
   if (typeof m.d !== 'string' || !m.d.length || m.d.length > 220000 || !/^[A-Za-z0-9+/]+=*$/.test(m.d) || !VOICE_TYPES.includes(m.m)) return null;
   return { t: 'vm', id: m.id, d: m.d, m: m.m, s: num(m.s, 15) };
 }
@@ -1587,7 +1714,7 @@ function gotTalk(raw) {
   const m = cleanTalk({ ...raw, id: clean(raw.id, 12) }); if (!m) return;
   const p = S.pl.find(x => x.id === m.id); if (!p || muted.has(m.id)) return;
   const mine = m.id === myId, row = el('div', null, mine ? 'msg mine' : 'msg'), who = el('b', p.name, 'name');
-  row.append(who);
+  row.append(who); row.dataset.from = m.id;
   if (m.t === 'chat') row.append(el('span', m.x, 'msgtext'));
   else {
     let url;
@@ -1690,7 +1817,7 @@ async function sendSdp(id, pc) {
 }
 async function gotRtc(m) {
   const id = clean(m.id, 12);
-  if (roomPublic() || id === myId || !S.pl.some(p => p.id === id)) return;
+  if (roomPublic() || id === myId || blocked.has(id) || !S.pl.some(p => p.id === id)) return;
   if (m.k === 'left') { dropPeer(id); return talkUI(); }
   if (!talkStream) { if (m.k === 'join' && !muted.has(id)) toast(`${talkName(id)} در گفتگوی زنده است؛ 🎙️ را بزنید.`); return; }
   const sdp = typeof m.sdp === 'string' && m.sdp.length < 20000 ? m.sdp : '';
@@ -1704,7 +1831,15 @@ async function gotRtc(m) {
   } catch (_) { dropPeer(id); }
   talkUI();
 }
+function blockPlayer(p) {
+  if (!confirm(`${p.name} مسدود شود؟ نوشته و صدای او را دیگر نمی‌بینید و نمی‌شنوید.`)) return;
+  blocked.add(p.id); muted.add(p.id); dropPeer(p.id); if (voicePlayer) voicePlayer.pause();
+  [...$('msgs').children].forEach(x => { if (x.dataset.from !== p.id) return; if (x.dataset.url) URL.revokeObjectURL(x.dataset.url); x.remove(); });
+  if (isHost && !p.bot) kickNow(p);   // سازندهٔ اتاق او را بیرون هم می‌کند
+  toast('مسدود شد ✓'); talkUI();
+}
 function toggleMute(id) {
+  if (blocked.has(id)) return;
   muted.has(id) ? muted.delete(id) : muted.add(id);
   const x = peers.get(id); if (x) x.audio.muted = muted.has(id);
   if (muted.has(id) && voicePlayer) voicePlayer.pause();
@@ -1728,12 +1863,14 @@ function talkUI() {
   talkText($('callState'), pub ? 'در اتاق عمومی تماس زنده نیست؛ پیام صوتی و نوشته بفرستید.'
     : !talkStream ? 'برای حرف زدنِ زنده، همه باید این دکمه را بزنند.'
     : live ? `وصل با ${live} نفر — حرف بزنید.` : 'منتظر بازیکنان دیگر…');
-  const others = S.pl.filter(p => p.id !== myId && !p.bot), key = JSON.stringify(others.map(p => [p.id, p.name, muted.has(p.id), (peers.get(p.id) || {}).pc?.connectionState === 'connected']));
+  const others = S.pl.filter(p => p.id !== myId && !p.bot), key = JSON.stringify(others.map(p => [p.id, p.name, muted.has(p.id), blocked.has(p.id), (peers.get(p.id) || {}).pc?.connectionState === 'connected']));
   if (key !== talkKey) {
     talkKey = key;
     $('peers').replaceChildren(...others.map(p => {
       const b = el('button', (muted.has(p.id) ? '🔇 ' : (peers.get(p.id) || {}).pc?.connectionState === 'connected' ? '📞 ' : '🔊 ') + p.name, 'name');
-      b.onclick = () => toggleMute(p.id); b.title = 'بی‌صدا کردن'; return b;
+      b.onclick = () => toggleMute(p.id); b.title = 'بی‌صدا کردن';
+      const x = el('button', '🚫', 'block'); x.setAttribute('aria-label', 'مسدود کردن'); x.onclick = () => blockPlayer(p); x.hidden = blocked.has(p.id);
+      const pair = el('span', null, 'pair'); pair.append(b, x); return pair;
     }));
   }
 }
@@ -1751,7 +1888,7 @@ function talkReset() {
   leaveCall(); if (voicePlayer) voicePlayer.pause();
   [...$('msgs').children].forEach(x => x.dataset.url && URL.revokeObjectURL(x.dataset.url));
   $('msgs').replaceChildren(); $('peers').replaceChildren(); $('chatIn').value = '';
-  muted.clear(); talkRate.clear(); unread = 0; talkKey = ''; talkRound = ''; $('talk').hidden = true; $('talkBar').hidden = true;
+  muted.clear(); blocked.clear(); talkRate.clear(); unread = 0; talkKey = ''; talkRound = ''; $('talk').hidden = true; $('talkBar').hidden = true;
   if ($('talkBtn')) $('talkBtn').hidden = true;
 }
 
@@ -1770,7 +1907,7 @@ async function findOpen() {
   try {
     c = await mqtt(BROKERS[0], OPEN_TOPIC, m => {
       if (run !== browseRun || !m || !/^1\d{4}$/.test(m.code)) return;
-      rooms.set(m.code, { name: clean(m.name, 14) || 'بازیکن', n: num(m.n, MAX), at: Date.now() });
+      rooms.set(m.code, { name: niceName(clean(m.name, 14) || 'بازیکن'), n: num(m.n, MAX), at: Date.now() });
     }, () => { if (run === browseRun) stopBrowsing(); });
   } catch (_) { if (run === browseRun) { stopBrowsing(); say('وصل نشد. انترنت را ببینید.'); } return; }
   if (run !== browseRun) return c.close();
@@ -1793,7 +1930,7 @@ function record(ranked) {
   const key = code + ':' + S.game + ':' + session, humans = ranked.filter(p => p.id !== 'bot');
   if (recorded === key || ranked.length < 2 || !firstTime('board')) return; recorded = key;
   const top = ranked[0].score, solo = ranked.filter(p => p.score === top).length === 1;
-  const rows = readBoard().concat(humans.map(p => ({ n: p.name, t: Date.now(), w: solo && p.score === top ? 1 : 0, s: p.score })));
+  const rows = readBoard().concat(humans.map(p => ({ n: p.name, t: Date.now(), w: (S.teams ? isWinner(p, top) : solo && p.score === top) ? 1 : 0, s: p.score })));
   try { localStorage.setItem('ef-board', JSON.stringify(rows.slice(-500))); } catch (_) {}
 }
 function showBoard(days) {
@@ -1831,7 +1968,7 @@ async function reconnect(wait = 1500) {
 }
 function begin() {
   stopBrowsing(); leave('');
-  myName = clean($('name').value, 14) || 'بازیکن';
+  myName = niceName(clean($('name').value, 14) || 'بازیکن');
   $('create').disabled = $('joinBtn').disabled = true;
   try { localStorage.setItem('ef-name', myName); localStorage.setItem('ef-av', myAv); } catch (_) {}
 }
@@ -1882,7 +2019,7 @@ function fromPlayer(m) {
     if (S.ph !== 'lobby') return net && net.pub(topicHost(), {t:'busy',id});
     const slot = [...Array(MAX).keys()].find(i => !S.pl.some(x => x.slot === i));
     if (slot === undefined) return net && net.pub(topicHost(), { t: 'full', id });
-    p = player(id, clean(m.name, 14) || 'بازیکن', AVATARS.includes(m.av) ? m.av : AVATARS[0], slot, Object.keys(FRAMES).includes(m.fr) ? m.fr : 'none');
+    p = player(id, niceName(clean(m.name, 14) || 'بازیکن'), AVATARS.includes(m.av) ? m.av : AVATARS[0], slot, Object.keys(FRAMES).includes(m.fr) ? m.fr : 'none');
     p.vip = !!m.v; S.pl.push(p); broadcast(); render(); sendAllPics();
   }
   if (!p) return;
@@ -1912,6 +2049,9 @@ function startBot() {
 function startGame() {
   for (const i of chosen) if (i >= CATS.length) chosen.delete(i);
   if (!chosen.size) return;
+  const teams = $('teamMode').checked;
+  if (teams && S.pl.length < 4) return toast('برای بازی تیمی دست‌کم ۴ بازیکن لازم است.');
+  S.teams = teams; S.pl.forEach((p, i) => p.tm = i % 2);
   historyLog = []; $('history').replaceChildren();
   hints = 3; gone = new Map(); S.game++; S.round = 0; S.challenge = null;
   S.rounds = Number($('rounds').value); S.secs = Number($('secs').value);
@@ -1990,7 +2130,7 @@ function broadcast() {
   if (!net) return;
   const open = S.ph === 'review';
   net.pub(topicHost(), { t: 's', ...S, time: Math.max(0, Math.ceil(S.time)),
-    pub: publicRoom, pl: S.pl.map(p => [p.id, p.name, p.av, p.slot, p.score, p.fr, p.vip ? 1 : 0]),
+    pub: publicRoom, pl: S.pl.map(p => [p.id, p.name, p.av, p.slot, p.score, p.fr, p.vip ? 1 : 0, p.tm ? 1 : 0]),
     ans: open ? S.ans : {}, obj: open ? S.obj : {}, pts: open ? S.pts : {} });
 }
 
@@ -2007,7 +2147,7 @@ function fromHost(m) {
   if (m.t !== 's' || !Array.isArray(m.pl) || !Array.isArray(m.cats)) return;
   lastHeard = performance.now();
   guestDeadline = Date.now() + num(m.time, 600)*1000;
-  const pl = m.pl.slice(0, MAX).map(a => ({ id: clean(a[0], 12), name: clean(a[1], 14), av: AVATARS.includes(a[2]) ? a[2] : AVATARS[0], slot: num(a[3], MAX - 1), score: num(a[4], 99999), fr: Object.keys(FRAMES).includes(a[5]) ? a[5] : 'none', vip: !!a[6] }));
+  const pl = m.pl.slice(0, MAX).map(a => ({ id: clean(a[0], 12), name: niceName(clean(a[1], 14)), av: AVATARS.includes(a[2]) ? a[2] : AVATARS[0], slot: num(a[3], MAX - 1), score: num(a[4], 99999), fr: Object.keys(FRAMES).includes(a[5]) ? a[5] : 'none', vip: !!a[6], tm: a[7] ? 1 : 0 }));
   if (!pl.some(p => p.id === myId)) { joined = false; return; }
   const sameRound = S.game === m.game && S.round === m.round && S.deal === (m.deal || 0), before = S.ph;
   const extra = (Array.isArray(m.extra) ? m.extra : []).slice(0, 8).map(c => clean(c, 16));
@@ -2017,7 +2157,7 @@ function fromHost(m) {
   S = { ph: ['lobby', 'play', 'collect', 'review', 'end'].includes(m.ph) ? m.ph : 'lobby',
     game: num(m.game, 1e6), round: num(m.round, 20), rounds: num(m.rounds, 20), secs: num(m.secs, 600),
     letter: ALL_LETTERS.includes(m.letter) || EN_LETTERS.includes(m.letter) ? m.letter : '',
-    lang: m.lang === 'en' ? 'en' : 'fa', rescueOk: !!m.rescueOk, res: ints(m.res, 0, 1),
+    teams: !!m.teams, lang: m.lang === 'en' ? 'en' : 'fa', rescueOk: !!m.rescueOk, res: ints(m.res, 0, 1),
     deal: num(m.deal, 1e4), len: num(m.len, 600) || num(m.secs, 600), paused: !!m.paused, left: 0, special: ['speed', 'final'].includes(m.special) ? m.special : '',
     gcat: Number.isInteger(m.gcat) && m.gcat >= 0 && m.gcat < CATS.length ? m.gcat : -1, bonus: ints(m.bonus, 0, 5), adj: ints(m.adj, -50, 50), fun: !!m.fun, extra, welcome: clean(m.welcome, 80), stopBy: clean(m.stopBy, 12), time: num(m.time, 600),
     cats: m.cats.slice(0, CATS.length).map(c => num(c, CATS.length - 1)), pl,
@@ -2088,7 +2228,7 @@ function chips(box, withRound) {
   const place = slot => ({ angle: Math.PI / 2 + 2 * Math.PI * slot / seats });
   $(box).replaceChildren(...S.pl.map((p, i) => {
     const d = el('div', null, 'pl'), t = el('div'); d.style.borderColor = COLORS[p.slot];
-    t.append(el('b', (p.vip ? '👑 ' : '') + p.name + (p.id === myId ? ' (شما)' : '')));
+    t.append(el('b', (S.teams && withRound ? (p.tm ? '🔴 ' : '🔵 ') : '') + (p.vip ? '👑 ' : '') + p.name + (p.id === myId ? ' (شما)' : '')));
     if (!withRound) t.firstChild.prepend(el('i', null, 'dot'));
     if (withRound) t.append(el('span', '★ ' + (p.score + roundTotal(p.id))));
     d.append(avEl(p), t);
@@ -2116,9 +2256,11 @@ function render() {
   keepAwake();
   const phase=roundKey()+':'+S.ph; if(S.ph!=='play') stopVoice(); if(phase!==lastPhase){lastPhase=phase; if(['play','review','end'].includes(S.ph)) tone();
     lastBeep=-1; if(S.ph==='play') intro(); else stopIntro();
-    if(S.ph==='end'){ const r=S.pl.slice().sort((a,b)=>b.score-a.score); record(r); if (S.challenge) finishChallenge(r[0].score); if(r.length && r[0].id===myId) { confetti(); sfx('win'); } fireworks(); }
+    if(S.ph==='end'){ const r=S.pl.slice().sort((a,b)=>b.score-a.score); record(r); if (S.challenge) finishChallenge(r[0].score); if (S.teams ? winTeam() === myTeamNo() : r.length && r[0].id===myId) { confetti(); sfx('win'); } fireworks(); }
+    if (S.ph === 'review' && S.challenge && S.challenge.ev) finishMatch();
     onPhase(); lookRound();}
   if ($('admin').classList.contains('on') && S.ph === 'lobby') { $('reactions').hidden = true; return; }
+  showTeams();
   $('reactions').hidden = offline || !['lobby','review','end'].includes(S.ph);
   if (S.ph === 'play' || S.ph === 'collect') {
     if (builtRound !== roundKey()) buildFields();
@@ -2156,12 +2298,13 @@ function render() {
       const twins = twinColors(ci);
       for (const [pi, p] of S.pl.entries()) {
         const word = clean((S.ans[p.id] || [])[ci], 24), pt = num((S.pts[p.id] || [])[ci], 40), k = p.id + ':' + ci;
-        const row = el('div', null, 'ans' + (word && !pt ? ' out' : ''));
+        const row = el('div', null, 'ans' + (word && !pt ? ' out' : '') + (S.teams ? ' tm' + (p.tm ? 1 : 0) : ''));
         const twin = word && twins.get(norm(word));
         if (twin) { row.classList.add('twin'); row.style.setProperty('--twin', twin); }
         if (opening) { row.classList.add('reveal'); row.style.animationDelay = Math.min(ci, 3) * .25 + pi * .12 + 's'; }
         row.append((() => { const w = el('span', p.name, 'who'); w.prepend(avEl(p, true)); if ((S.res || {})[p.id]) w.append(el('i', ' 🛟')); return w; })(), el('span', word || '—', 'word'));
         if (word && startsOk(word, S.letter) && known(S.cats[ci], word)) row.append(el('span', '✓', 'known'));
+        else if (p.id === myId && canSuggest(S.cats[ci], word)) row.append(suggestButton(S.cats[ci], word));
         if (word && (offline || p.id !== myId) && startsOk(word, S.letter)) {
           const n = (S.obj[k] || []).length, b = el('button', 'قبول نیست' + (n ? ` (${n})` : ''), myObj.has(k) ? 'on' : '');
           b.onclick = () => vote(p.id, ci, k); row.append(b);
@@ -2179,16 +2322,16 @@ function render() {
     $('next').style.display = isHost ? '' : 'none'; $('reviewWait').style.display = isHost ? 'none' : '';
   } else if (S.ph === 'end') {
     const ranked = S.pl.slice().sort((a, b) => b.score - a.score), best = ranked.filter(p => p.score === (ranked[0] || {}).score);
-    const iWon = best.some(p => p.id === myId);
-    $('winner').textContent = offline && S.pl.length === 1 ? `امتیاز تمرین شما: ${(ranked[0] || {}).score || 0}` : !best.length ? 'پایان بازی' : best.length > 1 ? 'مساوی! 🤝' : iWon ? 'شما بردید! 🏆' : `${best[0].name} برد! 🏆`;
+    const iWon = S.teams ? winTeam() === myTeamNo() : best.some(p => p.id === myId);
+    $('winner').textContent = offline && S.pl.length === 1 ? `امتیاز تمرین شما: ${(ranked[0] || {}).score || 0}` : !best.length ? 'پایان بازی' : S.teams ? (winTeam() < 0 ? 'مساوی! 🤝' : `${TEAM_NAMES[winTeam()]} برد! 🏆`) : best.length > 1 ? 'مساوی! 🤝' : iWon ? 'شما بردید! 🏆' : `${best[0].name} برد! 🏆`;
     $('ranking').replaceChildren(...ranked.map((p, i) => { const tr = el('tr'); const who = el('td', p.name); who.prepend(avEl(p, true)); who.append(...honors(p, ranked)); tr.append(el('td', i + 1), who, el('td', '★ ' + p.score)); return tr; }));
     $('again').style.display = isHost && !S.challenge ? '' : 'none'; showPodium(ranked);
-    if (S.challenge) $('winner').textContent = `🗓️ چالش امروز: ${(ranked[0] || {}).score || 0} امتیاز`;
-    $('champ').replaceChildren(...(ranked.length > 1 ? best : []).map(p => {
+    if (S.challenge) $('winner').textContent = S.challenge.ev ? '🏅 جواب‌های شما فرستاده شد' : `🗓️ چالش امروز: ${(ranked[0] || {}).score || 0} امتیاز`;
+    $('champ').replaceChildren(...(ranked.length > 1 ? S.teams ? ranked.filter(p => winTeam() === (p.tm ? 1 : 0)) : best : []).map(p => {
       const d = el('div'); d.append(el('b', '🏆'), avEl(p, true), el('span', p.name, 'name'), el('b', '🏆')); return d;
     }));
     if (offline && S.pl.length === 1 && !wonCounted) { wonCounted=true; try { const best=Number(localStorage.getItem('ef-best')||0); if((ranked[0]?.score||0)>best) localStorage.setItem('ef-best',ranked[0].score); } catch(_){} }
-    if (iWon && best.length === 1 && S.pl.length > 1 && !offline && !wonCounted && firstTime('wins')) { wonCounted = true; try { localStorage.setItem('ef-wins', Number(localStorage.getItem('ef-wins') || 0) + 1); } catch (_) {} }
+    if (iWon && (S.teams || best.length === 1) && S.pl.length > 1 && !offline && !wonCounted && firstTime('wins')) { wonCounted = true; try { localStorage.setItem('ef-wins', Number(localStorage.getItem('ef-wins') || 0) + 1); } catch (_) {} }
   }
   if (S.ph !== 'end') wonCounted = false;
 }
@@ -2292,7 +2435,7 @@ function onPhase() {
   }
   if (S.ph === 'end') {
     const me = S.pl.find(p => p.id === myId); if (!me) return;
-    const top = Math.max(...S.pl.map(p => p.score)), won = me.score === top && S.pl.filter(p => p.score === top).length === 1;
+    const top = Math.max(...S.pl.map(p => p.score)), won = S.teams ? winTeam() === myTeamNo() : me.score === top && S.pl.filter(p => p.score === top).length === 1;
     progressStats(s => { s.games++; s.wins += won ? 1 : 0; s.streak = won ? s.streak + 1 : 0; s.top = Math.max(s.top, s.streak); s.best = Math.max(s.best, me.score); s.xp += me.score + (won ? 50 : 0); });
     matchRewards(me.score, won);
   }
@@ -2618,6 +2761,9 @@ function stopNotice() {
 /* ---------- بیرون کردن بازیکن ---------- */
 function kick(p) {
   if (!confirm(`${p.name} از اتاق بیرون شود؟`)) return;
+  kickNow(p);
+}
+function kickNow(p) {
   banned.add(p.id); if (net) net.pub(topicHost(), { t: 'kicked', id: p.id });
   removePlayer(p.id); gone.delete(p.id); broadcast(); render();
 }
@@ -2733,7 +2879,7 @@ function lookRound() {
 }
 function honors(p, ranked) {
   const tags = [], words = id => Object.values(tally.words).reduce((n, r) => n + (r[id] || 0), 0);
-  if (ranked.length > 1 && p.score > 0 && p.score === ranked[0].score) tags.push('👑 برنده');
+  if (ranked.length > 1 && p.score > 0 && isWinner(p, ranked[0].score)) tags.push('👑 برنده');
   const most = Math.max(0, ...ranked.map(q => words(q.id)));
   if (ranked.length > 1 && tally.game === S.game && words(p.id) === most && ranked.some(q => words(q.id) < most)) tags.push('🔥 فعال‌ترین');
   return tags.map(t => el('span', t, 'tag'));
@@ -2891,6 +3037,8 @@ function boom(power) {
 /* ---------- چالش امروز ---------- */
 // هر روز برای همه یک حرف و شش دسته. امتیاز با واژه‌نامهٔ اصلی حساب می‌شود.
 const bankBase = (cat, letter) => BANK[cat].split(' ').filter(w => startsOk(w, letter));
+// برای امتیاز: واژه‌نامهٔ اصلی و واژه‌های تأییدشدهٔ مدیر
+const scoreWords = (cat, letter) => bankBase(cat, letter).concat(sharedWords(cat).filter(w => startsOk(w, letter)));
 function dailyPlan() {
   let h = 2166136261; for (const c of 'ef-' + today()) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
   const rnd = () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; };
@@ -2906,9 +3054,10 @@ function startChallenge() {
 }
 function challengePoints(cat, word) {
   if (!startsOk(word, S.letter)) return 0;
-  return bankBase(cat, S.letter).some(w => norm(w) === norm(word)) ? 10 : 3;
+  return scoreWords(cat, S.letter).some(w => norm(w) === norm(word)) ? 10 : 3;
 }
 function finishChallenge(score) {
+  if (S.challenge.ev) return;
   const d = daily();
   if (d.challenge !== S.challenge.date) { d.challenge = S.challenge.date; d.chScore = score; store('ef-daily', d); if (score) earn(Math.ceil(score / 2), 'چالش امروز'); }
   else if (score > num(d.chScore, 1e4)) { d.chScore = score; store('ef-daily', d); }
@@ -3008,7 +3157,7 @@ function ping() { friends.forEach(f => post(f.id, { t: 'ping', ...me() })); }
 
 function letter(m) {
   if (!m || typeof m.from !== 'string' || !/^\d{8}$/.test(m.from) || m.from === fid) return;
-  const name = clean(m.n, 14) || 'بازیکن', av = AVATARS.includes(m.av) ? m.av : AVATARS[0], fr = Object.keys(FRAMES).includes(m.fr) ? m.fr : 'none';
+  const name = niceName(clean(m.n, 14) || 'بازیکن'), av = AVATARS.includes(m.av) ? m.av : AVATARS[0], fr = Object.keys(FRAMES).includes(m.fr) ? m.fr : 'none';
   const f = friends.find(x => x.id === m.from);
   if (!f) {
     // کسی که هنوز دوست من نیست فقط می‌تواند یک بار درخواست بدهد
@@ -3122,7 +3271,7 @@ function setAdmin(change) { const a = admin(); change(a); if (!store('ef-admin',
 // دسته‌های دلخواه بعد از دسته‌های اصلی می‌نشینند
 function setExtra(list) { CATS.length = BASE_CATS; CATS.push(...list); }
 const customWords = cat => { const w = admin().words[CATS[cat]]; return Array.isArray(w) ? w : []; };
-const bankAll = cat => (cat >= BASE_CATS ? [] : S.lang === 'en' ? (BANK_EN[cat] || '').split(',').filter(Boolean) : BANK[cat] ? BANK[cat].split(' ') : []).concat(customWords(cat));
+const bankAll = cat => (cat >= BASE_CATS ? [] : S.lang === 'en' ? (BANK_EN[cat] || '').split(',').filter(Boolean) : BANK[cat] ? BANK[cat].split(' ') : []).concat(customWords(cat), S.lang === 'en' ? [] : sharedWords(cat));
 const rememberChosen = () => setAdmin(a => a.chosen = [...chosen].map(i => CATS[i]).filter(Boolean));
 function countChosen() { if ($('modes').children.length) setTimeout(showMode); $('start').disabled = !chosen.size; $('selectedCount').textContent = 'دسته‌های انتخاب‌شده: ' + chosen.size; }
 function buildCatChips() {
@@ -3207,6 +3356,20 @@ function showAdjust() {
     minus.onclick = () => adjust(p.id, -5); plus.onclick = () => adjust(p.id, 5);
     row.append(el('span', p.name), minus, el('b', (n > 0 ? '+' : '') + n), plus); return row;
   }));
+}
+
+/* ---------- بازی تیمی ---------- */
+const TEAM_NAMES = ['تیم آبی', 'تیم سرخ'];
+const teamTotals = withRound => [0, 1].map(t => S.pl.filter(p => (p.tm ? 1 : 0) === t).reduce((n, p) => n + p.score + (withRound ? roundTotal(p.id) : 0), 0));
+const winTeam = () => { const [a, b] = teamTotals(); return a === b ? -1 : a > b ? 0 : 1; };
+const myTeamNo = () => ((S.pl.find(p => p.id === myId) || {}).tm ? 1 : 0);
+const isWinner = (p, top) => S.teams ? winTeam() === (p.tm ? 1 : 0) : p.score === top;
+function showTeams() {
+  $('myTeam').hidden = !S.teams; $('teamScore').hidden = !S.teams; $('teamEnd').hidden = !S.teams;
+  if (!S.teams) return;
+  const [a, b] = teamTotals(S.ph === 'review');
+  $('myTeam').textContent = myTeamNo() ? '👥 شما در تیم سرخ 🔴 هستید' : '👥 شما در تیم آبی 🔵 هستید';
+  $('teamScore').textContent = $('teamEnd').textContent = `🔵 ${a} — ${b} 🔴`;
 }
 
 /* ---------- دورهای ویژه ---------- */
@@ -3352,7 +3515,7 @@ const PLANS = [['w', 'یک هفته', 7, 200, { AFN: 20, USD: 0.29, GBP: 0.25 }]
 const PACKS = [['c1', 500, { AFN: 20, USD: 0.29, GBP: 0.25 }], ['c2', 3000, { AFN: 80, USD: 1.19, GBP: 0.89 }]];
 const CUR = { AFN: '؋', USD: '$', GBP: '£' };
 // حساب یا شمارهٔ دریافت پول؛ اگر خالی باشد خریدار از مدیر بازی می‌پرسد
-const PAY_INFO = '';
+const PAY_INFO = '132635261924';   // شمارهٔ بکسک HesabPay برای دریافت پول
 const SUB_PUB = {"kty":"EC","crv":"P-256","x":"yNj-uzMhxwD37wbLCAsR2T3t_gaG4ei6CRiQHQFk07w","y":"FXOoif-Vox4pZYVqrcAsw9X394Xv5fuKXwtwEeYamIk"};
 let rescued = '', currency = load('ef-cur', 'AFN');
 if (!CUR[currency]) currency = 'AFN';
@@ -3411,7 +3574,8 @@ let request = '';
 function askMoney(price, what) {
   const amount = price + ' ' + CUR[currency];
   request = tr(`سلام، می‌خواهم ${what} بخرم. مبلغ: ${amount}. آیدی من: ${fid}`);
-  $('payText').textContent = `پول را به مدیر بازی (Rahmat) بدهید: از حساب بانکی یا دستی. مبلغ: ${amount}. آیدی شما: ${fid}. بعد از رسیدن پول، به حساب شما واریز می‌شود.` + (PAY_INFO ? '\n' + PAY_INFO : '');
+  $('payText').textContent = `پول را به مدیر بازی (Rahmat) بدهید: از حساب بانکی یا دستی. مبلغ: ${amount}. آیدی شما: ${fid}. بعد از رسیدن پول، به حساب شما واریز می‌شود.`;
+  $('payWallet').hidden = !PAY_INFO; $('walletNo').textContent = PAY_INFO;
   $('payInfo').hidden = false; $('payInfo').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 async function sendRequest() {
@@ -3502,7 +3666,15 @@ function showOwner() {
     const row = el('div', null, 'sale'), id = el('b', x.u); id.dir = 'ltr';
     row.append(id, el('span', saleText(x)), el('small', new Date(x.t).toLocaleDateString('en-GB'))); return row;
   }) : [el('p', 'هنوز واریزی نشده است.')]));
-  show('owner');
+  showOwnEvents(); showSuggestions(); show('owner'); collect();
+}
+async function giveSale(key, id, what, q) {
+  const sale = { t: Date.now(), u: id, p: what, q: what === 'c' ? q : 0 };
+  const body = b64u(enc.encode(JSON.stringify({ u: id, p: what, q: sale.q || undefined, n: b64u(crypto.getRandomValues(new Uint8Array(6))) })));
+  const signer = await crypto.subtle.importKey('jwk', key, EC, false, ['sign']);
+  sale.code = lastCode = 'EF1.' + body + '.' + b64u(new Uint8Array(await crypto.subtle.sign(SIGN, signer, enc.encode(body))));
+  const log = load('ef-sales', []).concat(sale).slice(-200); store('ef-sales', log);
+  return sendGift(id, log.filter(x => x.u === id).slice(-10).map(x => x.code));
 }
 async function grant() {
   const key = ownerKey(); if (!key) return showOwner();
@@ -3513,11 +3685,7 @@ async function grant() {
   if (!confirm(`به آیدی ${id} واریز شود: ${tr(saleText(sale))}؟`)) return;
   $('ownSend').disabled = true; $('ownResult').textContent = 'در حال فرستادن…'; $('ownCopy').hidden = true;
   try {
-    const body = b64u(enc.encode(JSON.stringify({ u: id, p: what, q: sale.q || undefined, n: b64u(crypto.getRandomValues(new Uint8Array(6))) })));
-    const signer = await crypto.subtle.importKey('jwk', key, EC, false, ['sign']);
-    sale.code = lastCode = 'EF1.' + body + '.' + b64u(new Uint8Array(await crypto.subtle.sign(SIGN, signer, enc.encode(body))));
-    const log = load('ef-sales', []).concat(sale).slice(-200); store('ef-sales', log);
-    const sent = await sendGift(id, log.filter(x => x.u === id).slice(-10).map(x => x.code));
+    const sent = await giveSale(key, id, what, sale.q);
     showOwner();
     $('ownResult').textContent = sent ? '✓ فرستاده شد. وقتی خریدار بازی را باز کند به حسابش می‌آید.' : '⚠️ فرستاده نشد. کد را کاپی کنید و خودتان برایش بفرستید.';
     $('ownCopy').hidden = false; $('ownQty').value = '';
@@ -3527,13 +3695,304 @@ async function grant() {
 function setupOwner() {
   $('ownerBtn').onclick = () => { stopBrowsing(); showOwner(); };
   $('name').addEventListener('input', showOwnerButton); showOwnerButton();
-  $('ownUnlock').onclick = unlockOwner; $('ownSend').onclick = grant; $('ownBack').onclick = () => show('home');
+  $('ownUnlock').onclick = unlockOwner; $('ownSend').onclick = grant; $('ownBack').onclick = () => { stopCollect(); show('home'); };
   $('ownWhat').onchange = e => $('ownQty').hidden = e.target.value !== 'c';
   $('ownCopy').onclick = async () => { try { await navigator.clipboard.writeText(lastCode); toast('کاپی شد ✓'); } catch (_) { $('ownResult').textContent = lastCode; } };
   $('ownForget').onclick = () => { if (!confirm('کلید از این تلفن پاک شود؟')) return; try { localStorage.removeItem('ef-owner-key'); } catch (_) {} showOwner(); };
+  $('copyWallet').onclick = async () => { try { await navigator.clipboard.writeText(PAY_INFO); toast('کاپی شد ✓'); } catch (_) { toast(PAY_INFO); } };
   $('wantBuy').onclick = wantCoins; $('paySend').onclick = sendRequest;
   listenGifts(); setInterval(listenGifts, 30000); document.addEventListener('visibilitychange', listenGifts);
 }
+/* ---------- مسابقه و چالش ---------- */
+// اعلان با کلید مالک امضا می‌شود؛ جواب هر بازیکن طوری رمز می‌شود که فقط مالک بخواند
+const EV_ROOT = 'esmfamil/v1/ev/', EN_ROOT = 'esmfamil/v1/en/', ECDH = { name: 'ECDH', namedCurve: 'P-256' };
+const MATCH_CATS = [0, 1, 2, 4, 5, 9], evLinks = [], evDialing = [], resent = new Map();
+const evNames = { q: '❓ سؤال چالش', m: '🏅 مسابقهٔ رسمی' };
+let evKey = '', collectors = [], collectRun = 0, drawing = false;
+const newPair = async () => {
+  const p = await crypto.subtle.generateKey(ECDH, true, ['deriveKey']), pub = await crypto.subtle.exportKey('jwk', p.publicKey);
+  return { priv: await crypto.subtle.exportKey('jwk', p.privateKey), pub: { x: pub.x, y: pub.y } };
+};
+async function sharedKey(priv, pub) {
+  const a = await crypto.subtle.importKey('jwk', priv, ECDH, false, ['deriveKey']);
+  const b = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x: pub.x, y: pub.y }, ECDH, false, []);
+  return crypto.subtle.deriveKey({ name: 'ECDH', public: b }, a, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function seal(key, obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return { iv: b64u(iv), c: b64u(new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(obj))))) };
+}
+const unseal = async (key, box) => JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(box.iv) }, key, unb64(box.c))));
+async function keepMessage(topic, obj) {
+  if (LAN) return false;
+  const done = await Promise.all(BROKERS.map(async url => {
+    try { const c = await mqtt(url, 'esmfamil/v1/owner/' + fid, () => {}, () => {}); c.pub(topic, obj, true); setTimeout(() => c.close(), 1500); return true; } catch (_) { return false; }
+  }));
+  return done.some(Boolean);
+}
+
+/* بازیکن */
+const news = () => load('ef-ev', {}) || {}, mine = () => load('ef-mine', {}) || {};
+function setMine(id, value) { const all = mine(); all[id] = value; store('ef-mine', Object.fromEntries(Object.entries(all).slice(-20))); }
+const openEvent = e => e && !e.x && !e.w && Date.now() < e.end;
+async function gotEvent(m) {
+  if (!m || typeof m.b !== 'string' || typeof m.s !== 'string' || !(window.crypto && crypto.subtle)) return;
+  let e;
+  try {
+    const key = await crypto.subtle.importKey('jwk', SUB_PUB, EC, false, ['verify']);
+    if (!await crypto.subtle.verify(SIGN, key, unb64(m.s), enc.encode(m.b))) return;
+    e = JSON.parse(dec.decode(unb64(m.b)));
+  } catch (_) { return; }
+  if (!e || !['q', 'm', 'w'].includes(e.k)) return;
+  const all = news(), old = all[e.k];
+  if (old && old.t >= e.t) return;
+  if (e.k === 'w') { all.w = { t: num(e.t, 1e14), words: goodWords(e.words) }; store('ef-ev', all); shared = null; return; }
+  all[e.k] = e; store('ef-ev', all);
+  if (openEvent(e) && (!old || old.id !== e.id)) toast('🏆 مسابقهٔ تازه آمد!');
+  await checkWin(e); showEvents();
+}
+async function checkWin(e) {
+  const me_ = mine()[e.id];
+  if (!e.w || !me_ || !me_.priv || me_.prize) return;
+  try {
+    const { prize } = await unseal(await sharedKey(me_.priv, e.pub), e.w.box);
+    setMine(e.id, { ...me_, prize: { p: String(prize.p), q: num(prize.q, 1e6), text: clean(prize.text, 80) } }); sfx('win'); confetti(); toast('🎉 شما برنده شدید!');
+  } catch (_) {}   // کس دیگری برنده شده است
+}
+async function sendEntry(e, answer) {
+  const name = niceName(clean($('name').value, 14) || 'بازیکن'), pair = await newPair();
+  const packet = { p: pair.pub, ...await seal(await sharedKey(pair.priv, e.pub), { u: fid, n: name, a: answer, at: Date.now() }) };
+  setMine(e.id, { priv: pair.priv, packet }); resent.set(e.id, Date.now()); showEvents();
+  toast(await keepMessage(EN_ROOT + e.id + '/' + fid, packet) ? '✓ ثبت شد' : '⚠️ فرستاده نشد؛ وقتی انترنت بود خودش دوباره می‌فرستد.');
+}
+function listenEvents() {
+  if (LAN || document.hidden) return;
+  BROKERS.forEach(async (url, i) => {
+    if (evLinks[i] || evDialing[i]) return;
+    evDialing[i] = true;
+    try { evLinks[i] = await mqtt(url, EV_ROOT + '+', gotEvent, () => { evLinks[i] = null; }); } catch (_) {}
+    evDialing[i] = false;
+  });
+  // جواب ثبت‌شده هر چند دقیقه دوباره فرستاده می‌شود تا گم نشود
+  for (const e of Object.values(news())) {
+    const me_ = mine()[e.id];
+    if (openEvent(e) && me_ && me_.packet && Date.now() - (resent.get(e.id) || 0) > 3e5) { resent.set(e.id, Date.now()); keepMessage(EN_ROOT + e.id + '/' + fid, me_.packet); }
+  }
+  showEvents();
+}
+const when = t => new Date(t).toLocaleString('en-GB', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+function eventCard(k) {
+  const e = news()[k], box = el('div', null, 'panel');
+  box.append(el('h3', evNames[k]));
+  if (!e || e.x) { box.append(el('p', 'فعلاً چیزی نیست.')); return box; }
+  const me_ = mine()[e.id];
+  if (k === 'q') box.append(el('p', clean(e.q, 160), 'msgtext'));
+  if (e.w) {
+    box.append(el('p', `🏆 برنده: ${niceName(clean(e.w.n, 14))}`));
+    if (me_ && me_.prize) box.append(el('p', '🎉 شما برنده شدید!'), el('p', '🎁 هدیهٔ شما:'), me_.prize.p === 't' ? el('b', me_.prize.text, 'msgtext') : el('b', saleText(me_.prize)));
+  } else if (Date.now() >= e.end) box.append(el('p', 'وقت تمام شد؛ منتظر نتیجه باشید.'));
+  else {
+    box.append(el('p', `⏳ تا: ${when(e.end)}`));
+    if (me_ && me_.packet) box.append(el('p', '✓ ثبت شد؛ منتظر نتیجه باشید.'));
+    else if (me_) box.append(el('p', 'شما این مسابقه را شروع کرده‌اید.'));
+    else if (k === 'q') {
+      const input = el('input'), b = el('button', 'فرستادن جواب', 'green'); input.maxLength = 80; input.dir = 'auto'; input.placeholder = 'جواب شما';
+      b.onclick = () => { const a = clean(input.value, 80); if (!a) return toast('جواب را بنویسید.'); if (!clean($('name').value, 14)) return toast('اول در صفحهٔ خانه نام خود را بنویسید.'); b.disabled = true; sendEntry(e, a); };
+      box.append(input, b);
+    } else { const b = el('button', '▶ شروع (فقط یک بار)', 'green'); b.onclick = () => startMatch(e); box.append(b); }
+  }
+  return box;
+}
+function showEvents() {
+  const all = news(), done = mine();
+  $('evBtn').classList.toggle('new', Object.values(all).some(e => openEvent(e) && !done[e.id]));
+  const key = JSON.stringify(['q', 'm'].map(k => { const e = all[k]; return e && [e.id, e.t, Date.now() < e.end, done[e.id] && [!!done[e.id].packet, done[e.id].prize]]; }));
+  if (key === evKey) return; evKey = key;
+  $('evCards').replaceChildren(eventCard('q'), eventCard('m'));
+}
+function startMatch(e) {
+  if (!openEvent(e) || mine()[e.id]) return;
+  if (!clean($('name').value, 14)) return toast('اول در صفحهٔ خانه نام خود را بنویسید.');
+  if (!confirm('فقط یک بار می‌توانید بازی کنید. آماده‌اید؟')) return;
+  setMine(e.id, { started: true }); stopBrowsing(); startPractice();
+  Object.assign(S, { lang: 'fa', challenge: { ev: e.id, letter: e.letter, cats: e.cats }, rounds: 1, secs: e.secs, fun: false, shuffle: false, pool: e.cats, extra: [], round: 0, game: S.game + 1 });
+  historyLog = []; $('history').replaceChildren(); gone = new Map(); used = [];
+  nextRound();
+}
+function finishMatch() {
+  const e = news().m, me_ = e && mine()[e.id];
+  if (e && S.challenge && S.challenge.ev === e.id && me_ && me_.started) sendEntry(e, S.cats.map((_, i) => clean((S.ans[myId] || [])[i], 24)));
+}
+
+/* واژه‌های تازه */
+const SUG_ROOT = 'esmfamil/v1/sug/', MAX_WORDS = 800, suggested = new Set();
+let shared = null;
+const wordKey_ = (c, w) => c + ':' + norm(w);
+const goodWords = list => (Array.isArray(list) ? list : []).slice(-MAX_WORDS)
+  .filter(x => Array.isArray(x) && Number.isInteger(x[0]) && x[0] >= 0 && x[0] < BASE_CATS && norm(clean(x[1], 24)).length > 1)
+  .map(x => [x[0], clean(x[1], 24)]);
+function sharedWords(cat) {
+  if (!shared) shared = goodWords((news().w || {}).words);
+  return shared.filter(x => x[0] === cat).map(x => x[1]);
+}
+const canSuggest = (cat, word) => !LAN && S.lang !== 'en' && cat < BASE_CATS && startsOk(word, S.letter) && !known(cat, word) && polite(word) === word;
+function suggestButton(cat, word) {
+  const key = wordKey_(cat, word), sent = suggested.has(key), b = el('button', sent ? '✓ فرستاده شد' : '➕ پیشنهاد واژه', 'chip suggest');
+  b.disabled = sent;
+  b.onclick = async () => {
+    suggested.add(key); b.disabled = true;
+    if (await keepMessage(SUG_ROOT + fid + '/' + b64u(crypto.getRandomValues(new Uint8Array(6))), { c: cat, w: word })) b.textContent = tr('✓ فرستاده شد');
+    else { suggested.delete(key); b.disabled = false; toast('⚠️ فرستاده نشد. انترنت را ببینید.'); }
+  };
+  return b;
+}
+const waiting = () => load('ef-sugs', []) || [];
+function takeSuggestion(m) {
+  if (!m || !Number.isInteger(m.c) || m.c < 0 || m.c >= BASE_CATS || typeof m.w !== 'string') return;
+  const w = clean(m.w, 24), key = wordKey_(m.c, w), list = waiting();
+  if (norm(w).length < 2 || polite(w) !== w || (load('ef-handled', []) || []).includes(key)) return;
+  if (list.some(x => wordKey_(x.c, x.w) === key) || list.length >= 200) return;
+  if (BANK[m.c].split(' ').concat(sharedWords(m.c)).some(b => norm(b) === norm(w))) return;
+  store('ef-sugs', list.concat({ c: m.c, w })); showSuggestions();
+}
+async function judgeWord(item, yes) {
+  const key = wordKey_(item.c, item.w);
+  store('ef-sugs', waiting().filter(x => wordKey_(x.c, x.w) !== key));
+  store('ef-handled', (load('ef-handled', []) || []).concat(key).slice(-1000));
+  if (yes) {
+    // فهرست خود مالک هم نگه داشته می‌شود تا دو تأیید پشت سر هم یکی را گم نکند
+    const all = new Map(goodWords((news().w || {}).words).concat(goodWords(load('ef-approved', []))).map(x => [wordKey_(x[0], x[1]), x]));
+    all.set(key, [item.c, item.w]);
+    const words = [...all.values()].slice(-MAX_WORDS); store('ef-approved', words);
+    showSuggestions();
+    if (!await publishEvent({ k: 'w', t: Date.now(), words })) toast('⚠️ فرستاده نشد؛ با تأیید واژهٔ بعدی دوباره فرستاده می‌شود.');
+  } else showSuggestions();
+}
+function showSuggestions() {
+  const list = waiting();
+  $('sugList').replaceChildren(...(list.length ? list.slice(0, 40).map(item => {
+    const row = el('div', null, 'entry'), yes = el('button', '✓', 'chip'), no = el('button', '✗', 'chip');
+    yes.setAttribute('aria-label', 'تأیید'); no.setAttribute('aria-label', 'رد');
+    yes.onclick = () => judgeWord(item, true); no.onclick = () => judgeWord(item, false);
+    row.append(el('b', CATS[item.c]), el('span', item.w, 'msgtext'), yes, no); return row;
+  }) : [el('p', 'پیشنهاد تازه‌ای نیست.')]));
+}
+
+/* مالک */
+const myEvents = () => load('ef-events', {}) || {};
+function saveEvent(id, change) { const all = myEvents(); if (!all[id]) return; change(all[id]); store('ef-events', all); }
+async function publishEvent(body) {
+  const key = ownerKey(); if (!key) return false;
+  const signer = await crypto.subtle.importKey('jwk', key, EC, false, ['sign']);
+  const b = b64u(enc.encode(JSON.stringify(body))), m = { b, s: b64u(new Uint8Array(await crypto.subtle.sign(SIGN, signer, enc.encode(b)))) };
+  await gotEvent(m);
+  return keepMessage(EV_ROOT + body.k, m);
+}
+async function makeEvent() {
+  if (!ownerKey()) return showOwner();
+  const k = $('evKind').value, q = clean($('evQ').value, 160), p = $('evPrize').value, qty = Number(latin($('evQty').value)), text = clean($('evText').value, 80);
+  if (k === 'q' && !q) return toast('سؤال را بنویسید.');
+  if (p === 'c' && !(qty >= 1 && qty <= 100000)) return toast('تعداد سکه را بنویسید (۱ تا ۱۰۰۰۰۰).');
+  if (p === 't' && !text) return toast('بنویسید هدیه چیست.');
+  const before = Object.values(myEvents()).filter(x => x.body.k === k && !x.body.w && !x.body.x);
+  if (!confirm(before.length ? 'مسابقهٔ قبلیِ همین نوع بسته و این تازه اعلان شود؟' : 'به همه اعلان شود؟')) return;
+  $('evMake').disabled = true;
+  try {
+    const pair = await newPair(), id = b64u(crypto.getRandomValues(new Uint8Array(9))), now = Date.now();
+    const body = { id, k, t: now, end: now + Number($('evHours').value) * 36e5, pub: pair.pub,
+      ...(k === 'q' ? { q } : { letter: $('evLetter').value, cats: MATCH_CATS, secs: Number($('evSecs').value) }) };
+    const all = Object.fromEntries(Object.entries(myEvents()).filter(([, x]) => x.body.k !== k));
+    all[id] = { body, priv: pair.priv, answer: k === 'q' ? clean($('evA').value, 120) : '', prize: { p, q: p === 'c' ? qty : 0, text }, entries: {} };
+    store('ef-events', all);
+    toast(await publishEvent(body) ? '✓ اعلان شد' : '⚠️ فرستاده نشد؛ انترنت را ببینید و دوباره اعلان کنید.');
+    $('evQ').value = $('evA').value = $('evQty').value = $('evText').value = '';
+    showOwnEvents(); collect();
+  } catch (_) { toast('⚠️ نشد. دوباره امتحان کنید.'); }
+  $('evMake').disabled = false;
+}
+function stopCollect() { collectRun++; collectors.forEach(c => c.close()); collectors = []; }
+function collect() {
+  stopCollect(); if (LAN) return;
+  const run = collectRun;
+  BROKERS.forEach(url => mqtt(url, SUG_ROOT + '+/+', takeSuggestion, () => {}).then(c => { if (run === collectRun) collectors.push(c); else c.close(); }).catch(() => {}));
+  for (const [id, x] of Object.entries(myEvents())) {
+    if (x.body.w || x.body.x) continue;
+    BROKERS.forEach(url => mqtt(url, EN_ROOT + id + '/+', m => takeEntry(id, m), () => {}).then(c => { if (run === collectRun) collectors.push(c); else c.close(); }).catch(() => {}));
+  }
+}
+async function takeEntry(id, m) {
+  const x = myEvents()[id]; if (!x || !m || !m.p) return;
+  let d; try { d = await unseal(await sharedKey(x.priv, m.p), m); } catch (_) { return; }
+  const u = String(d.u); if (!/^\d{8}$/.test(u)) return;
+  let added = false;
+  saveEvent(id, ev => {
+    if (ev.entries[u] || Object.keys(ev.entries).length >= 1000 || !(Number(d.at) <= ev.body.end + 6e5)) return;
+    ev.entries[u] = { n: niceName(clean(d.n, 14) || 'بازیکن'), a: Array.isArray(d.a) ? d.a.slice(0, 8).map(v => clean(v, 24)) : clean(d.a, 80), p: m.p, at: Number(d.at) }; added = true;
+  });
+  if (added) showOwnEvents();
+}
+const goodAnswer = (x, entry) => { const keys = x.answer.split(/[،,]/).map(norm).filter(Boolean); return !keys.length || keys.includes(norm(entry.a)); };
+const matchScore = (x, entry) => x.body.cats.reduce((sum, c, i) => {
+  const w = (entry.a || [])[i] || '';
+  return sum + (startsOk(w, x.body.letter) ? (scoreWords(c, x.body.letter).some(b => norm(b) === norm(w)) ? 10 : 3) : 0);
+}, 0);
+// فهرست کسانی که می‌توانند برنده شوند؛ در مسابقه اول بیشترین امتیاز
+function ranking(x) {
+  const list = Object.entries(x.entries);
+  if (x.body.k === 'q') return list.filter(([, e]) => goodAnswer(x, e));
+  return list.filter(([, e]) => matchScore(x, e) > 0).sort((a, b) => matchScore(x, b[1]) - matchScore(x, a[1]) || a[1].at - b[1].at);
+}
+async function declareWinner(id) {
+  const x = myEvents()[id], key = ownerKey(); if (!x || !key || x.body.w || drawing) return;
+  const list = ranking(x); if (!list.length) return toast('هنوز کسی نیست که برنده شود.');
+  const random = crypto.getRandomValues(new Uint32Array(1))[0];
+  const [u, entry] = x.body.k === 'q' ? list[random % list.length] : list[0];
+  const early = Date.now() < x.body.end ? 'وقت هنوز تمام نشده است. ' : '';
+  if (!confirm(`${early}برنده: ${entry.n} — آیدی ${u}. هدیه داده و اعلان شود؟`)) return;
+  drawing = true;
+  try {
+    const { p, q } = x.prize, prize = x.prize;
+    if (p !== 't') await giveSale(key, u, p, q);
+    const body = { ...x.body, t: Date.now(), w: { n: entry.n, box: await seal(await sharedKey(x.priv, entry.p), { prize }) } };
+    saveEvent(id, ev => { ev.body = body; ev.winner = u; });
+    toast(await publishEvent(body) ? '🏆 برنده اعلان شد' : '⚠️ فرستاده نشد؛ «دوباره اعلان» را بزنید.');
+  } catch (_) { toast('⚠️ نشد. دوباره امتحان کنید.'); }
+  drawing = false; showOwnEvents();
+}
+function cancelEvent(id) {
+  const x = myEvents()[id]; if (!x || !confirm('این مسابقه لغو شود؟')) return;
+  const body = { ...x.body, t: Date.now(), x: 1 };
+  saveEvent(id, ev => ev.body = body); publishEvent(body); showOwnEvents();
+}
+function showOwnEvents() {
+  $('ownEvents').replaceChildren(...Object.entries(myEvents()).sort((a, b) => b[1].body.t - a[1].body.t).map(([id, x]) => {
+    const box = el('div', null, 'panel'), all = Object.entries(x.entries);
+    box.append(el('h3', evNames[x.body.k]), el('p', x.body.k === 'q' ? x.body.q : `حرف «${x.body.letter}»`, 'msgtext'));
+    box.append(el('p', x.body.x ? 'لغو شد.' : x.body.w ? `🏆 برنده: ${x.body.w.n}` : `⏳ تا: ${when(x.body.end)}`), el('p', `شرکت‌کننده‌ها: ${all.length}`));
+    if (x.winner) { const w = el('p', x.winner, 'msgtext'); w.dir = 'ltr'; box.append(w); }
+    const rank = x.body.k === 'm' ? ranking(x) : all;
+    for (const [u, e] of rank.slice(0, 50)) {
+      const row = el('div', null, 'entry'), text = x.body.k === 'q' ? `${e.a} ${x.answer ? goodAnswer(x, e) ? '✓' : '✗' : ''}` : `${matchScore(x, e)} ⭐ ${(e.a || []).filter(Boolean).join('، ')}`;
+      row.append(el('b', e.n, 'name'), el('span', text, 'msgtext')); row.title = u; box.append(row);
+    }
+    if (!x.body.w && !x.body.x) {
+      const win = el('button', x.body.k === 'q' ? '🎲 قرعه‌کشی' : '🏅 اعلان برنده', 'green'), again = el('button', '🔄 گرفتن جواب‌ها', 'blue'), stop = el('button', 'لغو', 'ghost');
+      win.onclick = () => declareWinner(id); again.onclick = () => { collect(); toast('در حال گرفتن جواب‌ها…'); }; stop.onclick = () => cancelEvent(id);
+      box.append(win, again, stop);
+    } else { const b = el('button', '📣 دوباره اعلان', 'ghost'); b.onclick = async () => toast(await publishEvent(x.body) ? '✓ فرستاده شد' : '⚠️ فرستاده نشد. کد را کاپی کنید و خودتان برایش بفرستید.'); box.append(b); }
+    return box;
+  }));
+}
+function setupEvents() {
+  $('evBtn').onclick = () => { stopBrowsing(); evKey = ''; showEvents(); show('events'); listenEvents(); };
+  $('evBack').onclick = () => show('home');
+  $('evKind').onchange = e => { $('evQBox').hidden = e.target.value !== 'q'; $('evMBox').hidden = e.target.value !== 'm'; };
+  $('evPrize').onchange = e => { $('evQty').hidden = e.target.value !== 'c'; $('evText').hidden = e.target.value !== 't'; };
+  $('evLetter').append(...LETTERS.map(l => { const o = el('option', `حرف ${l}`); o.value = l; return o; }));
+  $('evMake').onclick = makeEvent;
+  showEvents(); listenEvents(); setInterval(listenEvents, 30000); document.addEventListener('visibilitychange', listenEvents);
+}
+
 function showVip() {
   const w = wallet(), left = Math.ceil((w.until - Date.now()) / 864e5);
   $('vipState').textContent = load('ef-owner-key', null) ? '👑 مالک بازی: همه چیز باز است' : left > 0 ? `✅ اشتراک فعال است — ${left} روز مانده` : 'اشتراک ندارید';
@@ -3612,7 +4071,7 @@ try { musicOn = localStorage.getItem('ef-music') !== '0'; day = localStorage.get
 showMusic(); welcome(); setTheme(day); applyShopTheme(); document.body.classList.add('nav'); $('homeBtn').classList.add('on');
 try { $('name').value = localStorage.getItem('ef-name') || ''; myAv = localStorage.getItem('ef-av') || myAv; } catch (_) {}
 if (!AVATARS.includes(myAv) || (PREMIUM[myAv] && !isVip() && !wallet().avs.includes(myAv))) myAv = AVATARS[0];
-setupMoney(); showPremium(); setupOwner(); setupLang();
+setupMoney(); showPremium(); setupOwner(); setupEvents(); setupLang();
 $('avatars').children[AVATARS.indexOf(myAv)].classList.add('on');
 $('join').value = new URLSearchParams(location.search).get('room') || saved('ef-room') || '';
 if ($('join').value) say($('name').value ? 'برای برگشتن، «پیوستن به دوستان» را بزنید.' : 'نام خود را بنویسید و به اتاق بپیوندید.');
