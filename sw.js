@@ -1,5 +1,5 @@
 // اول از انترنت (تا نسخهٔ تازه برسد)، اگر انترنت نبود از حافظه
-const CACHE = 'ef-v17', FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'ef-v18', FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('ef-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
