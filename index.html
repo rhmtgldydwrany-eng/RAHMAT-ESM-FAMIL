@@ -199,6 +199,10 @@ body.th-ruby #bg{background:linear-gradient(160deg,#2a0410,#8d1236 55%,#22030d)}
 .fr-king{box-shadow:0 0 0 3px #ffd36a,0 0 0 6px #8d1236,0 0 0 9px #ffd36a,0 0 18px 8px #ffb300}
 #boosts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#boosts button{flex:1;min-width:130px}#boosts button[hidden],#avatars button[hidden]{display:none}
 #rescueNote{font-size:12px;text-align:center}
+#botSay{position:fixed;left:8px;right:8px;top:8px;margin:auto;max-width:440px;z-index:90;pointer-events:none;background:#1c1552;color:#fff;border:2px solid #ffd54a;border-radius:16px;padding:8px 12px;font-size:14px;box-shadow:0 8px 22px #0007;text-align:center}#botSay b{color:#ffd54a;margin-inline-end:6px}#botSay b::before{content:'🤖 '}
+.unknown{font-size:11px;color:#ff8295;white-space:nowrap}
+#hallPhrases{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px}#hallPhrases button{width:auto;margin:0}#hallRec.on{background:#e23d55}.hm div button.hv{display:block;margin:2px 0}
+#report p{display:flex;justify-content:space-between;gap:8px;margin:4px 0}
 html[lang=en] #fields .gold label::after{content:' ⭐×2'}
 .plan{display:flex;align-items:center;gap:8px;padding:8px 0}.plan strong{flex:1}.plan button{width:auto;margin:0;min-width:92px}
 .ans .who i{font-style:normal}
@@ -569,6 +573,18 @@ body.invited #home>#mainModes{display:none}
 .hm{display:flex;gap:6px;align-items:flex-start;padding:5px 0;border-bottom:1px solid #0001}.hm div{flex:1;overflow-wrap:anywhere}.hm b{margin-inline-end:6px}.hm button,.pr button{width:auto;margin:0;padding:5px 9px;font-size:13px}
 .pr{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #0001}.pr>span{font-size:24px}.pr b{flex:1;text-align:right;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .note{font-size:13px;opacity:.8}
+.pav0{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffe08a'/%3E%3Cstop offset='1' stop-color='%23e8890c'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='32' cy='10' r='8' fill='%23b85c12' /%3E%3Ccircle cx='45' cy='13' r='8' fill='%23b85c12' /%3E%3Ccircle cx='53' cy='23' r='8' fill='%23b85c12' /%3E%3Ccircle cx='55' cy='36' r='8' fill='%23b85c12' /%3E%3Ccircle cx='49' cy='48' r='8' fill='%23b85c12' /%3E%3Ccircle cx='38' cy='55' r='8' fill='%23b85c12' /%3E%3Ccircle cx='26' cy='55' r='8' fill='%23b85c12' /%3E%3Ccircle cx='15' cy='48' r='8' fill='%23b85c12' /%3E%3Ccircle cx='9' cy='36' r='8' fill='%23b85c12' /%3E%3Ccircle cx='11' cy='23' r='8' fill='%23b85c12' /%3E%3Ccircle cx='19' cy='13' r='8' fill='%23b85c12' /%3E%3Ccircle cx='32' cy='33' r='23' fill='%23d9771e' /%3E%3Ccircle cx='19' cy='19' r='5' fill='%23f9b94a' /%3E%3Ccircle cx='45' cy='19' r='5' fill='%23f9b94a' /%3E%3Ccircle cx='32' cy='35' r='18' fill='%23ffc65c' /%3E%3Cellipse cx='32' cy='43' rx='10' ry='8' fill='%23ffe9c2' /%3E%3Ccircle cx='24' cy='31' r='4.2' fill='%23fff' /%3E%3Ccircle cx='24' cy='31.4' r='2.604' fill='%2322150f' /%3E%3Ccircle cx='25.05' cy='29.95' r='1.008' fill='%23fff' /%3E%3Ccircle cx='40' cy='31' r='4.2' fill='%23fff' /%3E%3Ccircle cx='40' cy='31.4' r='2.604' fill='%2322150f' /%3E%3Ccircle cx='41.05' cy='29.95' r='1.008' fill='%23fff' /%3E%3Cpath d='M28 38q4 -2.5 8 0q-1 4 -4 4q-3 0 -4 -4z' fill='%233a1c12' /%3E%3Cpath d='M32 42v3m0 0q-3 4-6 1m6-1q3 4 6 1' fill='none' stroke='%233a1c12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%238fd3ff'/%3E%3Cstop offset='1' stop-color='%232a6fd6'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M12 8l14 12-14 10z' fill='%23e8671c' /%3E%3Cpath d='M52 8l-14 12 14 10z' fill='%23e8671c' /%3E%3Cpath d='M15 13l7 7-7 5z' fill='%233a1c12' /%3E%3Cpath d='M49 13l-7 7 7 5z' fill='%233a1c12' /%3E%3Cpath d='M32 15c16 0 24 16 24 22L32 57 8 37c0-6 8-22 24-22z' fill='%23f47b20' /%3E%3Cpath d='M8 37c10-2 18 3 24 14 6-11 14-16 24-14L32 57z' fill='%23fff4e6' /%3E%3Ccircle cx='22' cy='32' r='3.8' fill='%23fff' /%3E%3Ccircle cx='22' cy='32.4' r='2.356' fill='%2322150f' /%3E%3Ccircle cx='22.95' cy='31.05' r='0.9119999999999999' fill='%23fff' /%3E%3Ccircle cx='42' cy='32' r='3.8' fill='%23fff' /%3E%3Ccircle cx='42' cy='32.4' r='2.356' fill='%2322150f' /%3E%3Ccircle cx='42.95' cy='31.05' r='0.9119999999999999' fill='%23fff' /%3E%3Cpath d='M28.5 50q3.5 -2.5 7.0 0q-1 3.5 -3.5 3.5q-2.5 0 -3.5 -3.5z' fill='%2322150f' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23b8f27c'/%3E%3Cstop offset='1' stop-color='%232e9e5b'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='14' cy='17' r='9' fill='%231c1c24' /%3E%3Ccircle cx='50' cy='17' r='9' fill='%231c1c24' /%3E%3Ccircle cx='32' cy='35' r='22' fill='%23fff' /%3E%3Cellipse cx='22' cy='33' rx='7' ry='9' fill='%231c1c24' transform='rotate(30 22 33)'/%3E%3Cellipse cx='42' cy='33' rx='7' ry='9' fill='%231c1c24' transform='rotate(-30 42 33)'/%3E%3Ccircle cx='22' cy='33' r='3.4' fill='%23fff' /%3E%3Ccircle cx='22' cy='33.4' r='2.108' fill='%2322150f' /%3E%3Ccircle cx='22.85' cy='32.15' r='0.816' fill='%23fff' /%3E%3Ccircle cx='42' cy='33' r='3.4' fill='%23fff' /%3E%3Ccircle cx='42' cy='33.4' r='2.108' fill='%2322150f' /%3E%3Ccircle cx='42.85' cy='32.15' r='0.816' fill='%23fff' /%3E%3Cpath d='M28 42q4 -2.5 8 0q-1 4 -4 4q-3 0 -4 -4z' fill='%231c1c24' /%3E%3Cpath d='M28 48q4 3.6 8 0' fill='none' stroke='%233a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='16' cy='44' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='48' cy='44' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23a7e8d8'/%3E%3Cstop offset='1' stop-color='%2314857a'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='15' cy='17' r='8' fill='%23f08a1d' /%3E%3Ccircle cx='49' cy='17' r='8' fill='%23f08a1d' /%3E%3Ccircle cx='15' cy='17' r='4' fill='%23ffd9b0' /%3E%3Ccircle cx='49' cy='17' r='4' fill='%23ffd9b0' /%3E%3Ccircle cx='32' cy='35' r='22' fill='%23f9a02c' /%3E%3Cellipse cx='32' cy='45' rx='13' ry='10' fill='%23fff3df' /%3E%3Cpath d='M32 14l-4 10 4-3 4 3z' fill='%233a1c12' /%3E%3Cpath d='M10 30l10 3-10 3zM54 30l-10 3 10 3zM14 44l8-1-6 6zM50 44l-8-1 6 6z' fill='%233a1c12' /%3E%3Ccircle cx='23' cy='32' r='4.2' fill='%23fff' /%3E%3Ccircle cx='23' cy='32.4' r='2.604' fill='%2322150f' /%3E%3Ccircle cx='24.05' cy='30.95' r='1.008' fill='%23fff' /%3E%3Ccircle cx='41' cy='32' r='4.2' fill='%23fff' /%3E%3Ccircle cx='41' cy='32.4' r='2.604' fill='%2322150f' /%3E%3Ccircle cx='42.05' cy='30.95' r='1.008' fill='%23fff' /%3E%3Cpath d='M28 40q4 -2.5 8 0q-1 4 -4 4q-3 0 -4 -4z' fill='%23c2412d' /%3E%3Cpath d='M27 47q5 4.5 10 0' fill='none' stroke='%233a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav4{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23b6a8ff'/%3E%3Cstop offset='1' stop-color='%234b37b5'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 10l12 8h20l12-8-2 22c0 16-10 26-20 26S12 48 12 32z' fill='%238a5a34' /%3E%3Cellipse cx='32' cy='46' rx='13' ry='11' fill='%23d8b184' /%3E%3Ccircle cx='22' cy='29' r='11' fill='%23fff2d0' /%3E%3Ccircle cx='42' cy='29' r='11' fill='%23fff2d0' /%3E%3Ccircle cx='22' cy='29' r='6.5' fill='%23fff' /%3E%3Ccircle cx='22' cy='29.4' r='4.03' fill='%2322150f' /%3E%3Ccircle cx='23.625' cy='27.375' r='1.56' fill='%23fff' /%3E%3Ccircle cx='42' cy='29' r='6.5' fill='%23fff' /%3E%3Ccircle cx='42' cy='29.4' r='4.03' fill='%2322150f' /%3E%3Ccircle cx='43.625' cy='27.375' r='1.56' fill='%23fff' /%3E%3Cpath d='M27 37h10l-5 9z' fill='%23ffb300' /%3E%3Cpath d='M26 47q3 3 6 0q3 3 6 0M29 53q3 3 6 0' fill='none' stroke='%238a5a34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav5{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffc2dc'/%3E%3Cstop offset='1' stop-color='%23d9488b'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cellipse cx='22' cy='17' rx='6.5' ry='16' fill='%23e9e4f2' transform='rotate(-10 22 17)'/%3E%3Cellipse cx='42' cy='17' rx='6.5' ry='16' fill='%23e9e4f2' transform='rotate(10 42 17)'/%3E%3Cellipse cx='22' cy='17' rx='3' ry='11' fill='%23ff9db4' transform='rotate(-10 22 17)'/%3E%3Cellipse cx='42' cy='17' rx='3' ry='11' fill='%23ff9db4' transform='rotate(10 42 17)'/%3E%3Ccircle cx='32' cy='40' r='19' fill='%23f7f4fc' /%3E%3Ccircle cx='24' cy='37' r='4.2' fill='%23fff' /%3E%3Ccircle cx='24' cy='37.4' r='2.604' fill='%2322150f' /%3E%3Ccircle cx='25.05' cy='35.95' r='1.008' fill='%23fff' /%3E%3Ccircle cx='40' cy='37' r='4.2' fill='%23fff' /%3E%3Ccircle cx='40' cy='37.4' r='2.604' fill='%2322150f' /%3E%3Ccircle cx='41.05' cy='35.95' r='1.008' fill='%23fff' /%3E%3Cpath d='M29 44q3 -2.5 6 0q-1 3 -3 3q-2 0 -3 -3z' fill='%23e86a8a' /%3E%3Cpath d='M32 47v2m0 0q-3 3-5 1m5-1q3 3 5 1' fill='none' stroke='%236b4a55' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M29.5 51h5v5h-5z' fill='%23fff' stroke='%23c9bfd6'/%3E%3Ccircle cx='18' cy='45' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='46' cy='45' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav6{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%233d4f8f'/%3E%3Cstop offset='1' stop-color='%23101a3c'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M11 7l15 13-15 12z' fill='%236c7787' /%3E%3Cpath d='M53 7l-15 13 15 12z' fill='%236c7787' /%3E%3Cpath d='M32 14c15 0 23 14 22 24l-10 4-12 16-12-16-10-4C9 28 17 14 32 14z' fill='%238792a3' /%3E%3Cpath d='M15 38l9-6 8 10 8-10 9 6-17 20z' fill='%23eef2f8' /%3E%3Ccircle cx='22' cy='32' r='3.8' fill='%23fff' /%3E%3Ccircle cx='22' cy='32.4' r='2.356' fill='%2322150f' /%3E%3Ccircle cx='22.95' cy='31.05' r='0.9119999999999999' fill='%23fff' /%3E%3Ccircle cx='42' cy='32' r='3.8' fill='%23fff' /%3E%3Ccircle cx='42' cy='32.4' r='2.356' fill='%2322150f' /%3E%3Ccircle cx='42.95' cy='31.05' r='0.9119999999999999' fill='%23fff' /%3E%3Cpath d='M28 47q4 -2.5 8 0q-1 4 -4 4q-3 0 -4 -4z' fill='%231c2230' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav7{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23fff3a6'/%3E%3Cstop offset='1' stop-color='%23f0a81c'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='19' cy='20' r='11' fill='%2349b83a' /%3E%3Ccircle cx='45' cy='20' r='11' fill='%2349b83a' /%3E%3Cellipse cx='32' cy='39' rx='25' ry='19' fill='%235ccc46' /%3E%3Ccircle cx='19' cy='20' r='7' fill='%23fff' /%3E%3Ccircle cx='45' cy='20' r='7' fill='%23fff' /%3E%3Ccircle cx='20' cy='21' r='3.8' fill='%23122' /%3E%3Ccircle cx='44' cy='21' r='3.8' fill='%23122' /%3E%3Ccircle cx='21' cy='19.5' r='1.3' fill='%23fff' /%3E%3Ccircle cx='45' cy='19.5' r='1.3' fill='%23fff' /%3E%3Cpath d='M16 41q16 14 32 0' fill='none' stroke='%231f5c17' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='14' cy='40' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='50' cy='40' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='29' cy='33' r='1.2' fill='%231f5c17' /%3E%3Ccircle cx='35' cy='33' r='1.2' fill='%231f5c17' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav8{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23b9f0ff'/%3E%3Cstop offset='1' stop-color='%231f9ac4'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='10' cy='33' r='8' fill='%238b5a33' /%3E%3Ccircle cx='54' cy='33' r='8' fill='%238b5a33' /%3E%3Ccircle cx='10' cy='33' r='4' fill='%23f0c39a' /%3E%3Ccircle cx='54' cy='33' r='4' fill='%23f0c39a' /%3E%3Ccircle cx='32' cy='33' r='22' fill='%238b5a33' /%3E%3Cpath d='M32 20c8-6 18 2 14 12 6 8 2 22-14 22S12 40 18 32c-4-10 6-18 14-12z' fill='%23f3cba3' /%3E%3Ccircle cx='25' cy='31' r='4' fill='%23fff' /%3E%3Ccircle cx='25' cy='31.4' r='2.48' fill='%2322150f' /%3E%3Ccircle cx='26.0' cy='30.0' r='0.96' fill='%23fff' /%3E%3Ccircle cx='39' cy='31' r='4' fill='%23fff' /%3E%3Ccircle cx='39' cy='31.4' r='2.48' fill='%2322150f' /%3E%3Ccircle cx='40.0' cy='30.0' r='0.96' fill='%23fff' /%3E%3Ccircle cx='29' cy='40' r='1.4' fill='%235a3520' /%3E%3Ccircle cx='35' cy='40' r='1.4' fill='%235a3520' /%3E%3Cpath d='M24 45q8 7.2 16 0' fill='none' stroke='%233a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M29 11q3-5 8-2' fill='none' stroke='%238b5a33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav9{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23c8f7c5'/%3E%3Cstop offset='1' stop-color='%233a9d6c'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='13' cy='22' r='12' fill='%239aa3ad' /%3E%3Ccircle cx='51' cy='22' r='12' fill='%239aa3ad' /%3E%3Ccircle cx='13' cy='22' r='7' fill='%23f1d3dc' /%3E%3Ccircle cx='51' cy='22' r='7' fill='%23f1d3dc' /%3E%3Ccircle cx='32' cy='37' r='21' fill='%23aeb6bf' /%3E%3Ccircle cx='22' cy='33' r='3.6' fill='%23fff' /%3E%3Ccircle cx='22' cy='33.4' r='2.232' fill='%2322150f' /%3E%3Ccircle cx='22.9' cy='32.1' r='0.864' fill='%23fff' /%3E%3Ccircle cx='42' cy='33' r='3.6' fill='%23fff' /%3E%3Ccircle cx='42' cy='33.4' r='2.232' fill='%2322150f' /%3E%3Ccircle cx='42.9' cy='32.1' r='0.864' fill='%23fff' /%3E%3Cellipse cx='32' cy='42' rx='6.5' ry='9' fill='%23323844' /%3E%3Cellipse cx='30' cy='38' rx='2' ry='3' fill='%236b7383' /%3E%3Cpath d='M28 53q4 3.6 8 0' fill='none' stroke='%233a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='17' cy='44' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='47' cy='44' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav10{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23c9b6ff'/%3E%3Cstop offset='1' stop-color='%236a45d9'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M44 14c14 6 16 30 6 42-6-8-2-18-8-26z' fill='%23b56cff' /%3E%3Cpath d='M50 22c8 8 8 22 2 30-2-10-3-18-6-24z' fill='%23ff7ac0' /%3E%3Cpath d='M32 2l6 20H26z' fill='%23ffd54a' /%3E%3Cpath d='M28 16l7-3M27 20l9-4' fill='none' stroke='%23c99a00' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M16 12l10 10-12 4zM48 12L38 22l12 4z' fill='%23fff' /%3E%3Cellipse cx='30' cy='36' rx='17' ry='20' fill='%23fff' /%3E%3Cellipse cx='30' cy='48' rx='11' ry='9' fill='%23ffd9ea' /%3E%3Cpath d='M18 35q4 4 8 0M34 35q4 4 8 0' fill='none' stroke='%233a2a55' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='26' cy='48' r='1.5' fill='%23b85c86' /%3E%3Ccircle cx='34' cy='48' r='1.5' fill='%23b85c86' /%3E%3Cpath d='M22 21q8-8 20 0-8 0-10 8-2-6-10-8z' fill='%234fd1ff' /%3E%3Ccircle cx='19' cy='43' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='45' cy='43' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav11{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%239ee7ff'/%3E%3Cstop offset='1' stop-color='%231c66b8'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M16 40q-10 6-6 16' fill='none' stroke='%23ff5f8f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M24 44q-4 10 2 15' fill='none' stroke='%23ff5f8f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M40 44q4 10-2 15' fill='none' stroke='%23ff5f8f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M48 40q10 6 6 16' fill='none' stroke='%23ff5f8f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 46v13' fill='none' stroke='%23ff5f8f' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='32' cy='29' rx='21' ry='21' fill='%23ff78a2' /%3E%3Ccircle cx='22' cy='17' r='3' fill='%23ffb3cb' /%3E%3Ccircle cx='29' cy='13' r='2' fill='%23ffb3cb' /%3E%3Ccircle cx='23' cy='31' r='5' fill='%23fff' /%3E%3Ccircle cx='23' cy='31.4' r='3.1' fill='%2322150f' /%3E%3Ccircle cx='24.25' cy='29.75' r='1.2' fill='%23fff' /%3E%3Ccircle cx='41' cy='31' r='5' fill='%23fff' /%3E%3Ccircle cx='41' cy='31.4' r='3.1' fill='%2322150f' /%3E%3Ccircle cx='42.25' cy='29.75' r='1.2' fill='%23fff' /%3E%3Cpath d='M27 40q5 4.5 10 0' fill='none' stroke='%233a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='16' cy='38' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='48' cy='38' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav12{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%238ecbff'/%3E%3Cstop offset='1' stop-color='%231f5fbf'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M8 58c0-16 10-22 24-22s24 6 24 22z' fill='%235a3a1e' /%3E%3Cellipse cx='32' cy='30' rx='18' ry='20' fill='%23fff' /%3E%3Cpath d='M22 12q10-8 20 0-10-2-20 0z' fill='%23fff' /%3E%3Cpath d='M18 27l11 3M46 27l-11 3' fill='%235a3a1e' stroke='%235a3a1e' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='32' r='3.2' fill='%23f2a900' /%3E%3Ccircle cx='40' cy='32' r='3.2' fill='%23f2a900' /%3E%3Ccircle cx='24' cy='32' r='1.5' fill='%23111' /%3E%3Ccircle cx='40' cy='32' r='1.5' fill='%23111' /%3E%3Cpath d='M24 38q8-6 16 0 2 12-8 16 2-6-2-8-6 0-6-8z' fill='%23ffb300' /%3E%3Cpath d='M26 42h12' fill='none' stroke='%23a86b00' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav13{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23c7f0ff'/%3E%3Cstop offset='1' stop-color='%230e76a8'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M4 54q7-6 14 0t14 0 14 0 14 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M10 46C8 26 26 10 44 18l10-2-4 9c4 4 6 10 10 11-6 3-12 1-14-2-4 12-16 18-26 14-2 4-6 8-12 8 2-4 2-8 2-10z' fill='%233fa7e0' /%3E%3Cpath d='M16 44c4-10 18-18 30-14-6 12-18 18-30 14z' fill='%23d8f1ff' /%3E%3Cpath d='M28 16q4-10 14-10-6 6-4 13z' fill='%232f8cc4' /%3E%3Ccircle cx='43' cy='27' r='3' fill='%23123' /%3E%3Ccircle cx='44' cy='26' r='1' fill='%23fff' /%3E%3Cpath d='M46 33q4 1 7-1' fill='none' stroke='%231d5f88' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav14{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23cfefff'/%3E%3Cstop offset='1' stop-color='%233b8fd1'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cellipse cx='32' cy='34' rx='22' ry='26' fill='%231f2a44' /%3E%3Cpath d='M32 22c6-7 16-2 16 8 0 14-6 26-16 26S16 44 16 30c0-10 10-15 16-8z' fill='%23fff' /%3E%3Ccircle cx='24' cy='30' r='3.8' fill='%23fff' /%3E%3Ccircle cx='24' cy='30.4' r='2.356' fill='%2322150f' /%3E%3Ccircle cx='24.95' cy='29.05' r='0.9119999999999999' fill='%23fff' /%3E%3Ccircle cx='40' cy='30' r='3.8' fill='%23fff' /%3E%3Ccircle cx='40' cy='30.4' r='2.356' fill='%2322150f' /%3E%3Ccircle cx='40.95' cy='29.05' r='0.9119999999999999' fill='%23fff' /%3E%3Cpath d='M25 37h14l-7 8z' fill='%23ff9f1c' /%3E%3Ccircle cx='18' cy='39' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='46' cy='39' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Cellipse cx='23' cy='58' rx='7' ry='3.5' fill='%23ff9f1c' /%3E%3Cellipse cx='41' cy='58' rx='7' ry='3.5' fill='%23ff9f1c' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav15{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffe6a0'/%3E%3Cstop offset='1' stop-color='%23d97a16'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M22 12l5-9 4 8 6-8 3 9 8-4-1 10z' fill='%23ff9f43' /%3E%3Cpath d='M12 30c0-14 10-20 22-20s22 8 22 22c0 6-2 10-6 12v6c0 6-6 9-14 9H24c-8 0-12-5-12-12z' fill='%233fbf6a' /%3E%3Ccircle cx='23' cy='25' r='6' fill='%23fff' /%3E%3Ccircle cx='43' cy='25' r='6' fill='%23fff' /%3E%3Ccircle cx='24' cy='26' r='3.2' fill='%23123' /%3E%3Ccircle cx='42' cy='26' r='3.2' fill='%23123' /%3E%3Ccircle cx='29' cy='37' r='1.5' fill='%231d6b39' /%3E%3Ccircle cx='37' cy='37' r='1.5' fill='%231d6b39' /%3E%3Cpath d='M16 43h34q-4 9-17 9t-17-9z' fill='%237a1f2b' /%3E%3Cpath d='M19 43l3 5 3-5zM28 43l3 6 3-6zM38 43l3 5 3-5z' fill='%23fff' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav16{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%239fd8ff'/%3E%3Cstop offset='1' stop-color='%232463c9'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%232b6fd6' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M28 42q4 3.6 8 0' fill='none' stroke='%23ffd9c9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M16 28C12 6 44 2 49 18c1 4 0 8-1 11-2-8-5-10-9-11-6 4-16 4-20 2-2 2-3 5-3 8z' fill='%232b1a12' /%3E%3Cpath d='M18 34c1 14 8 17 14 17s13-3 14-17c-3 6-6 6-8 6-2-3-10-3-12 0-2 0-5 0-8-6z' fill='%233b271b' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav17{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffd0b0'/%3E%3Cstop offset='1' stop-color='%23e0608a'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M13 54C6 20 18 8 32 8s26 12 19 46z' fill='%235a2d18' /%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%23d8437b' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M27 40q5 4.5 10 0' fill='none' stroke='%238a2f24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M17 27C16 8 48 8 47 27c-8-2-14-6-17-11-3 6-8 9-13 11z' fill='%236b361d' /%3E%3Ccircle cx='17' cy='40' r='2' fill='%23ffd54a' /%3E%3Ccircle cx='47' cy='40' r='2' fill='%23ffd54a' /%3E%3Ccircle cx='22' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='42' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav18{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23fde7b0'/%3E%3Cstop offset='1' stop-color='%23c98a1a'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M8 62C8 40 12 6 32 6s24 34 24 56z' fill='%230f8f86' /%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%230f8f86' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M27 40q5 4.5 10 0' fill='none' stroke='%238a2f24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M18 30c-1-26 29-26 28 0 0 12-6 19-14 19S18 42 18 30z' fill='none' stroke='%2317b5a8' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='44' cy='48' r='2.2' fill='%23ffd54a' /%3E%3Ccircle cx='22' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='42' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav19{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23f7c47a'/%3E%3Cstop offset='1' stop-color='%239a5316'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%23f2efe6' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M28 42q4 3.6 8 0' fill='none' stroke='%23ffd9c9' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M14 26C10 4 54 4 50 26c-12-7-24-7-36 0z' fill='%23f5f1e6' /%3E%3Cpath d='M17 20q15-14 31 0M19 13q13-6 24 2M22 9q10 8 24 10' fill='none' stroke='%23c9c0a8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M46 20l8 20-7 2-3-18z' fill='%23e6dfcc' /%3E%3Ccircle cx='32' cy='16' r='3' fill='%232bb3a3' /%3E%3Cpath d='M19 35c0 16 8 19 13 19s13-3 13-19c-3 6-6 5-8 5-2-3-8-3-10 0-2 0-5 1-8-5z' fill='%234a3a30' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav20{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23a8f0c6'/%3E%3Cstop offset='1' stop-color='%23128a63'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%23ff9f1c' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M27 40q5 4.5 10 0' fill='none' stroke='%238a2f24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M16 27C14 8 40 4 49 20c-8 0-14-2-18-6-2 6-8 11-15 13z' fill='%237a4a1e' /%3E%3Cpath d='M30 12q3-7 10-7' fill='none' stroke='%237a4a1e' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='22' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='42' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav21{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffc6ec'/%3E%3Cstop offset='1' stop-color='%23a23bb0'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='11' cy='30' r='8' fill='%233a2214' /%3E%3Ccircle cx='53' cy='30' r='8' fill='%233a2214' /%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%238b5cf6' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M27 40q5 4.5 10 0' fill='none' stroke='%238a2f24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M16 28C14 6 50 6 48 28c-6-2-8-8-9-11-5 6-14 9-23 11z' fill='%233a2214' /%3E%3Ccircle cx='15' cy='23' r='3.4' fill='%23ff5f8f' /%3E%3Ccircle cx='49' cy='23' r='3.4' fill='%23ff5f8f' /%3E%3Ccircle cx='22' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='42' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav22{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ff9d8a'/%3E%3Cstop offset='1' stop-color='%23a51d2d'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%231d2233' /%3E%3Ccircle cx='32' cy='31' r='21' fill='%23232a40' /%3E%3Cpath d='M15 25q17-6 34 0v11q-17 6-34 0z' fill='%23f1c09a' /%3E%3Ccircle cx='24' cy='31' r='3.4' fill='%23fff' /%3E%3Ccircle cx='24' cy='31.4' r='2.108' fill='%2322150f' /%3E%3Ccircle cx='24.85' cy='30.15' r='0.816' fill='%23fff' /%3E%3Ccircle cx='40' cy='31' r='3.4' fill='%23fff' /%3E%3Ccircle cx='40' cy='31.4' r='2.108' fill='%2322150f' /%3E%3Ccircle cx='40.85' cy='30.15' r='0.816' fill='%23fff' /%3E%3Cpath d='M19 25l9 3M45 25l-9 3' fill='none' stroke='%231d2233' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M11 21q21-10 42 0l-1 6q-20-8-40 0z' fill='%23e23d55' /%3E%3Cpath d='M52 22l10-6-3 8 5 6-12-3z' fill='%23e23d55' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav23{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23a99bff'/%3E%3Cstop offset='1' stop-color='%232c1a75'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%234b2a9e' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M29 42q3 2.7 6 0' fill='none' stroke='%239a4a40' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M8 22q24-9 48 0l-10 3H18z' fill='%233a1f80' /%3E%3Cpath d='M32 0l15 23H17z' fill='%235b34c4' /%3E%3Cpath d='M32 7l1.6 3.4 3.6.4-2.7 2.5.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.5 3.6-.4z' fill='%23ffd54a' /%3E%3Cpath d='M18 36c0 18 8 28 14 28s14-10 14-28c-4 7-7 5-9 4-2-2-8-2-10 0-2 1-5 3-9-4z' fill='%23f4f4fa' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav24{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffb58a'/%3E%3Cstop offset='1' stop-color='%23b3261e'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 6l14 12-8 8zM54 6L40 18l8 8z' fill='%23ffd54a' /%3E%3Cpath d='M4 32l12-4-2 14zM60 32l-12-4 2 14z' fill='%231c9c74' /%3E%3Cellipse cx='32' cy='33' rx='20' ry='22' fill='%2327c08e' /%3E%3Cellipse cx='32' cy='46' rx='15' ry='11' fill='%238ee6c0' /%3E%3Cpath d='M22 24l11 5-9 3zM42 24l-11 5 9 3z' fill='%23ffe27a' /%3E%3Ccircle cx='26' cy='28.5' r='2' fill='%23111' /%3E%3Ccircle cx='38' cy='28.5' r='2' fill='%23111' /%3E%3Cellipse cx='27' cy='43' rx='2' ry='2.6' fill='%230f5c44' /%3E%3Cellipse cx='37' cy='43' rx='2' ry='2.6' fill='%230f5c44' /%3E%3Cpath d='M22 51q10 6 20 0' fill='none' stroke='%230f5c44' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M25 52l2 5 2-4zM35 53l2 4 2-5z' fill='%23fff' /%3E%3Cpath d='M32 6l4 9h-8z' fill='%23ff7a45' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav25{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23bdf3ff'/%3E%3Cstop offset='1' stop-color='%232f8fd0'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M31 30C20 4 0 8 6 28c3 10 14 10 25 6z' fill='%23ff5f8f' /%3E%3Cpath d='M33 30c11-26 31-22 25-2-3 10-14 10-25 6z' fill='%23ff5f8f' /%3E%3Cpath d='M31 36C14 32 6 46 15 54c8 6 15-6 16-18z' fill='%23ffb020' /%3E%3Cpath d='M33 36c17-4 25 10 16 18-8 6-15-6-16-18z' fill='%23ffb020' /%3E%3Ccircle cx='17' cy='22' r='5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='47' cy='22' r='5' fill='%23fff' opacity='.8'/%3E%3Ccircle cx='18' cy='47' r='3' fill='%237a2fd0' /%3E%3Ccircle cx='46' cy='47' r='3' fill='%237a2fd0' /%3E%3Cellipse cx='32' cy='36' rx='3.4' ry='19' fill='%233a2154' /%3E%3Ccircle cx='32' cy='16' r='5' fill='%233a2154' /%3E%3Cpath d='M30 12q-3-8-9-8M34 12q3-8 9-8' fill='none' stroke='%233a2154' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav26{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23fff1c2'/%3E%3Cstop offset='1' stop-color='%23c9861a'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M32 48L10 36' fill='none' stroke='%2319a86b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='10' cy='36' rx='7' ry='8' fill='%2321c07a' /%3E%3Ccircle cx='10' cy='36' r='4' fill='%231f6fd6' /%3E%3Ccircle cx='10' cy='36' r='1.8' fill='%23ffd54a' /%3E%3Cpath d='M32 48L13 22' fill='none' stroke='%2319a86b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='13' cy='22' rx='7' ry='8' fill='%2321c07a' /%3E%3Ccircle cx='13' cy='22' r='4' fill='%231f6fd6' /%3E%3Ccircle cx='13' cy='22' r='1.8' fill='%23ffd54a' /%3E%3Cpath d='M32 48L22 12' fill='none' stroke='%2319a86b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='22' cy='12' rx='7' ry='8' fill='%2321c07a' /%3E%3Ccircle cx='22' cy='12' r='4' fill='%231f6fd6' /%3E%3Ccircle cx='22' cy='12' r='1.8' fill='%23ffd54a' /%3E%3Cpath d='M32 48L32 8' fill='none' stroke='%2319a86b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='32' cy='8' rx='7' ry='8' fill='%2321c07a' /%3E%3Ccircle cx='32' cy='8' r='4' fill='%231f6fd6' /%3E%3Ccircle cx='32' cy='8' r='1.8' fill='%23ffd54a' /%3E%3Cpath d='M32 48L42 12' fill='none' stroke='%2319a86b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='42' cy='12' rx='7' ry='8' fill='%2321c07a' /%3E%3Ccircle cx='42' cy='12' r='4' fill='%231f6fd6' /%3E%3Ccircle cx='42' cy='12' r='1.8' fill='%23ffd54a' /%3E%3Cpath d='M32 48L51 22' fill='none' stroke='%2319a86b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='51' cy='22' rx='7' ry='8' fill='%2321c07a' /%3E%3Ccircle cx='51' cy='22' r='4' fill='%231f6fd6' /%3E%3Ccircle cx='51' cy='22' r='1.8' fill='%23ffd54a' /%3E%3Cpath d='M32 48L54 36' fill='none' stroke='%2319a86b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='54' cy='36' rx='7' ry='8' fill='%2321c07a' /%3E%3Ccircle cx='54' cy='36' r='4' fill='%231f6fd6' /%3E%3Ccircle cx='54' cy='36' r='1.8' fill='%23ffd54a' /%3E%3Cellipse cx='32' cy='50' rx='11' ry='12' fill='%231668d9' /%3E%3Ccircle cx='32' cy='32' r='9' fill='%231e7cf0' /%3E%3Cpath d='M29 24l-3-7M32 23v-8M35 24l3-7' fill='none' stroke='%230d4fa8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='28' cy='31' r='2.6' fill='%23fff' /%3E%3Ccircle cx='28' cy='31.4' r='1.612' fill='%2322150f' /%3E%3Ccircle cx='28.65' cy='30.35' r='0.624' fill='%23fff' /%3E%3Ccircle cx='36' cy='31' r='2.6' fill='%23fff' /%3E%3Ccircle cx='36' cy='31.4' r='1.612' fill='%2322150f' /%3E%3Ccircle cx='36.65' cy='30.35' r='0.624' fill='%23fff' /%3E%3Cpath d='M29 35h6l-3 6z' fill='%23ffb300' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav27{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23aee6ff'/%3E%3Cstop offset='1' stop-color='%231577b0'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cellipse cx='32' cy='43' rx='26' ry='17' fill='%232f8f4a' /%3E%3Cpath d='M14 40l10-9h16l10 9M24 31l-4 22M40 31l4 22M10 46h44' fill='none' stroke='%231d6233' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='32' cy='24' rx='14' ry='13' fill='%237ed56f' /%3E%3Ccircle cx='26' cy='22' r='4' fill='%23fff' /%3E%3Ccircle cx='26' cy='22.4' r='2.48' fill='%2322150f' /%3E%3Ccircle cx='27.0' cy='21.0' r='0.96' fill='%23fff' /%3E%3Ccircle cx='38' cy='22' r='4' fill='%23fff' /%3E%3Ccircle cx='38' cy='22.4' r='2.48' fill='%2322150f' /%3E%3Ccircle cx='39.0' cy='21.0' r='0.96' fill='%23fff' /%3E%3Cpath d='M27 29q5 4.5 10 0' fill='none' stroke='%231d6233' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='12' cy='56' rx='6' ry='4' fill='%237ed56f' /%3E%3Cellipse cx='52' cy='56' rx='6' ry='4' fill='%237ed56f' /%3E%3Ccircle cx='22' cy='28' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='42' cy='28' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav28{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%237fe0ff'/%3E%3Cstop offset='1' stop-color='%230a4d8c'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M32 2c6 8 8 12 8 16H24c0-4 2-8 8-16z' fill='%235b7083' /%3E%3Cpath d='M8 44C8 24 18 14 32 14s24 10 24 30q-6 14-24 14T8 44z' fill='%237890a6' /%3E%3Cpath d='M12 44q20 8 40 0-2 14-20 14T12 44z' fill='%23eef4fa' /%3E%3Ccircle cx='20' cy='30' r='3.6' fill='%23fff' /%3E%3Ccircle cx='44' cy='30' r='3.6' fill='%23fff' /%3E%3Ccircle cx='21' cy='30.5' r='2.2' fill='%23111' /%3E%3Ccircle cx='43' cy='30.5' r='2.2' fill='%23111' /%3E%3Cpath d='M16 41q16 10 32 0-4 13-16 13T16 41z' fill='%236e1626' /%3E%3Cpath d='M19 42l3 6 3-4 3 5 4-5 4 5 3-5 3 4 3-6-13 3z' fill='%23fff' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav29{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23b8ecff'/%3E%3Cstop offset='1' stop-color='%232d8bd0'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cellipse cx='15' cy='22' rx='11' ry='15' fill='%23d9f2ff' transform='rotate(-35 15 22)' opacity='.95'/%3E%3Cellipse cx='49' cy='22' rx='11' ry='15' fill='%23d9f2ff' transform='rotate(35 49 22)' opacity='.95'/%3E%3Cellipse cx='32' cy='39' rx='20' ry='21' fill='%23ffc727' /%3E%3Cpath d='M13 44q19 7 38 0l-2 7q-17 6-34 0z' fill='%232a1c10' /%3E%3Cpath d='M20 55q12 4 24 0-4 7-12 7t-12-7z' fill='%232a1c10' /%3E%3Ccircle cx='24' cy='31' r='5' fill='%23fff' /%3E%3Ccircle cx='24' cy='31.4' r='3.1' fill='%2322150f' /%3E%3Ccircle cx='25.25' cy='29.75' r='1.2' fill='%23fff' /%3E%3Ccircle cx='40' cy='31' r='5' fill='%23fff' /%3E%3Ccircle cx='40' cy='31.4' r='3.1' fill='%2322150f' /%3E%3Ccircle cx='41.25' cy='29.75' r='1.2' fill='%23fff' /%3E%3Cpath d='M27 38q5 4.5 10 0' fill='none' stroke='%233a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='18' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='46' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Cpath d='M27 19q-3-10-9-11M37 19q3-10 9-11' fill='none' stroke='%232a1c10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='18' cy='8' r='2.8' fill='%232a1c10' /%3E%3Ccircle cx='46' cy='8' r='2.8' fill='%232a1c10' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav30{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffe0a3'/%3E%3Cstop offset='1' stop-color='%23c96a1b'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%23b5472b' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Ccircle cx='25.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='26.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.2' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='1.984' fill='%2322150f' /%3E%3Ccircle cx='39.3' cy='29.2' r='0.768' fill='%23fff' /%3E%3Cpath d='M21.5 24.5q4-2.5 8 0M34.5 24.5q4-2.5 8 0' fill='none' stroke='%232b1a12' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M32 32v4l-2 1' fill='none' stroke='%23b9805a' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M25 40q3-3 7 0 4-3 7 0' fill='none' stroke='%235a3520' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cg transform='translate(0 -5)'%3E%3Cpath d='M16 24C14 4 26 6 32 11c6-5 18-7 16 13z' fill='%238a5524' /%3E%3Cpath d='M3 22q10 8 29 7t29-7q-4 12-29 11T3 22z' fill='%23a4682f' /%3E%3Cpath d='M17 22q15 4 30 0' fill='none' stroke='%233a2410' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3Cpath d='M22 50l10 8 10-8-10 3z' fill='%23ffd54a' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav31{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%232a1166'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M8 20l12 12 12-22 12 22 12-12-5 30H13z' fill='%23ffd23f' stroke='%23b8860b' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 50h38v7H13z' fill='%23f0a500' /%3E%3Ccircle cx='8' cy='19' r='4' fill='%23fff3a8' /%3E%3Ccircle cx='32' cy='10' r='4.5' fill='%23fff3a8' /%3E%3Ccircle cx='56' cy='19' r='4' fill='%23fff3a8' /%3E%3Ccircle cx='32' cy='39' r='6' fill='%23e23d55' /%3E%3Ccircle cx='20' cy='42' r='4' fill='%232b9be0' /%3E%3Ccircle cx='44' cy='42' r='4' fill='%232bc07a' /%3E%3Ccircle cx='30' cy='37' r='1.8' fill='%23fff' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav32{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%234b3fb0'/%3E%3Cstop offset='1' stop-color='%230d0a2e'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='10' cy='12' r='1.5' fill='%23fff' /%3E%3Ccircle cx='54' cy='48' r='1.8' fill='%23fff' /%3E%3Ccircle cx='52' cy='10' r='1' fill='%23fff' /%3E%3Cpath d='M25 48q-2 10 7 15 9-5 7-15z' fill='%23ff9f1c' /%3E%3Cpath d='M28 49q0 6 4 9 4-3 4-9z' fill='%23ffe27a' /%3E%3Cpath d='M20 34L9 50l14-3zM44 34l11 16-14-3z' fill='%23e23d55' /%3E%3Cpath d='M32 3c12 10 15 28 9 45H23C17 31 20 13 32 3z' fill='%23f4f7fb' /%3E%3Cpath d='M32 3c5 4 8 9 10 14H22c2-5 5-10 10-14z' fill='%23e23d55' /%3E%3Ccircle cx='32' cy='29' r='8' fill='%232b6fd6' /%3E%3Ccircle cx='32' cy='29' r='5' fill='%238fd8ff' /%3E%3Ccircle cx='30' cy='27' r='1.8' fill='%23fff' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav33{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%237ee07a'/%3E%3Cstop offset='1' stop-color='%2314723a'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Ccircle cx='32' cy='33' r='25' fill='%23fff' stroke='%231c2230' stroke-width='2.5'/%3E%3Cpath d='M32 22l10 7-4 12H26l-4-12z' fill='%231c2230' /%3E%3Cpath d='M32 22V9M42 29l13-5M38 41l8 11M26 41l-8 11M22 29L9 24' fill='none' stroke='%231c2230' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M25 9h14l-7 5zM55 22l2 14-7-7zM50 52l-12 6 3-8zM14 52l12 6-3-8zM9 22L7 36l7-7z' fill='%231c2230' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav34{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%236b4fd8'/%3E%3Cstop offset='1' stop-color='%231c1250'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M32 3l8.5 18 19.5 2.5-14.5 13.5 4 19.5L32 46.5 14.5 56.5l4-19.5L4 23.500l19.500-2.500z' fill='%23ffd23f' stroke='%23e08a00' stroke-width='2.5' stroke-linejoin='round'/%3E%3Ccircle cx='25.5' cy='30' r='3.6' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='30.4' r='2.232' fill='%2322150f' /%3E%3Ccircle cx='26.4' cy='29.1' r='0.864' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30' r='3.6' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='30.4' r='2.232' fill='%2322150f' /%3E%3Ccircle cx='39.4' cy='29.1' r='0.864' fill='%23fff' /%3E%3Cpath d='M27 38q5 4.5 10 0' fill='none' stroke='%233a1c12' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='21' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='43' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav35{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%235a2d91'/%3E%3Cstop offset='1' stop-color='%23160a33'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M16 12h32l12 15-28 32L4 27z' fill='%2335c8ff' stroke='%230b6f9e' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M16 12l8 15H4zM48 12l-8 15h20z' fill='%238ee3ff' /%3E%3Cpath d='M24 27h16L32 59z' fill='%237fdcff' /%3E%3Cpath d='M16 12h32l-8 15H24z' fill='%23c9f3ff' /%3E%3Cpath d='M4 27h20l8 32z' fill='%231ea3e0' /%3E%3Cpath d='M50 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z' fill='none' stroke='%23fff' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav36{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffe27a'/%3E%3Cstop offset='1' stop-color='%23f08c00'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M6 62L14 42h36l8 20z' fill='%23a4121f' /%3E%3Cpath d='M10 64c0-14 10-19 22-19s22 5 22 19z' fill='%23d62839' /%3E%3Cpath d='M27 40h10v9q-5 4-10 0z' fill='%23f1c09a' /%3E%3Ccircle cx='16.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Ccircle cx='47.5' cy='32' r='3.6' fill='%23f1c09a' /%3E%3Cellipse cx='32' cy='30' rx='15' ry='17' fill='%23f1c09a' /%3E%3Cpath d='M27 40q5 4.5 10 0' fill='none' stroke='%238a2f24' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M16 25C15 6 49 6 48 25c-7-1-11-5-13-9-2 6-9 10-19 9z' fill='%231b1b2a' /%3E%3Cpath d='M17 28q7-5 15 2 8-7 15-2-1 10-8 9-5-1-7-5-2 4-7 5-7 1-8-9z' fill='%231f4fd8' /%3E%3Ccircle cx='24' cy='31' r='2.6' fill='%23fff' /%3E%3Ccircle cx='40' cy='31' r='2.6' fill='%23fff' /%3E%3Cpath d='M32 50l8 4-8 9-8-9z' fill='%23ffd23f' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav37{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffb36b'/%3E%3Cstop offset='1' stop-color='%237b2d8e'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M20 44q12 6 24 0-2 12-12 14 2 4 10 4-16 6-16-6-6-4-6-12z' fill='%235cc8ff' /%3E%3Ccircle cx='15' cy='31' r='4' fill='%236fd0ff' /%3E%3Ccircle cx='49' cy='31' r='4' fill='%236fd0ff' /%3E%3Cpath d='M15 35v3M49 35v3' fill='none' stroke='%23ffd54a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cellipse cx='32' cy='29' rx='16' ry='18' fill='%237ad6ff' /%3E%3Ccircle cx='32' cy='10' r='5' fill='%231b1b2a' /%3E%3Cpath d='M30 3q10-2 8 8l-4-4z' fill='%231b1b2a' /%3E%3Cpath d='M27 13h10' fill='none' stroke='%23ffd54a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='25.5' cy='28' r='3.4' fill='%23fff' /%3E%3Ccircle cx='25.5' cy='28.4' r='2.108' fill='%2322150f' /%3E%3Ccircle cx='26.35' cy='27.15' r='0.816' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='28' r='3.4' fill='%23fff' /%3E%3Ccircle cx='38.5' cy='28.4' r='2.108' fill='%2322150f' /%3E%3Ccircle cx='39.35' cy='27.15' r='0.816' fill='%23fff' /%3E%3Cpath d='M21 22l8 1M43 22l-8 1' fill='none' stroke='%23123a5a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M25 37q7 6.3 14 0' fill='none' stroke='%23123a5a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M28 45q4 10 8 0z' fill='%23123a5a' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav38{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='1' stop-color='%23e09a1f'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cellipse cx='13' cy='28' rx='13' ry='18' fill='%238d9bb0' /%3E%3Cellipse cx='51' cy='28' rx='13' ry='18' fill='%238d9bb0' /%3E%3Cellipse cx='13' cy='28' rx='8' ry='12' fill='%23f1b9c6' /%3E%3Cellipse cx='51' cy='28' rx='8' ry='12' fill='%23f1b9c6' /%3E%3Ccircle cx='32' cy='30' r='19' fill='%23a9b6c9' /%3E%3Cpath d='M32 38q-1 14 4 19 5 4 8-2' fill='none' stroke='%23a9b6c9' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' /%3E%3Cpath d='M24 42q-2 8 4 10-1-5 2-10zM40 42q2 8-4 10 1-5-2-10z' fill='%23fff' /%3E%3Ccircle cx='23' cy='28' r='3.6' fill='%23fff' /%3E%3Ccircle cx='23' cy='28.4' r='2.232' fill='%2322150f' /%3E%3Ccircle cx='23.9' cy='27.1' r='0.864' fill='%23fff' /%3E%3Ccircle cx='41' cy='28' r='3.6' fill='%23fff' /%3E%3Ccircle cx='41' cy='28.4' r='2.232' fill='%2322150f' /%3E%3Ccircle cx='41.9' cy='27.1' r='0.864' fill='%23fff' /%3E%3Ccircle cx='19' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3Ccircle cx='45' cy='37' r='3.4' fill='%23ff6b6b' opacity='.4'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav39{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%23b9f3d0'/%3E%3Cstop offset='1' stop-color='%230f8a6a'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M26 8q4-8 14-6-6 3-4 9zM20 11q0-8 8-9-3 5 2 10z' fill='%23ffd23f' /%3E%3Cpath d='M10 62c0-22 8-28 14-30l18 4c10 4 12 14 12 26z' fill='%2319a84a' /%3E%3Ccircle cx='31' cy='27' r='19' fill='%23e8322f' /%3E%3Ccircle cx='38' cy='25' r='10' fill='%23fff' /%3E%3Ccircle cx='39' cy='25' r='4' fill='%23111' /%3E%3Ccircle cx='40.5' cy='23.5' r='1.4' fill='%23fff' /%3E%3Cpath d='M44 24c12-2 18 8 14 20-2-6-6-8-12-7z' fill='%23ffb300' /%3E%3Cpath d='M46 37q6 1 8 5-8 4-12-3z' fill='%233a3a44' /%3E%3Cpath d='M12 52q10-10 20 0l-6 10H14z' fill='%231f6fd6' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}.pav40{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.35' cy='.3' r='.9'%3E%3Cstop offset='0' stop-color='%236fe7ff'/%3E%3Cstop offset='1' stop-color='%233346b8'/%3E%3C/radialGradient%3E%3C/defs%3E%3CclipPath id='c'%3E%3Ccircle cx='36' cy='36' r='34'/%3E%3C/clipPath%3E%3Ccircle cx='36' cy='36' r='35' fill='url(%23g)'/%3E%3Cg clip-path='url(%23c)'%3E%3Cg transform='translate(4 5)'%3E%3Cpath d='M32 16V7' fill='none' stroke='%238fa3bf' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' /%3E%3Ccircle cx='32' cy='6' r='4' fill='%23ff5f6d' /%3E%3Cellipse cx='9' cy='35' rx='4' ry='8' fill='%235b6b88' /%3E%3Cellipse cx='55' cy='35' rx='4' ry='8' fill='%235b6b88' /%3E%3Crect x='12' y='16' width='40' height='38' rx='11' fill='%23c9d6ea'/%3E%3Crect x='17' y='23' width='30' height='17' rx='8' fill='%2316203a'/%3E%3Ccircle cx='25' cy='31.5' r='4.2' fill='%2335e0ff' /%3E%3Ccircle cx='39' cy='31.5' r='4.2' fill='%2335e0ff' /%3E%3Ccircle cx='26' cy='30' r='1.4' fill='%23fff' /%3E%3Ccircle cx='40' cy='30' r='1.4' fill='%23fff' /%3E%3Crect x='22' y='44' width='20' height='6' rx='3' fill='%235b6b88'/%3E%3Cpath d='M27 44v6M32 44v6M37 44v6' fill='none' stroke='%23c9d6ea' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' /%3E%3C/g%3E%3C/g%3E%3Ccircle cx='36' cy='36' r='34' fill='none' stroke='%23ffd86b' stroke-width='2.6'/%3E%3Cpath d='M11 25C17 9 40 3 55 13' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.45'/%3E%3C/svg%3E")}
+.ava g-i.pav,#face g-i.pav{width:100%;height:100%;margin:0;vertical-align:top;border-radius:50%}
+.chip.av g-i.pav{width:40px;height:40px;margin:0;vertical-align:middle}.chip.av{padding:3px}
+.hm>span g-i.pav,#players g-i.pav{width:34px;height:34px;margin:0}
+#robotAsk{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:flex-end;justify-content:center}#robotAsk[hidden]{display:none}
+#robotAsk .box{width:100%;max-width:480px;background:#1c1552;color:#fff;border:2px solid #ffd54a;border-radius:20px 20px 0 0;padding:10px;display:flex;flex-direction:column;gap:8px;max-height:82vh}
+#robotAsk .row{display:flex;gap:6px;align-items:center;margin:0}#robotAsk input{flex:1;min-width:0;margin:0}#robotAsk .row button{width:auto;margin:0}
+#askLog{overflow-y:auto;min-height:150px;flex:1}#askLog .q{display:flex;gap:6px;align-items:flex-start;margin:6px 0}#askLog .q g-i{width:32px;height:32px;margin:0}
+#askLog .q span{background:#ffffff1c;border-radius:14px;padding:7px 11px;line-height:1.6;overflow-wrap:anywhere}#askLog .q.mine{justify-content:flex-end}#askLog .q.mine span{background:#2b6fd6}
+#askChips{flex-wrap:wrap;justify-content:center}#askChips .chip{font-size:12px;padding:5px 9px}
+#botSay b{margin-inline-end:6px}#ownUnit{width:auto}.sale button{width:auto;margin:0;padding:4px 9px;font-size:12px}
+.minis .chip{font-size:12px!important}
 </style>
 </head>
 <body>
@@ -576,6 +592,7 @@ body.invited #home>#mainModes{display:none}
 <div id="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <button id="musicFab" aria-label="موسیقی"></button>
 
+<div id="botSay" hidden aria-live="polite"><b>ربات</b><span></span></div>
 <section id="home" class="screen on">
   <select id="lang" aria-label="زبان / Language"><option value="fa">🌐 دری / فارسی</option><option value="ps">🌐 پښتو</option><option value="en">🌐 English</option></select>
   <div id="logo">
@@ -619,7 +636,7 @@ body.invited #home>#mainModes{display:none}
   </div>
   <div class="minis">
     <button id="practice" class="chip">✏️ تمرین</button>
-    <button id="vsBot" class="chip">🤖 ربات دلخواه</button>
+    <button id="askBtn" class="chip">🤖 بپرس</button><button id="vsBot" class="chip">🤖 ربات دلخواه</button>
     <button id="vipBtn" class="chip">💎 اشتراک</button>
   </div>
   <select id="level" aria-label="قدرت ربات"><option value="easy">ربات آسان</option><option value="mid" selected>ربات متوسط</option><option value="hard">ربات سخت</option></select>
@@ -670,7 +687,8 @@ body.invited #home>#mainModes{display:none}
   <h2>💬 گفتگو با بازیکنان</h2>
   <p id="hallState"></p>
   <div class="panel"><div id="hallMsgs" aria-live="polite"></div>
-    <div class="row" style="flex-wrap:nowrap"><input id="hallIn" maxlength="120" placeholder="پیام شما"><button id="hallSend" class="green" aria-label="فرستادن">➤</button></div></div>
+    <div id="hallPhrases"><button class="chip">سلام 👋</button><button class="chip">کی بازی می‌کند؟ 🎮</button><button class="chip">آفرین 👏</button><button class="chip">خداحافظ</button></div>
+    <div class="row" style="flex-wrap:nowrap"><button id="hallRec" class="blue" aria-label="پیام صوتی">🎤</button><input id="hallIn" maxlength="120" placeholder="پیام شما"><button id="hallSend" class="green" aria-label="فرستادن">➤</button></div></div>
   <p class="note">همهٔ بازیکنان این صفحه پیام را می‌بینند. نمبر تلفن، آدرس و رمز ننویسید. با 🚫 مسدود کنید.</p>
   <button id="hallBack" class="ghost">برگشت</button>
 </section>
@@ -710,6 +728,11 @@ body.invited #home>#mainModes{display:none}
   <div class="panel"><h3>🎯 مأموریت‌های امروز</h3><div id="missions"></div></div>
 </section>
 
+<div id="robotAsk" hidden role="dialog" aria-label="پرسیدن از ربات"><div class="box">
+  <div class="row"><b style="flex:1">از ربات بپرس</b><button id="askClose" class="chip" aria-label="بستن">✕</button></div>
+  <div id="askLog" aria-live="polite"></div><div id="askChips" class="row"></div>
+  <div class="row"><input id="askIn" maxlength="120" dir="auto" autocomplete="off" enterkeyhint="send" placeholder="بپرسید یا فرمان بدهید…"><button id="askMic" class="mic" type="button" aria-label="پرسیدن با صدا">🎤</button><button id="askSend" class="green" aria-label="فرستادن">➤</button></div>
+</div></div>
 <nav id="nav">
   <button id="homeBtn"><b>🏠</b>خانه</button>
   <button id="shopBtn"><b>🛍️</b>فروشگاه</button>
@@ -743,10 +766,18 @@ body.invited #home>#mainModes{display:none}
   <div id="ownTools" hidden>
     <div class="panel"><h3>🪙 واریز</h3><p>اول مطمئن شوید پول رسیده است.</p>
       <input id="ownId" inputmode="numeric" maxlength="8" placeholder="آیدی خریدار (۸ رقم)">
-      <select id="ownWhat" aria-label="چه چیز"><option value="c">سکه</option><option value="w">اشتراک یک هفته</option><option value="m">اشتراک یک ماه</option><option value="y">اشتراک یک سال</option><option value="r10">ربات کمکی ۱۰ دقیقه</option><option value="r20">ربات کمکی ۲۰ دقیقه</option><option value="r30">ربات کمکی ۳۰ دقیقه</option></select>
+      <select id="ownWhat" aria-label="چه چیز"><option value="c">سکه</option><option value="w">اشتراک یک هفته</option><option value="m">اشتراک یک ماه</option><option value="y">اشتراک یک سال</option><option value="r10">ربات کمکی ۱۰ دقیقه</option><option value="r20">ربات کمکی ۲۰ دقیقه</option><option value="r30">ربات کمکی ۳۰ دقیقه</option><option value="rd">ربات کمکی یک روز</option><option value="rx">ربات کمکی نامحدود</option><option value="rc">ربات کمکی (مدت دلخواه)</option></select>
       <input id="ownQty" inputmode="numeric" maxlength="6" placeholder="چند سکه؟">
+      <select id="ownUnit" aria-label="واحد" hidden><option value="1">دقیقه</option><option value="60">ساعت</option><option value="1440" selected>روز</option></select>
+      <button id="ownMine" class="chip" type="button">برای خودم</button>
       <button id="ownSend" class="green">واریز کن</button>
       <p id="ownResult" role="status"></p><button id="ownCopy" class="ghost" hidden>کاپی کد (اگر نرسید)</button>
+    </div>
+    <div class="panel"><h3>↩️ پس گرفتن</h3><p>اگر کسی پول نداد، آنچه دادید را پس بگیرید.</p>
+      <input id="takeId" inputmode="numeric" maxlength="8" placeholder="آیدی بازیکن (۸ رقم)">
+      <select id="takeWhat" aria-label="چه چیز پس گرفته شود"><option value="c">سکه</option><option value="v">اشتراک</option><option value="h">ربات کمکی</option><option value="all">همه چیز</option></select>
+      <input id="takeQty" inputmode="numeric" maxlength="6" placeholder="چند سکه؟">
+      <button id="takeSend" class="purple">پس بگیر</button><p id="takeResult" role="status"></p>
     </div>
     <div class="panel"><h3>🏆 ساختن مسابقه و چالش</h3>
       <select id="evKind" aria-label="نوع"><option value="q">سؤال چالش (قرعه‌کشی)</option><option value="m">مسابقهٔ رسمی (بیشترین امتیاز)</option></select>
@@ -820,6 +851,7 @@ body.invited #home>#mainModes{display:none}
   <div id="setup" class="panel">
     <select id="glang" aria-label="زبان حرف‌ها"><option value="fa">حرف‌ها و واژه‌ها: دری / پښتو</option><option value="en">حرف‌ها و واژه‌ها: English</option></select>
     <label class="check"><input type="checkbox" id="rescueOk" checked> اجازهٔ «نجات» با سکه در این مسابقه</label>
+    <label class="check"><input type="checkbox" id="strictOk" checked> جواب بدون ✓ امتیاز ندارد</label>
     <label class="check"><input type="checkbox" id="teamMode"> 👥 بازی تیمی: دو تیم (دست‌کم ۴ نفر)</label>
     <div id="modes"></div>
     <p>دسته‌ها</p>
@@ -844,7 +876,7 @@ body.invited #home>#mainModes{display:none}
   <div id="hostCtl" class="row" hidden><button id="pauseBtn" class="chip">⏸ مکث</button><button id="skipBtn" class="chip">⏭ حرف دیگر</button><button id="plusBtn" class="chip">⏱ +۱۵ ثانیه</button></div>
   <div id="helper" class="panel" hidden><p>🤖 ربات کمکی — <b id="helpLeft" dir="ltr"></b></p>
     <div class="row"><button id="helpAll" class="chip">🤖 همه را پر کن</button><button id="helpOne" class="chip">➕ یک جواب</button></div>
-    <div class="row" style="flex-wrap:nowrap"><input id="helpCmd" maxlength="60" placeholder="فرمان: پر کن، میوه، تمام، پاک…"><button id="helpSend" class="green" aria-label="فرستادن">➤</button></div>
+    <div class="row" style="flex-wrap:nowrap"><input id="helpCmd" maxlength="120" placeholder="بپرسید یا فرمان بدهید…"><button id="helpMic" class="mic" type="button" aria-label="فرمان با صدا">🎤</button><button id="helpSend" class="green" aria-label="فرستادن">➤</button></div>
     <label class="check"><input type="checkbox" id="helpAuto"> هر دور خودش پر کند</label></div>
   <div class="panel"><div id="fields"></div></div>
   <div id="boosts"><button id="rescueBtn" class="purple"></button><button id="timeBtn" class="chip">⏱ +۲۰ ثانیه — 🪙 10</button><button id="letterBtn" class="chip">🔄 حرف تازه — 🪙 15</button></div>
@@ -859,6 +891,7 @@ body.invited #home>#mainModes{display:none}
   <h2 id="reviewTitle"></h2>
   <div id="mvp" hidden></div>
   <p>جواب نادرست دیدید؟ «قبول نیست» را بزنید. اگر بیشتر بازیکنان رد کنند، امتیاز نمی‌گیرد.</p>
+  <p class="note" id="strictNote" hidden>جواب بدون ✓ امتیاز ندارد. واژهٔ درست را با «➕ پیشنهاد واژه» به مدیر بفرستید.</p>
   <div id="table"></div>
   <p id="teamScore" class="teamline" hidden></p>
   <div id="totals" class="players"></div>
@@ -874,7 +907,8 @@ body.invited #home>#mainModes{display:none}
   <p id="teamEnd" class="teamline" hidden></p>
   <div id="champ"></div>
   <div id="podium"></div>
-  <div class="panel"><table id="ranking"></table></div>
+  <div class="panel"><table id="ranking"></table>
+  <div id="report" hidden></div></div>
   <button id="again">بازی دوباره</button><button id="shareResult" class="blue">📤 فرستادن نتیجه</button><button id="summary" class="ghost">جزئیات امتیازها</button><div id="history"></div>
   <button class="ghost leave">خروج</button>
 </section>
@@ -1573,7 +1607,45 @@ const WORDS = `اسم فامیل|Name & Family|اسم فامیل
 درخواست دوستی برای {} فرستاده شد.|Friend request sent to {}.|{} ته د ملګرتیا غوښتنه ولېږل شوه.
 فعلاً بازیکن دیگری در فهرست نیست. کمی صبر کنید.|No other player is listed right now. Wait a little.|اوس بل لوبغاړی په لیست کې نشته. لږ صبر وکړئ.
 🎮 مسابقه|🎮 Match|🎮 سیالي
-➕ دوست|➕ Friend|➕ ملګری`;
+➕ دوست|➕ Friend|➕ ملګریجواب بدون ✓ امتیاز ندارد|Answers without ✓ score nothing|بې ✓ ځواب نمره نه لري
+جواب بدون ✓ امتیاز ندارد. واژهٔ درست را با «➕ پیشنهاد واژه» به مدیر بفرستید.|Answers without ✓ score nothing. Send a correct word to the manager with “➕ Suggest word”.|بې ✓ ځواب نمره نه لري. سم لغت د «➕ لغت وړاندیز» له لارې مدیر ته ولېږئ.
+✓ ندارد|No ✓|✓ نه لري
+{}: «{}» ✓ ندارد؛ امتیاز نمی‌گیرد.|{}: “{}” has no ✓; no points.|{}: «{}» ✓ نه لري؛ نمره نه اخلي.
+{} جواب دیگر هم ✓ ندارد.|{} more answers have no ✓.|{} نور ځوابونه هم ✓ نه لري.
+آفرین! همهٔ جواب‌ها ✓ داشت 👏|Well done! Every answer had a ✓ 👏|شاباس! ټولو ځوابونو ✓ درلود 👏
+داور|Referee|منصف
+حرف «{}»! من آماده‌ام 😎|Letter “{}”! I'm ready 😎|توری «{}»! زه تیار یم 😎
+حرف «{}»؛ ببینیم کی تیزتر است!|Letter “{}”; let's see who's faster!|توری «{}»؛ وبه ګورو څوک چټک دی!
+تمام! عجله کنید ⏱|Done! Hurry up ⏱|تمام! بیړه وکړئ ⏱
+این بار من بردم! 😄 دوباره بازی کنیم؟|I won this time! 😄 Play again?|دا ځل ما وګټله! 😄 بیا لوبه وکړو؟
+تبریک {}! خوب بازی کردی 👏|Congratulations {}! Well played 👏|مبارک {}! ښه لوبه دې وکړه 👏
+📊 کارنامه|📊 Match report|📊 د سیالۍ راپور
+{} جواب درست|{} right answers|{} سم ځوابونه
+🟢 {} نفر آنلاین|🟢 {} online|🟢 {} کسان آنلاین
+سلام 👋|Hello 👋|سلام 👋
+کی بازی می‌کند؟ 🎮|Who wants to play? 🎮|څوک لوبه کوي؟ 🎮
+آفرین 👏|Well done 👏|شاباس 👏
+خداحافظ|Goodbye|په مخه مو ښه
+🤖 بپرس|🤖 Ask|🤖 وپوښتئ
+از ربات بپرس|Ask the robot|له روباټ څخه وپوښتئ
+بپرسید یا فرمان بدهید…|Ask or give a command…|وپوښتئ یا امر ورکړئ…
+↩️ پس گرفتن|↩️ Take back|↩️ بېرته اخیستل
+↩️ پس بگیر|↩️ Take back|↩️ بېرته واخلئ
+پس بگیر|Take back|بېرته واخلئ
+اگر کسی پول نداد، آنچه دادید را پس بگیرید.|If someone did not pay, take back what you gave.|که چا پیسې ورنه کړې، ورکړی شی بېرته واخلئ.
+آیدی بازیکن (۸ رقم)|Player ID (8 digits)|د لوبغاړي آیډي (۸ عددونه)
+همه چیز|Everything|هر څه
+برای خودم|For myself|زما لپاره
+دقیقه|minutes|دقیقې
+ساعت|hours|ساعتونه
+روز|days|ورځې
+چقدر مدت؟|How long?|څومره موده؟
+ربات کمکی یک روز|Helper robot, one day|مرستندوی روباټ، یوه ورځ
+ربات کمکی نامحدود|Helper robot, unlimited|مرستندوی روباټ، نامحدود
+ربات کمکی (مدت دلخواه)|Helper robot (custom time)|مرستندوی روباټ (خپله موده)
+🤖 فعال — نامحدود|🤖 Active — unlimited|🤖 فعال — نامحدود
+نامحدود|unlimited|نامحدود
+`;
 var LANG = 'fa';
 try { const v = new URLSearchParams(location.search).get('lang') || localStorage.getItem('ef-lang'); if (v === 'en' || v === 'ps') LANG = v; } catch (_) {}
 const DICT = new Map(), PATTERNS = [];
@@ -1699,7 +1771,7 @@ let net = null, isHost = false, code = '', myName = '', myAv = AVATARS[0], joine
 let lastHeard = 0, lastSend = 0, lastTick = performance.now(), wonCounted = false, builtRound = '', submitted = false, deadline = 0, stopAsked = false, gone = new Map();
 let historyLog = [], soundOn = true, guestDeadline = 0;
 let myObj = new Set(), chosen = new Set([0, 1, 2, 4, 5, 9]);
-const fresh = () => ({ teams: false, stopBy: '', ph: 'lobby', game: 0, round: 0, rounds: 5, secs: 90, letter: '', time: 0, cats: [], pl: [], ans: {}, obj: {}, pts: {}, deal: 0, len: 90, paused: false, left: 0, special: '', gcat: -1, bonus: {}, adj: {}, fun: true, shuffle: false, pool: [], extra: [], welcome: '', lang: 'fa', rescueOk: true, res: {} });
+const fresh = () => ({ strict: true, teams: false, stopBy: '', ph: 'lobby', game: 0, round: 0, rounds: 5, secs: 90, letter: '', time: 0, cats: [], pl: [], ans: {}, obj: {}, pts: {}, deal: 0, len: 90, paused: false, left: 0, special: '', gcat: -1, bonus: {}, adj: {}, fun: true, shuffle: false, pool: [], extra: [], welcome: '', lang: 'fa', rescueOk: true, res: {} });
 const roundKey = () => S.game + ':' + S.round + ':' + (S.deal || 0);
 let S = fresh(), used = [];
 
@@ -1774,6 +1846,33 @@ const AFGHAN = {
 AFGHAN[20] = AFGHAN[5] + ' ' + AFGHAN[6];
 for (const [k, v] of Object.entries(AFGHAN)) BANK[k] = [...new Set((BANK[k] + ' ' + v).split(' '))].join(' ');
 
+/* ---------- واژه‌های بیشتر برای نشان ✓ ---------- */
+const MORE2 = {
+0: 'ابوبکر ادریس اسماعیل اسحاق ابراهیم ادیب ارسلان اسد اسرا اسما اشرف اصغر افشین اقبال الهام الیاس امین امینه انیس انیسه ایوب آدم آسیه آمنه آیدا آزاده آرمان آرین باسط باقر بتول بریر بسمله بنفشه بهرام بهزاد بهمن بیژن پارسا پرستو پرنیان پری پریا پوریا پیام تارا تقی تواب توحید تهمینه ثمر ثریا جابر جعفر جلیل جمال جهانگیر جواهر حارث حافظ حبیبه حسن حسنا حفیظ حکیم حلیمه حمزه حمید حنیف حنا حوا خالده خدیجه خلیل خیام دانیال داوود دریا دلبر ذاکر ذبیح ذکیه رابعه راحله راضیه رامش رحمت رحمان رحیمه رزاق رستم رسول رشاد رشید رضا رضوان رعنا رفیع رقیه روح‌الله روشن روشنا ریحانه ریما زاهد زبیر زرین زکریا زلیخا زهره زهرا زینب ساجده سارا ساره سامیه سپیده ستار ستاره سحر سدیس سعید سعیده سلمان سلمی سلیم سلیمان سمیر سمیرا سمیه سمیع سنا سنبل سوسن سهراب سهیلا سیاوش سیما سینا شاکر شاهد شبنم شریف شعیب شفیع شفیقه شکر شکور شمس شمیم شهاب شهریار شهلا شهناز شیرین شیما صابر صادق صالح صالحه صبا صبور صدف صدیق صدیقه صفیه صمیم طارق طاهر طاهره طلحه طلعت طوبی ظاهر ظریف ظفر عابد عادل عارف عاصم عاطفه عالیه عامر عباس عبدالله عبدالرحمن عبدالرحیم عتیق عثمان عدنان عرفان عزت عزیز عطیه عظیم عفیفه عقیل علی علیا عماد عمار عمر عمران عنایت غزل غلام غنی غوث غیاث فاتح فاروق فاضل فاطمه فایزه فتانه فخریه فرحان فرحناز فرخنده فرزاد فرزانه فرهاد فریبا فرید فریده فریدون فضل فهیم فهیمه فواد فوزیه فیروز فیصل قادر قاسم قدرت قدریه قمر قیس کاظم کامران کامله کبرا کبیر کریم کریمه کمال کوثر کیان کیوان گلثوم گلناز گلنار لاله لطیف لطیفه لقمان لیلا لیلما لینا ماریه مالک مانی ماهر ماهرخ مبارکه مبینا متین مجتبی مجید محبوب محبوبه محسن محمد محمود مختار مدثر مدینه مرتضی مرجان مروه مریم مژگان مسرور مسعود مسعوده مسلم مصطفی مصباح مطیع مظفر معاذ معروف معصومه مقصود ملک ملیحه منصور منصوره منیر منیره موسی مونس مهدی مهرداد مهرناز مهسا مهناز میرویس میلاد مینا نادر نادیه ناصر ناهید نایله نبی نبیله نجیب نجیبه نذیر نرگس نسترن نسرین نسیم نصرت نصیر نظیفه نعمان نعمت نعیم نعیمه نفیسه نقیب نگار نگین نوال نوح نور نورالله نوروز نورین نوشین نوید نهال نیاز نیکو نیلا نیلاب نیلوفر وارث واصل واصف وجیهه وحید وحیده وسیم وصال وفا وکیل ولی وهاب ویدا هادی هادیه هارون هاشم هانیه هایده هدایت هدیه هستی هلال هلنا همایون هما هنگامه هوشنگ هوسی یاسر یاسمین یاسین یحیی یعقوب یلدا یما یوسف یونس',
+1: 'اتمر احراری احمدیار ادیبی اسحاقزی اسدی اسلمی اسماعیلی اشرفی اصغری اعظمی افضلی اکرمی الهام امانی امرخیل امیرزاده انصاری انوری اوریا ایوبی آرین آریایی آزاد باختری بارک باوری بخشی برمک برومند بشردوست بکتاش بهاند بهزاد پاکزاد پایمرد پژواک پنجشیری پوپل پولادی تابش توحیدی توفیق تیموری ثنایی جاوید جامی جبارخیل جلالی جلیلی جواد جوادی جوینده حبیبی حسن‌زاده حسینی حقانی حقجو حکمت حلیم حمیدی حیدر خاوری خرم خلیلزاد خوشبین دانش دانشجو دانشیار دلاور دولتی ذکی راسخ رامین ربانی رحمانی رحیق رزاقی رسا رستگار رشیدی رضایی رضوی رفیعی رنجبر روحانی روشن رویین زاخیلوال زارع زرنگ زمان زیارمل سادات سادین سالار سالک سامع سامی سیرت سیستانی سیغانی شاکر شاهین شایان شریفی شفق شکیب شمال شمس شهاب شهیدی شیرزاد شیرزی صابر صادقی صافی صالحی صدیقی صمدی ضیا طاهری طبیبی طرزی طنین ظریفی ظفری عابدی عادلی عارفی عالمی عاملی عباسی عبدالهی عثمانی عرفانی عزیزی عصمتی عطایی عظیمی علیزاده علیمی عمرخیل عنایت غبار غزنوی غفاری غنی غوری فاریابی فاضلی فایز فرامرز فرزام فرهمند فروغ فروتن فضلی فقیری فکرت فهیمی فیضی قادری قاسمی قانع قریشی قیومی کاظمی کاکر کامگار کبیری کرزی کریمی کشککی کلکانی کمالی کوشان کهزاد کوهستانی گردیزی گلزاد لطیفی لودین مایار مبارز مجاهد مجددی محبی محسنی محمدی محمودی مدقق مرادی مزاری مسعود مشتاق مصلح مطهری معروفی مقصودی ملکزی منصوری منگل موسوی مومند مهدوی مهمند میاخیل میرزایی نادری ناصری نایبی نبیزاده نجیبی نظری نظامی نعیمی نگارگر نوابی نورزی نوری نوروزی نیازی نیک‌زاد نیکبین واحدی واصفی وحدت وحیدی وردک وزیری وفا ولیزاده هاتف هاشمی همت همدرد هوتک یاری یزدانی یعقوبی یفتلی یوسفزی یوسفی',
+2: 'آباده آبادان آستانه آمل اردبیل انزلی بابل بجنورد برشنا بروجرد بلخاب بم بندرعباس بوشهر بیرجند پغمان پکتیکا تخت خاش خرمآباد خرمشهر خلم خمین خوی دامغان دزفول دهدادی رامسر رامهرمز رشیدان زابل زاهدان ساری ساوه سبزوار سنندج سیرجان شاهرود شهرضا شیراز شیندند طبس علیآباد فردوس فسا قاین قزوین قم قوچان کاشان کاشمر کرج کرمان کرمانشاه کیش گرگان گناباد لاهیجان لاهور لغمان مراغه مرند مزار مشهد ملایر مهاباد میانه نجفآباد نیشابور نیمروز ورامین همدان هلمند یاسوج یزد اورزگان بدخشان بلخ جغتو جاغوری خنجان دره‌صوف دشتقلعه رستاق سروبی شینکی قرغه کشم کلفگان گرشک موسهی ناوه ورس یکاولنگ اسلام‌آباد پشاور کویته کراچی ملتان پنجاب دوبی جده مکه مدینه ریاض دمشق حلب موصل بصره نجف کربلا قاهره اسکندریه استانبول ازمیر بورسا لندن منچستر برمنگهام مونیخ هامبورگ فرانکفورت روم میلان ونیز ناپل مادرید بارسلونا لیسبون پورتو ژنو زوریخ وین سالزبورگ آمستردام روتردام استکهلم اسلو کپنهاگ هلسینکی ورشو کراکوف بوداپست صوفیه مسکو سمرقند بخارا خجند کولاب نمنگان اندیجان فرغانه عشق‌آباد آلماتی بیشکک کاشغر پکن شانگهای سئول اوساکا کیوتو مانیل جاکارتا سنگاپور کولالامپور رنگون داکا کلکته مدراس حیدرآباد آگرا جیپور کلمبو کاتماندو سیدنی ملبورن نیویارک واشنگتن شیکاگو بوستون تورنتو مونترال ونکوور هاوانا مکزیکو لیما بوگوتا کاراکاس سانتیاگو نایروبی لاگوس اکرا داکار خرطوم مقدیشو تریپولی الجزیره رباط کازابلانکا دارالسلام',
+3: 'آذربایجان آرژانتین آنگولا اتیوپی اریتره اسرائیل اسلوواکی اسلوونی استونی افریقا اکوادور امارات انگلستان انگلیس اوگاندا اوروگوای ایران ایرلند ایسلند باربادوس باهاماس برونئی برونی بروندی بلاروس بلیز بنین بوتان بوتسوانا بورکینافاسو بولیویا پاپوا پاراگوئه پاراگوای پالاو تانزانیا ترینیداد توگو تونس تونگا تیمور جامایکا جیبوتی چک چیلی دومینیکا رواندا ساموآ سنگال سوئیس سوئد سودان سوریه سومالی سیرالئون سیشل شیلی صربستان عراق عربستان عمان غنا فرانسه فنلاند فیجی فیلیپین قبرس قزاقستان قطر قرغزستان کامبوج کامرون کانادا کرواسی کلمبیا کنگو کنیا کوبا کوریا کوستاریکا کویت کیریباتی گابن گامبیا گرجستان گرنادا گواتمالا گویان گینه لائوس لبنان لتونی لسوتو لوکزامبورگ لیبریا لیبیا لیتوانی لیختن‌اشتاین ماداگاسکار مالاوی مالت مالدیو مالزی مالی مجارستان مراکش مصر مقدونیه مکسیکو مکزیک مغولستان موریتانی موریس موزامبیک مولداوی موناکو میانمار نامیبیا نپال نیجر نیجریه نیکاراگوئه نیوزیلند واتیکان وانواتو ونزویلا ویتنام هائیتی هالند هلند هند هندوستان هندوراس یمن یونان سویدن ناروی فنلند ارمنستان قرقیزستان تاجیکستان افغانستان هنگری لهستان انگلند مونتینیگرو کوزوو فلسطین تایوان',
+4: 'آرمادیلو آلپاکا اردک اسبآبی اسبماهی اسکلپند الاغ الک آنتلوپ انقره اژدر بوفالو بوزغاله بره بلدرچین بیدستر پاندا پلیکان پنگوئن پیشک تازی جغجغه جگوار چیتا حربا حشره خارانداز خوک دارکوب دایناسور راکون زالو زنبور ساریق سمندر سوسک سوسمار سنجابک شاهین شاپرک شپش شفتالو شغال طاووس طوطی عقاب غاز غزال فلامینگو قاطر قرقاول قورباغه کانگورو کبرا کرگدن کرم کفتار کک کلاغ کنه کوالا کوسه کیوی گراز گرگ گوریل گورخر گوزن لاکپشت لاما لک‌لک لیمور مار مارمولک ماهی مگس مورچه موریانه موش میگو میمون نهنگ وال وزغ هدهد هزارپا یوز یوزپلنگ خرچنگ عروس‌دریایی ستاره‌دریایی صدف گنجشک قناری بلبل سار پشه ملخ آخوندک کفشدوزک سنجاقک عنکبوت رتیل گژدم کژدم اسپک مادیان قوچ میش بزغاله گوساله سنگپشت شیردریایی فوک دلفین خرس‌قطبی فیل‌دریایی مرغابی',
+5: 'آلوچه آلوزرد آلوسیاه آواکادو ازگیل انبه انگورفرنگی بادرنگ به تربز تمرهندی جوز چکوتره خربزه خرمالو دلگوده زردالو زغالاخته سپستان شاهتوت عنبر فندق قیسی کشته کنار کیوی گلابی گوجه گیلاس لیچی لیمو مالته موز میوه نارنگی ناشپاتی نارگیل نارنج هلو هندوانه پرتغال پاپایا پیوندی طالبی ترنج جوز چیلغوزه شاه‌دانه مغز کاجو کنجد بلوط',
+6: 'آبدوغ آشرشته املت بادنجان‌سرخ‌کرده باقلوا برگر بورانی بولانی پاستا پالوده پیتزا پنیر پوره تاس‌کباب ترشی ته‌دیگ جوجه‌کباب چلوکباب چیپس حلیم خامه خوراک دلمه دوپیازه دیزی رشته‌پلو رولت زرشک‌پلو سالاد ساندویچ سمبوسه سنگک سوسیس سیرابی شامی شوربا شیرچای شیربرنج فالوده فتیر فرنی قابلی قورمه قیمه کباب کتلت کشک کلپاچه کلوچه کوکو کوفته کیک گوشت لازانیا لواش ماست ماکارونی ماهیچه مربا مسکه مرغ‌بریان منتو نان نودل نیمرو همبرگر هریسه یخنی شربت چای‌سبز قهوه ژله ژامبون بستنی شیریخ کیچری اوماج حلوای‌سوانک پلو چلو',
+7: 'آبنوسی آجری آسمانی ارغوان استخوانی الماسی انابی بلوطی بنفشه‌ای پرتقالی پوست‌پیازی پلنگی تیره چرمی حنایی خاکستری دارچینی روشن زعفرانی زنگاری ژولیده سبزآبی سرخابی سنگی سیمابی شتری شفاف شنگرفی صدفی طوسی عنبری فیروزه‌ای قرمزی قهوه‌ای کاهی کبود کرمی گلابی گلبهی لاجوردی لیمویی ماشی مسی مشکی مغزپسته‌ای نارنجی نقره‌ای نوک‌مدادی نیلی یاسی یشمی',
+8: 'آبدار آتش‌نشان آموزگار آهنگساز ادیتور ارتشی استادکار افسر انجینیر اقتصاددان املاکی باربر بازیگر بانکدار برنامه‌نویس بقال بنگاهدار پارچه‌فروش پاسبان پلیس پینه‌دوز تایپیست تحصیلدار ترجمان تکسیران جامعه‌شناس جراح جنگلبان چرمساز حسابدار حقوقدان خدمتکار خطاط خواننده خوراک‌فروش داروساز دامدار دباغ دیپلمات ذرگر راهنما رسام روان‌شناس روزنامه‌نگار ریاضیدان زمین‌شناس ژورنالیست سبزی‌فروش ستاره‌شناس سرآشپز سفیر سینماگر شاگرد شکارچی شهردار صراف صنعتگر طبیب طراح عسکر عطار فروشنده فزیکدان فیلسوف قاضی قصاب کارگر کارمند کتابدار کشاورز کفاش کمپیوتر‌کار گلفروش مجسمه‌ساز مدیر مربی مزدور مستخدم مشاور معلم معمار مکانیک ملا منشی مهندس موسیقیدان میوه‌فروش ناخدا نانوا نجار نقاش نگهبان نویسنده وزیر وکیل ویراستار هنرپیشه هنرمند',
+9: 'آفتابه آینه اتو اجاق ادویه‌دان الماری انبر انگشتر بادبزن بادکنک بالش بشکه بطری بلندگو بند پاکت پرچم پرگار پرده پله پیچ پیمانه تابلو تاقچه تایر تخت تشت تلفن توپ تور تیشه تیغ جارو جالی جام جیب‌ساعتی چاقو چتر چرخ چمدان چنگال چوب حباب حلقه دبه دستبند دستمال دکمه دیگچه ذغال‌دان رادیاتور راکت زره زنبیل زیپ ژاکت سبد سرپوش سطل سنبه سنجاق سوهان سیم شیشه صابون صندلی ضبط طناب ظرف عصا عطر غربال فانوس فلاسک فندک قاب قاشق قالیچه قفس قفل قلک قوطی قیچی کارد کامپیوتر کتری کلاه‌خود کلید کمان کیبورد کیف گچ گردنبند گلدان گوشواره گوشی لامپ لگن لنز لیوان ماشین‌حساب متر مداد مسواک مشعل مگس‌کش منقل موبایل موتر میخ نردبان نعلبکی نمکدان وزنه ویلچر هاون هدفون هواکش یخچال یخدان',
+10: 'آستون‌مارتین آلفارومئو آکورا ایسوزو اینفینیتی بایک برلیانس بسترن بنتلی بیوک پاگانی پیکان تارا تیبا جک چری داتسون دنا دوج دایهاتسو دیزل رانا رنجروور ساینا سایپا سانگ‌یانگ سوبارو سیتروئن شاهین فوتون فیات کادیلاک کوییک کوئیک لامبورگینی لکسوس لندرور لینکلن مازراتی مزدا مک‌لارن مینی میتسوبیشی نیسان ولوو هامر هاوال هوندا هیوندای یوگو اوپل اسکودا سیات ماهیندرا تاتا خاور ختایی عراده',
+11: 'آبوجا آدیس‌آبابا آستانه اسمره اسلو اکرا الجزیره امان انقره پاناما پورتوپرنس پریتوریا پنوم‌پن تالین تریپولی تگوسیگالپا تیرانا جاکارتا جیبوتی خرطوم داکا داکار دمشق دوحه دوشنبه دوبلین رباط رم روم ریاض ریگا زاگرب سارایوو سانا سئول سنتیاگو سنگاپور سوفیا سیول صنعا عشق‌آباد قاهره کابل کاتماندو کاراکاس کمپالا کوالالمپور کویت کی‌یف کینشاسا کیگالی لاپاز لندن لوساکا لیسبون ماپوتو مادرید مالابو مانیل مسقط مسکو مقدیشو منامه منروویا مینسک نایروبی نیامی نیقوسیا واشنگتن واگادوگو وارسا ورشو ولینگتون وین ویلنیوس هانوی هاوانا هراره هلسینکی یاوونده یانگون یرفان فریتاون فونافوتی شیسیناو صوفیه پودگوریتسا پریشتینا پرتویلا ژوبا ژیتگا بیشکک بیساو برن بانگی بانجول برازیلیا بوگوتا بوینس‌آیرس اسلام‌آباد دارالسلام گابورون گیتهون گواتمالا لواندا نواکشوت نسو انتاناناریوو',
+12: 'آلاله آفتابگردان ارغوان اقاقیا اکلیل آزالیا آنتوریوم انگشتانه بگونیا بهارنارنج پیچک پروانش پیونی حسرت حسن‌یوسف خرزهره داتوره رازقی زعفران ژربرا ساناز سرخس شمعدانی شاه‌پسند شیپوری صدتومانی صدبرگ عنبر فریزیا کاملیا کاکتوس گلسرخ گلاب لادن لیلیوم لوتوس ماگنولیا مینا میخک نرگس نسترن نیلوفر همیشه‌بهار یاس یاسمن وحشی ختمی نازبو گازانیا آهار اسطوخودوس بنفشه کاسنی گاوزبان',
+13: 'آستین آبی‌پوش ابا اورکت بارانی بالاپوش برقه بلوز بند‌تنبان پاپوش پاپیون پیراهن‌تنبان پوتین پیشبند تاپ تنپوش جلیقه جوراب‌شلواری چارق چپلی چکمه حجاب خرقه دامن‌شلواری دستار دمپایی ردا روپوش ژاکت ساعت‌بند سربند سرتنی سندل شلوارک شنل صدری طاقین عبا عرقچین فراک قبا قدیفه کاپشن کت کراوات کفش کلاه کمربند کوت کورتی گالش لباس لنگی مانتو مقنعه نقاب نیکر واسکت یخن‌قاق ژیله',
+14: 'اتومبیل‌رانی اسب‌دوانی اسنوبورد اتلتیک بازی ایروبیک بیسبال بیلیارد پارکور پاراگلایدر پینگ‌پنگ تیراندازی ترامپولین ثقل‌برداری جمناستیک چرخ‌سواری خوش‌اندامی دارت دومیدانی دوندگی ژیمناستیک سافتبال سنگ‌نوردی شمشیربازی شیرجه صخره‌نوردی طناب‌کشی غواصی فوتبالک قایقرانی کاراته کریکت کبدی کشتی کوهنوردی کونگ‌فو کیک‌بوکسینگ گلف گودی‌پران‌بازی والیبال وزنه‌برداری ووشو هاکی هندبال یوگا واترپولو اسکیت موتورسواری ماهیگیری شکار پیاده‌روی آببازی توپ‌دنده خوسی',
+15: 'آلباتروس ابابیل باقرقره بلدرچین بوقلمون بوم پلیکان توکا توکان جلمرغ چرخ‌ریسک چلچله حواصیل خفاش دال دراج دلیجه زغن زنبورخوار سبزقبا سسک سهره سیمرغ شانه‌به‌سر شاپرک طاووس طوطی طرلان غاز غراب قرقاول قرقی قطا قو کاکلی کاسکو کبک‌دری کرک کفتر کوکو گنجشک لاشخور لک‌لک ماکیان مرغ مرغابی مرغ‌عشق مینا نوک‌سرخ هدهد هما ورغجه یلوه رخ',
+16: 'ابن‌سینا ابوسعید اعتصامی ارسطو افلاطون اقبال انوری آتشی باباطاهر بهار بهبهانی پژواک جاحظ جلال حافظ حسین خاقانی خسرو دانته دولت‌آبادی دیکنز رازی رحمان‌بابا رهی زیبنده ساعدی سایه سپهری صایب طرزی عبید عراقی عنصرالمعالی غزالی غنی‌خان فرخی فروغی قاآنی قهار کافکا کامو کلیله گلشیری گوته مولوی مولانا ناصرخسرو نظامی نیما وحشی وردزورث ولتر ویکتور هدایت هوگو همینگوی یوشیج زولا زرین‌کوب ژید لامارتین لطیف‌ناظمی واصف باختری عینی لاهوتی',
+17: 'آبشار آرپاچای آنیزر اترک ارس الب اوب اوخوتا اورال پنجشیر پیچ‌دره تجن تالار تلخه جراحی چالوس چرچل خاش خاشرود دز دنیپر دن ریوگرانده زرد زرینه زهره سالوین ساوا سن سیمینه شاوور شطالعرب ظالم‌رود قزل‌اوزن قم‌رود کرخه کشف‌رود گرگان‌رود لنا لوار مرغاب مکونگ میسیسیپی میسوری ماین نیل ولگا هریرود هلمند هیرمند یانگ‌تسه ینی‌سی یوکان اردن عاصی رن شاری غوربند فراهرود خوجه‌رود',
+18: 'اسپناج بادرنگ باقلا بروکلی تربچه ترخون تمرهندی جرجیر چغندر خرفه رازیانه ریواس سلق سیرک سیب‌زمینی شنبلیله شوید عدس فاصولیه فلفل‌دلمه قنبیط کاسنی کلم کنگر کلپوره لیموترش مارچوبه مرزه نعنا نخود نوش‌پیاز والک هویج پیازچه پنیرک ترخینه ذرت رواش ملیک مولی‌سرخک شاهی شبدر گوجه‌فرنگی یونجه زنجبیل زردچوبه دال ماش',
+19: 'آباژور آویز اتاق‌خواب ایرکندیشن بخاری‌برقی بوفه پادری پشتی پنکه‌سقفی تختخواب ترازو تلویزیون جاکفشی جالباسی چراغ‌خواب حوله دراور دوشک رختخواب رومیزی زودپز سرویس سینک شوفاژ صندلی‌راحتی ظرفشویی غذاخوری فر قوری کابینت کتابخانه کمد‌لباس گاز گهواره لحاف مبل مایکروویو میز نازبالش ویترین هیتر یخچال آبمیوه‌گیر توستر خلاط همزن چایجوش پطنوس صراحی',
+21: 'آموزگار الفبا انشا املا اطلس بخش پرده‌تخته تخته‌پاک تراش جامیتری جغرافیه حاضری خودکار خوشنویسی دفترچه دیکته ریاضی زنگ‌تفریح سرمعلم شعبه صنف طبله فارمول فزیک قلم‌تراش کارخانگی کتابچه کیمیا لابراتوار لوح ماژیک مبصر مداد‌رنگی مشق مضمون نقشه هندسه واحد یادداشت زبان تاریخ بیولوژی دینیات رسم ادبیات انگلیسی عربی پشتو دری عینک غیرحاضری فهرست گچ',
+};
+for (const [k, v] of Object.entries(MORE2)) BANK[k] = [...new Set(((BANK[k] || '') + ' ' + v).split(' ').filter(Boolean))].join(' ');
+for (const [to, from] of [[19, 9], [20, 5], [20, 6]]) BANK[to] = [...new Set((BANK[to] + ' ' + BANK[from]).split(' '))].join(' ');
+
 /* ---------- ربات ---------- */
 const BOT = { id: 'bot', level: { easy: .4, mid: .68, hard: .93 } };
 let botLevel = 'mid', botStopAt = 0, botWho = 'bot';
@@ -1796,7 +1895,22 @@ function useHint() {
   list[i].value = pick(bankWords(S.cats[i], S.letter)); if (!isVip()) { if (hints > 0) hints--; else pay(w => w.hints--); } checkFields(); showHint();
 }
 function showHint() { $('hint').hidden = !offline; const left = hints + wallet().hints; if (S.challenge) $('hint').hidden = true; $('hint').disabled = (!left && !isVip()) || S.ph !== 'play'; $('hint').textContent = isVip() ? '💡 کمک (بی‌حد)' : `💡 کمک (${left} تا مانده)`; }
-const known = (cat, word) => bankAll(cat).some(w => norm(w) === norm(word));
+const keyW = w => norm(w).replace(/ؤ/g, 'و').replace(/ئ/g, 'ی').replace(/ء/g, '');
+const SUFFIX = /(زاده|خیل|زوی|وال|پور|یان|زی|ی)$/;
+// نشان ✓: واژه در واژه‌نامهٔ بازی یا واژه‌های تأییدشدهٔ مدیر است
+function verified(cat, word) {
+  const list = bankAll(cat); if (!list.length) return true;
+  const set = new Set(list.map(keyW)), k = keyW(word);
+  if (set.has(k)) return true;
+  if (cat === 1) {
+    const m = SUFFIX.exec(k), base = m ? k.slice(0, -m[0].length) : '';
+    if (base.length > 1 && [0, 1, 2].some(c => bankAll(c).some(x => keyW(x) === base))) return true;
+  }
+  const parts = String(word).trim().split(/\s+/);
+  return cat === 0 && parts.length > 1 && parts.every(p => set.has(keyW(p)));
+}
+const strictOn = () => !!S.strict && S.lang !== 'en';
+const known = verified;
 
 /* ---------- روشن ماندن صفحه ---------- */
 let wake = null, waking = false;
@@ -1902,7 +2016,7 @@ function gotTalk(raw) {
   const p = S.pl.find(x => x.id === m.id); if (!p || muted.has(m.id)) return;
   const mine = m.id === myId, row = el('div', null, mine ? 'msg mine' : 'msg'), who = el('b', p.name, 'name');
   row.append(who); row.dataset.from = m.id;
-  if (m.t === 'chat') row.append(el('span', m.x, 'msgtext'));
+  if (m.t === 'chat') { row.append(el('span', m.x, 'msgtext')); if (isBot(m.id)) robotSay(m.x, p.name); else botAnswerChat(m); }
   else {
     let url;
     try { url = URL.createObjectURL(new Blob([Uint8Array.from(atob(m.d), c => c.charCodeAt(0))], { type: m.m })); } catch (_) { return; }
@@ -2284,7 +2398,7 @@ function startGame() {
   hints = 3; gone = new Map(); S.game++; S.round = 0; S.challenge = null;
   S.rounds = Number($('rounds').value); S.secs = Number($('secs').value);
   S.pool = [...chosen].sort((a, b) => a - b); S.pl.forEach(p => p.score = 0);
-  S.lang = $('glang').value === 'en' ? 'en' : 'fa'; S.rescueOk = $('rescueOk').checked; used = [];
+  S.lang = $('glang').value === 'en' ? 'en' : 'fa'; S.rescueOk = $('rescueOk').checked; S.strict = $('strictOk').checked; used = [];
   const a = admin(); S.fun = a.special; S.shuffle = a.shuffle; S.extra = a.cats; S.welcome = a.welcome;
   setAdmin(x => { x.rounds = S.rounds; x.secs = S.secs; });
   nextRound();
@@ -2326,7 +2440,7 @@ function score() {
   if (helped === roundKey()) (S.hlp = S.hlp || {})[myId] = 1;
   if (S.challenge) { S.bonus = {}; S.pts[myId] = S.cats.map((c, ci) => rejected(myId, ci) ? 0 : challengePoints(c, (S.ans[myId] || [])[ci] || '')); return; }
   S.cats.forEach((_, ci) => {
-    const good = S.pl.filter(p => { const w = (S.ans[p.id] || [])[ci] || ''; return startsOk(w, S.letter) && !rejected(p.id, ci); });
+    const good = S.pl.filter(p => { const w = (S.ans[p.id] || [])[ci] || ''; return startsOk(w, S.letter) && !rejected(p.id, ci) && (!strictOn() || verified(S.cats[ci], w)); });
     for (const p of S.pl) {
       const mine = good.includes(p) ? norm(S.ans[p.id][ci]) : null;
       (S.pts[p.id] = S.pts[p.id] || [])[ci] = !mine ? 0 : ((good.filter(q => norm(S.ans[q.id][ci]) === mine).length > 1 ? 5 : 10) + (S.special === 'speed' ? 5 : 0)) * (ci === S.gcat ? 2 : 1) * (S.special === 'final' ? 2 : 1);
@@ -2386,7 +2500,7 @@ function fromHost(m) {
   S = { ph: ['lobby', 'play', 'collect', 'review', 'end'].includes(m.ph) ? m.ph : 'lobby',
     game: num(m.game, 1e6), round: num(m.round, 20), rounds: num(m.rounds, 20), secs: num(m.secs, 600),
     letter: ALL_LETTERS.includes(m.letter) || EN_LETTERS.includes(m.letter) ? m.letter : '',
-    teams: !!m.teams, lang: m.lang === 'en' ? 'en' : 'fa', rescueOk: !!m.rescueOk, res: ints(m.res, 0, 1), hlp: ints(m.hlp, 0, 1),
+    teams: !!m.teams, strict: !!m.strict, lang: m.lang === 'en' ? 'en' : 'fa', rescueOk: !!m.rescueOk, res: ints(m.res, 0, 1), hlp: ints(m.hlp, 0, 1),
     deal: num(m.deal, 1e4), len: num(m.len, 600) || num(m.secs, 600), paused: !!m.paused, left: 0, special: ['speed', 'final'].includes(m.special) ? m.special : '',
     gcat: Number.isInteger(m.gcat) && m.gcat >= 0 && m.gcat < CATS.length ? m.gcat : -1, bonus: ints(m.bonus, 0, 5), adj: ints(m.adj, -50, 50), fun: !!m.fun, extra, welcome: clean(m.welcome, 80), stopBy: clean(m.stopBy, 12), time: num(m.time, 600),
     cats: m.cats.slice(0, CATS.length).map(c => num(c, CATS.length - 1)), pl,
@@ -2402,6 +2516,7 @@ function sendAnswers(stop) {
 setInterval(() => {
   const now = performance.now(), dt = Math.min(5, (now - lastTick) / 1000); if (now - lastTick > 5000) grace(); lastTick = now;
   if (joined && !isHost && S.ph === 'play' && !S.paused) { const t=Math.max(0,Math.ceil((guestDeadline-Date.now())/1000)); lowTick(t); setClock(t); }
+  botWatch();
   if (!code) return;
   sharePhotoWithRoom();
   if (isHost) {
@@ -2524,6 +2639,7 @@ function render() {
     $('reviewTitle').textContent = `دور ${S.round} — حرف «${S.letter}»` + (S.special === 'final' ? ' 🏆×۲' : S.special === 'speed' ? ' ⚡' : '');
     document.querySelector('#review > p').textContent = offline ? 'درستی واژه‌ها را بررسی کنید؛ برای حذف امتیاز «قبول نیست» را بزنید. ✓ یعنی واژه در واژه‌نامهٔ بازی است.' : 'جواب نادرست دیدید؟ «قبول نیست» را بزنید. اگر بیشتر بازیکنان رد کنند، امتیاز نمی‌گیرد. ✓ یعنی واژه در واژه‌نامهٔ بازی است.';
     const opening = revealed !== roundKey(); revealed = roundKey();
+    $('strictNote').hidden = !strictOn();
     $('table').replaceChildren(...S.cats.map((c, ci) => {
       const panel = el('div', null, 'panel cat cards'); panel.append(el('h3', CATS[c] + (ci === S.gcat ? ' ⭐×۲' : '')));
       const twins = twinColors(ci);
@@ -2534,9 +2650,13 @@ function render() {
         if (twin) { row.classList.add('twin'); row.style.setProperty('--twin', twin); }
         if (opening) { row.classList.add('reveal'); row.style.animationDelay = Math.min(ci, 3) * .25 + pi * .12 + 's'; }
         row.append((() => { const w = el('span', p.name, 'who'); w.prepend(avEl(p, true)); if ((S.res || {})[p.id]) w.append(el('i', ' 🛟')); if ((S.hlp || {})[p.id]) w.append(el('i', ' 🤖')); return w; })(), el('span', word || '—', 'word'));
-        if (word && startsOk(word, S.letter) && known(S.cats[ci], word)) row.append(el('span', '✓', 'known'));
-        else if (p.id === myId && canSuggest(S.cats[ci], word)) row.append(suggestButton(S.cats[ci], word));
-        if (word && (offline || p.id !== myId) && startsOk(word, S.letter)) {
+        const right = word && startsOk(word, S.letter), ticked = right && (verified(S.cats[ci], word) || (strictOn() && pt > 0));
+        if (ticked) row.append(el('span', '✓', 'known'));
+        else {
+          if (right && strictOn()) row.append(el('span', '✓ ندارد', 'unknown'));
+          if (p.id === myId && canSuggest(S.cats[ci], word)) row.append(suggestButton(S.cats[ci], word));
+        }
+        if (word && (offline || p.id !== myId) && startsOk(word, S.letter) && (!strictOn() || ticked)) {
           const n = (S.obj[k] || []).length, b = el('button', 'قبول نیست' + (n ? ` (${n})` : ''), myObj.has(k) ? 'on' : '');
           b.onclick = () => vote(p.id, ci, k); row.append(b);
         }
@@ -2707,7 +2827,7 @@ function liveBoard() {
 function showMvp() {
   const top = Math.max(0, ...S.pl.map(p => roundTotal(p.id))), best = S.pl.filter(p => roundTotal(p.id) === top);
   $('mvp').hidden = !top || S.pl.length < 2;
-  $('mvp').textContent = `⭐ بهترین این دور: ${best.map(p => p.av + ' ' + p.name).join(' و ')} (+${top})`;
+  $('mvp').textContent = `⭐ بهترین این دور: ${best.map(p => p.name).join(' و ')} (+${top})`;
 }
 function showPodium(ranked) {
   const contest = ranked.length > 1;
@@ -2738,12 +2858,16 @@ function wallet() {
   const w = load('ef-wallet', {}) || {};
   return { coins: w.coins == null ? 100 : num(w.coins, 1e7), hints: num(w.hints, 999), frames: Array.isArray(w.frames) ? w.frames : ['none'], themes: Array.isArray(w.themes) ? w.themes : ['royal'],
     frame: usable(w, 'frame', FRAMES) ? w.frame : 'none', theme: usable(w, 'theme', THEMES) ? w.theme : 'royal',
-    until: Number(w.until) || 0, helper: Number(w.helper) || 0, boost: num(w.boost, 999), avs: Array.isArray(w.avs) ? w.avs : [], used: Array.isArray(w.used) ? w.used.slice(-200) : [] };
+    until: Number(w.until) || 0, helper: Number(w.helper) || 0, boost: num(w.boost, 999), debt: num(w.debt, 1e7), avs: Array.isArray(w.avs) ? w.avs : [], used: Array.isArray(w.used) ? w.used.slice(-200) : [] };
 }
 function isVip() { const w = load('ef-wallet', {}) || {}; return Number(w.until) > Date.now() || !!load('ef-owner-key', null); }
 // قاب یا رنگی که خریده شده، رایگان است، یا با اشتراک باز است
 function usable(w, kind, all) { const k = w[kind]; return Object.keys(all).includes(k) && (all[k][1] === 0 || Number(w.until) > Date.now() || !!load('ef-owner-key', null) || (w[kind + 's'] || []).includes(k)); }
-function pay(change) { const w = wallet(); change(w); store('ef-wallet', w); showCoins(); }
+function pay(change) {
+  const w = wallet(); change(w);
+  if (w.debt > 0 && w.coins > 0) { const n = Math.min(w.debt, w.coins); w.coins -= n; w.debt -= n; }
+  store('ef-wallet', w); showCoins();
+}
 function earn(n, why) { pay(w => w.coins += n); toast(`🪙 +${n} ${why}`); }
 function showCoins() {
   const w = wallet();
@@ -2773,7 +2897,7 @@ function showShop() {
   }));
   $('specials').replaceChildren(...Object.entries(PREMIUM).map(([a, price]) => {
     const d = el('div', null, 'item'), owned = w.avs.includes(a) || isVip(), b = el('button', myAv === a ? '✓ فعال' : owned ? 'استفاده' : '🪙 ' + price, myAv === a ? 'green' : '');
-    b.onclick = () => useAvatar(a); d.append(el('span', a, 'ava'), b); return d;
+    b.onclick = () => useAvatar(a); d.append(artIn(el('span', null, 'ava'), a), b); return d;
   }));
   showCoins(); show('shop');
 }
@@ -2840,7 +2964,7 @@ let myPic = load('ef-pic', ''), sharePic = load('ef-sharepic', true) !== false, 
 if (!PIC_OK(myPic)) myPic = '';
 const pics = new Map();
 function fillAva(node, emoji, pic) {
-  if (!pic) { node.textContent = emoji; return; }
+  if (!pic) { node.replaceChildren(art(emoji)); return; }
   const img = el('img', null, 'pic'); img.src = pic; img.alt = ''; node.replaceChildren(img);
 }
 function avEl(p, small) {
@@ -3286,7 +3410,7 @@ function startChallenge() {
 }
 function challengePoints(cat, word) {
   if (!startsOk(word, S.letter)) return 0;
-  return scoreWords(cat, S.letter).some(w => norm(w) === norm(word)) ? 10 : 3;
+  return scoreWords(cat, S.letter).some(w => norm(w) === norm(word)) ? 10 : strictOn() ? 0 : 3;
 }
 function finishChallenge(score) {
   if (S.challenge.ev) return;
@@ -3435,7 +3559,7 @@ function friendRow(f, manage) {
   const row = el('div', null, 'friend' + (online(f.id) ? ' on' : '')), who = el('div', null, 'who2');
   const name = el('b', friendName(f)); name.prepend(el('i', null, 'dot'));
   who.append(name, el('span', online(f.id) ? 'آنلاین' : 'آفلاین'));
-  const ava = el('span', null, 'ava fr-' + f.fr); ava.textContent = f.av; row.append(ava, who);
+  const ava = el('span', null, 'ava fr-' + f.fr); artIn(ava, f.av); row.append(ava, who);
   if (online(f.id)) { const b = el('button', 'دعوت', 'green inv'); b.onclick = () => invite(f); row.append(b); }
   if (manage) {
     const x = el('button', '✕', 'ghost del'); x.setAttribute('aria-label', 'حذف ' + friendName(f));
@@ -3663,7 +3787,7 @@ function setClock(t) {
 
 /* ---------- دکمه‌ها ---------- */
 AVATARS.forEach(a => {
-  const b = el('button', a, 'chip av');
+  const b = artIn(el('button', null, 'chip av'), a);
   b.onclick = () => { myAv = a; [...$('avatars').children].forEach(x => x.classList.toggle('on', x === b)); };
   $('avatars').append(b);
 });
@@ -3750,7 +3874,7 @@ $('face').onclick = () => { $('avatars').hidden = !$('avatars').hidden; $('photo
 $('avatars').addEventListener('click', e => { if (e.target.closest('button')) removePhoto(); refreshProfile(); try { localStorage.setItem('ef-av', myAv); } catch (_) {} showFrames(); });
 $('testBtn').onclick = testLink;
 /* ---------- نجات، کمک‌های پولی و اشتراک ---------- */
-const RESCUE_PRICE = 1, TIME_PRICE = 10, LETTER_PRICE = 15, BOOST_PRICE = 60;
+const RESCUE_PRICE = 100, TIME_PRICE = 10, LETTER_PRICE = 15, BOOST_PRICE = 60;
 const PLANS = [['w', 'یک هفته', 7, 200, { AFN: 20, USD: 0.29, GBP: 0.25 }], ['m', 'یک ماه', 30, 600, { AFN: 60, USD: 0.89, GBP: 0.69 }], ['y', 'یک سال', 365, 5000, { AFN: 500, USD: 6.99, GBP: 5.49 }]];
 const PACKS = [['c1', 500, { AFN: 20, USD: 0.29, GBP: 0.25 }], ['c2', 3000, { AFN: 80, USD: 1.19, GBP: 0.89 }]];
 const CUR = { AFN: '؋', USD: '$', GBP: '£' };
@@ -3771,12 +3895,19 @@ function losing() {
   const mine = (S.pl.find(p => p.id === myId) || {}).score || 0;
   return S.pl.some(p => p.id !== myId && p.score > mine) || S.time <= 15;
 }
+let rescueN = 0, rescueGame = '';
+// بار اول ۱۰۰ سکه، بار دوم ۲۰۰، بار سوم ۳۰۰ …؛ در هر مسابقهٔ تازه از اول
+function rescuePrice() {
+  const k = session + ':' + S.game; if (k !== rescueGame) { rescueGame = k; rescueN = 0; }
+  return RESCUE_PRICE * (rescueN + 1);
+}
 const rescueAllowed = () => S.ph === 'play' && !submitted && !S.paused && !S.challenge && (offline || S.rescueOk) && rescued !== roundKey();
 function rescue() {
   if (!rescueAllowed() || !losing()) return;
   const list = fields(), todo = emptyBoxes().filter(i => bankWords(S.cats[i], S.letter).length);
   if (!todo.length) return toast('برای خانه‌های خالی واژه‌ای در بازی نیست.');
-  if (!charge(isVip() ? 0 : RESCUE_PRICE)) return;
+  const price = rescuePrice(); if (!charge(isVip() ? 0 : price)) return;
+  rescueN++;
   todo.forEach(i => list[i].value = pick(bankWords(S.cats[i], S.letter)));
   rescued = roundKey(); keepTyped(); checkFields(); showBoosts(); sfx('badge');
   if (emptyBoxes().length) toast('بعضی خانه‌ها واژه نداشت؛ خودتان پر کنید.');
@@ -3793,7 +3924,7 @@ function showBoosts() {
   const open = S.ph === 'play' && !submitted && !S.paused, b = $('rescueBtn');
   b.hidden = !!S.challenge || !(offline || S.rescueOk);
   b.disabled = !rescueAllowed() || !losing() || !emptyBoxes().length;
-  setText(b, isVip() ? '🛟 نجات — رایگان' : `🛟 نجات — 🪙 ${RESCUE_PRICE}`);
+  setText(b, isVip() ? '🛟 نجات — رایگان' : `🛟 نجات — 🪙 ${rescuePrice()}`);
   $('rescueNote').hidden = b.hidden || !open || rescued === roundKey() || losing();
   $('timeBtn').hidden = $('letterBtn').hidden = !offline || !!S.challenge;
   $('timeBtn').disabled = $('letterBtn').disabled = !open;
@@ -3847,11 +3978,17 @@ async function applyCode(text) {
   if (data.u !== fid) return { error: 'این کد برای آیدی دیگری ساخته شده است.' };
   if (wallet().used.includes(data.n)) return { error: 'این کد قبلاً استفاده شده است.' };
   const plan = PLANS.find(p => p[0] === data.p), pack = PACKS.find(p => p[0] === data.p);
-  const coins = data.p === 'c' ? num(data.q, 100000) : pack ? pack[1] : 0, mins = HELPER_MINS[data.p] || 0;
-  if (!plan && !coins && !mins) return { error: 'کد درست نیست.' };
-  pay(w => { w.used.push(data.n); w.coins += coins; if (mins) w.helper = Math.max(Date.now(), w.helper) + mins * 60000; });
+  if (data.p === 't') {
+    const probe = takeFrom(wallet(), data.x, data.q); if (!probe) return { error: 'کد درست نیست.' };
+    let note_ = ''; pay(w => { w.used.push(data.n); note_ = takeFrom(w, data.x, data.q); });
+    sfx('bad'); toast('↩️ ' + note_); afterTake(); if ($('vip').classList.contains('on')) showVip();
+    return {};
+  }
+  const coins = data.p === 'c' ? num(data.q, 100000) : pack ? pack[1] : 0, forever = data.p === 'rx', mins = helpMins(data.p, data.q);
+  if (!plan && !coins && !mins && !forever) return { error: 'کد درست نیست.' };
+  pay(w => { w.used.push(data.n); w.coins += coins; if (forever) w.helper = FOREVER; else if (mins) w.helper = Math.min(FOREVER, Math.max(Date.now(), w.helper) + mins * 60000); });
   if (plan) grantVip(plan[2]);
-  sfx('win'); confetti(); toast(plan ? '💎 اشتراک فعال شد' : mins ? `🤖 ربات کمکی فعال شد: ${mins} دقیقه` : `🪙 +${coins}`);
+  sfx('win'); confetti(); toast(plan ? '💎 اشتراک فعال شد' : mins || forever ? `🤖 ${saleText({ p: data.p, q: data.q })} فعال شد` : `🪙 +${coins}`);
   showHelper();
   if ($('vip').classList.contains('on')) showVip();
   return {};
@@ -3865,7 +4002,9 @@ async function redeem(text) {
 /* ---------- واریز خودکار ---------- */
 const giftTopic = id => 'esmfamil/v1/gift/' + id;
 const giftLinks = [], giftDialing = [];
-function gotGift(m) { if (m && Array.isArray(m.codes)) m.codes.slice(-10).forEach(c => applyCode(c)); }
+let giftChain = Promise.resolve();
+// کدها به ترتیب اجرا می‌شوند تا «پس گرفتن» بعد از «دادن» برسد
+function gotGift(m) { if (m && Array.isArray(m.codes)) m.codes.slice(-20).forEach(c => giftChain = giftChain.then(() => applyCode(c)).catch(() => {})); }
 function listenGifts() {
   if (LAN || document.hidden) return;
   BROKERS.forEach(async (url, i) => {
@@ -3898,31 +4037,39 @@ async function unlockOwner() {
 }
 function saleText(x) {
   const plan = PLANS.find(p => p[0] === x.p);
-  return plan ? `اشتراک ${plan[1]}` : HELPER_MINS[x.p] ? `ربات کمکی ${HELPER_MINS[x.p]} دقیقه` : `${x.q} سکه`;
+  if (x.p === 't') return takeText(x);
+  if (x.p === 'rx') return 'ربات کمکی نامحدود';
+  const m = helpMins(x.p, x.q);
+  if (m) return m % 1440 === 0 ? `ربات کمکی ${m / 1440} روز` : m % 60 === 0 ? `ربات کمکی ${m / 60} ساعت` : `ربات کمکی ${m} دقیقه`;
+  return plan ? `اشتراک ${plan[1]}` : `${x.q} سکه`;
 }
 function showOwner() {
   const open = !!ownerKey(); $('ownLock').hidden = open; $('ownTools').hidden = !open;
   const log = load('ef-sales', []).slice(-20).reverse();
   $('ownLog').replaceChildren(...(log.length ? log.map(x => {
     const row = el('div', null, 'sale'), id = el('b', x.u); id.dir = 'ltr';
-    row.append(id, el('span', saleText(x)), el('small', new Date(x.t).toLocaleDateString('en-GB'))); return row;
+    row.append(id, el('span', saleText(x)), el('small', new Date(x.t).toLocaleDateString('en-GB')));
+    if (x.p !== 't' && !x.taken) { const back = el('button', '↩️ پس بگیر', 'ghost'); back.onclick = () => takeBack(x.u, x.p, x.q, x.code); row.append(back); }
+    return row;
   }) : [el('p', 'هنوز واریزی نشده است.')]));
   showOwnEvents(); showSuggestions(); show('owner'); collect();
 }
-async function giveSale(key, id, what, q) {
-  const sale = { t: Date.now(), u: id, p: what, q: what === 'c' ? q : 0 };
-  const body = b64u(enc.encode(JSON.stringify({ u: id, p: what, q: sale.q || undefined, n: b64u(crypto.getRandomValues(new Uint8Array(6))) })));
+async function giveSale(key, id, what, q, x) {
+  const sale = { t: Date.now(), u: id, p: what, q: ['c', 'rm', 't'].includes(what) ? q : 0, x };
+  const body = b64u(enc.encode(JSON.stringify({ u: id, p: what, q: sale.q || undefined, x, n: b64u(crypto.getRandomValues(new Uint8Array(6))) })));
   const signer = await crypto.subtle.importKey('jwk', key, EC, false, ['sign']);
   sale.code = lastCode = 'EF1.' + body + '.' + b64u(new Uint8Array(await crypto.subtle.sign(SIGN, signer, enc.encode(body))));
   const log = load('ef-sales', []).concat(sale).slice(-200); store('ef-sales', log);
-  return sendGift(id, log.filter(x => x.u === id).slice(-10).map(x => x.code));
+  return sendGift(id, log.filter(x => x.u === id).slice(-20).map(x => x.code));
 }
 async function grant() {
   const key = ownerKey(); if (!key) return showOwner();
-  const id = latin($('ownId').value), what = $('ownWhat').value, q = Number(latin($('ownQty').value));
+  const id = latin($('ownId').value), custom = $('ownWhat').value === 'rc', what = custom ? 'rm' : $('ownWhat').value;
+  const q = Number(latin($('ownQty').value)) * (custom ? Number($('ownUnit').value) : 1);
   if (id.length !== 8) return toast('آیدی ۸ رقم است.');
   if (what === 'c' && !(q >= 1 && q <= 100000)) return toast('تعداد سکه را بنویسید (۱ تا ۱۰۰۰۰۰).');
-  const sale = { t: Date.now(), u: id, p: what, q: what === 'c' ? q : 0 };
+  if (custom && !(q >= 1 && q <= 525600)) return toast('مدت را بنویسید (تا یک سال؛ برای بیشتر «نامحدود»).');
+  const sale = { t: Date.now(), u: id, p: what, q: what === 'c' || custom ? q : 0 };
   if (!confirm(`به آیدی ${id} واریز شود: ${tr(saleText(sale))}؟`)) return;
   $('ownSend').disabled = true; $('ownResult').textContent = 'در حال فرستادن…'; $('ownCopy').hidden = true;
   try {
@@ -3937,7 +4084,7 @@ function setupOwner() {
   $('ownerBtn').onclick = () => { stopBrowsing(); showOwner(); };
   $('name').addEventListener('input', showOwnerButton); showOwnerButton();
   $('ownUnlock').onclick = unlockOwner; $('ownSend').onclick = grant; $('ownBack').onclick = () => { stopCollect(); show('home'); };
-  $('ownWhat').onchange = e => $('ownQty').hidden = e.target.value !== 'c';
+  $('ownWhat').onchange = e => { const v = e.target.value; $('ownQty').hidden = v !== 'c' && v !== 'rc'; $('ownUnit').hidden = v !== 'rc'; $('ownQty').placeholder = tr(v === 'rc' ? 'چقدر مدت؟' : 'چند سکه؟'); };
   $('ownCopy').onclick = async () => { try { await navigator.clipboard.writeText(lastCode); toast('کاپی شد ✓'); } catch (_) { $('ownResult').textContent = lastCode; } };
   $('ownForget').onclick = () => { if (!confirm('کلید از این تلفن پاک شود؟')) return; try { localStorage.removeItem('ef-owner-key'); } catch (_) {} showOwner(); };
   $('copyWallet').onclick = async () => { try { await navigator.clipboard.writeText(PAY_INFO); toast('کاپی شد ✓'); } catch (_) { toast(PAY_INFO); } };
@@ -4314,11 +4461,16 @@ showMusic(); welcome(); setTheme(day); applyShopTheme(); document.body.classList
 try { $('name').value = localStorage.getItem('ef-name') || ''; myAv = localStorage.getItem('ef-av') || myAv; } catch (_) {}
 if (!AVATARS.includes(myAv) || (PREMIUM[myAv] && !isVip() && !wallet().avs.includes(myAv))) myAv = AVATARS[0];
 /* ---------- ربات کمکی (از پنل مدیر داده می‌شود) ---------- */
-const HELPER_MINS = { r10: 10, r20: 20, r30: 30 };
+const HELPER_MINS = { r10: 10, r20: 20, r30: 30, rd: 1440 }, FOREVER = 9e15;
+const helpMins = (p, q) => p === 'rm' ? num(q, 525600) : HELPER_MINS[p] || 0;
 let helped = '', helpRound = '', helpAuto = false;
 const helperLeft = () => Math.max(0, wallet().helper - Date.now());
 const helperOn = () => helperLeft() > 0 && joined && S.ph === 'play' && !S.challenge && !submitted && !S.paused;
-const clock = ms => { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const clock = ms => {
+  if (ms > 1e13) return 'نامحدود';
+  const t = Math.ceil(ms / 1000), two = n => String(n).padStart(2, '0'), d = Math.floor(t / 86400), h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60;
+  return d ? `${d} روز ${h}:${two(m)}` : h ? `${h}:${two(m)}:${two(t % 60)}` : `${m}:${two(t % 60)}`;
+};
 function helperFill(list) {
   if (!helperOn()) return 0;
   let done = 0;
@@ -4331,27 +4483,14 @@ function helperFill(list) {
   return done;
 }
 const firstEmpty = () => fields().findIndex((f, i) => !startsOk(f.value, S.letter) && bankWords(S.cats[i], S.letter).length);
-// فرمان‌هایی که ربات می‌فهمد
-function helperDo(text) {
-  if (!helperOn()) return toast('ربات کمکی حالا فعال نیست.');
-  const t = norm(text), has = (...w) => w.some(x => t.includes(norm(x)));
-  if (!t) return;
-  if (has('تمام', 'خلاص', 'stop')) { if (fields().every(f => startsOk(f.value, S.letter))) return $('stop').click(); return toast('🤖 هنوز همهٔ خانه‌ها پر نیست.'); }
-  if (has('پاک', 'clear')) return fields().forEach(f => { f.value = ''; f.oninput && f.oninput(); f.onchange && f.onchange(); });
-  if (has('حرف', 'letter')) return isHost ? skipLetter() : toast('🤖 حرف را فقط سازندهٔ اتاق عوض می‌کند.');
-  if (has('وقت', 'زمان', 'time')) return isHost ? addTime() : toast('🤖 وقت را فقط سازندهٔ اتاق زیاد می‌کند.');
-  if (has('مکث', 'pause')) return isHost ? togglePause() : toast('🤖 مکث فقط برای سازندهٔ اتاق است.');
-  const named = S.cats.map((c, i) => t.includes(norm(CATS[c])) || t.includes(norm(tr(CATS[c]))) ? i : -1).filter(i => i >= 0);
-  if (named.length) return helperFill(named);
-  if (has('یک', 'one')) return helperFill([firstEmpty()]);
-  if (has('پر', 'همه', 'جواب', 'بنویس', 'fill', 'all')) return helperFill();
-  toast('🤖 این فرمان را بلد نیستم. بگویید: پر کن، یک جواب، نام دسته، تمام، پاک.');
-}
 function showHelper() {
   const left = helperLeft(), play = left > 0 && joined && S.ph === 'play' && !S.challenge;
   $('helper').hidden = !play; if (play) $('helpLeft').textContent = clock(left);
-  $('helperState').textContent = left > 0 ? `🤖 فعال — ${clock(left)} مانده` : '';
-  if (play && helpAuto && helperOn() && builtRound === roundKey() && helpRound !== roundKey() && S.len - S.time > 1) { helpRound = roundKey(); helperFill(); }
+  $('helperState').textContent = left <= 0 ? '' : left > 1e13 ? '🤖 فعال — نامحدود' : `🤖 فعال — ${clock(left)} مانده`;
+  if (play && helperOn() && builtRound === roundKey() && S.len - S.time > 1) {
+    if (pendingCmd) { const c = pendingCmd; pendingCmd = ''; helperDo(c); }
+    if (helpAuto && helpRound !== roundKey()) { helpRound = roundKey(); helperFill(); if (helpStop && full()) setTimeout(() => $('stop').click(), 2500); }
+  }
 }
 function setupHelper() {
   try { helpAuto = localStorage.getItem('ef-helpauto') === '1'; } catch (_) {}
@@ -4361,6 +4500,367 @@ function setupHelper() {
   $('helpSend').onclick = send; $('helpCmd').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
   document.querySelectorAll('#helperBuy button').forEach(b => b.onclick = () => askMoney(20, `ربات کمکی ${b.dataset.min} دقیقه`, 'AFN'));
   setInterval(showHelper, 700);
+}
+
+/* ---------- آواتارهای کشیده‌شده ---------- */
+function art(emoji) {
+  const i = emoji === '🤖' ? AVATARS.length : AVATARS.indexOf(emoji);
+  return i < 0 ? document.createTextNode(emoji) : el('g-i', emoji, 'gi pav pav' + i);
+}
+function artIn(node, emoji) { node.append(art(emoji)); return node; }
+
+/* ---------- پس گرفتن از طرف مالک ---------- */
+// آنچه داده شده را کم می‌کند؛ اگر سکه خرج شده باشد، از سکه‌های بعدی کم می‌شود
+function takeFrom(w, x, q) {
+  const plan = PLANS.find(p => p[0] === x), pack = PACKS.find(p => p[0] === x), mins = helpMins(x, q);
+  if (x === 'c' || pack) {
+    const n = pack ? pack[1] : num(q, 100000), got = Math.min(n, w.coins);
+    w.coins -= got; w.debt = Math.min(1e7, w.debt + n - got);
+    return w.debt ? `${got} سکه پس گرفته شد؛ ${w.debt} سکهٔ دیگر از سکه‌های بعدی کم می‌شود.` : `${got} سکه پس گرفته شد.`;
+  }
+  if (plan || x === 'v') {
+    w.until = plan ? w.until - plan[2] * 864e5 : 0; if (w.until < Date.now()) w.until = 0;
+    return 'اشتراک پس گرفته شد.';
+  }
+  if (x === 'h' || x === 'rx' || mins) {
+    if (!mins) w.helper = 0;
+    else if (w.helper < 1e14) w.helper -= mins * 60000;
+    if (w.helper < Date.now()) w.helper = 0;
+    return 'ربات کمکی پس گرفته شد.';
+  }
+  if (x === 'all') {
+    Object.assign(w, { coins: 0, debt: 0, until: 0, helper: 0, boost: 0, hints: 0, avs: [], frames: ['none'], themes: ['royal'], frame: 'none', theme: 'royal' });
+    return 'سکه، اشتراک، ربات و خریدها پس گرفته شد.';
+  }
+  return '';
+}
+function afterTake() {
+  if (PREMIUM[myAv] && !isVip() && !wallet().avs.includes(myAv)) { myAv = AVATARS[0]; [...$('avatars').children].forEach((b, i) => b.classList.toggle('on', i === 0)); }
+  showPremium(); applyShopTheme(); refreshProfile(); showHelper();
+}
+const TAKE_NAMES = { c: 'سکه', v: 'اشتراک', h: 'ربات کمکی', all: 'همه چیز' };
+const takeText = s => s.x === 'c' ? `پس گرفته شد: ${s.q} سکه` : TAKE_NAMES[s.x] ? `پس گرفته شد: ${TAKE_NAMES[s.x]}` : `پس گرفته شد: ${saleText({ p: s.x, q: s.q })}`;
+async function takeBack(id, x, q, from) {
+  const key = ownerKey(); if (!key) return showOwner();
+  if (!confirm(`از آیدی ${id} پس گرفته شود: ${tr(takeText({ x, q }).replace('پس گرفته شد: ', ''))}؟`)) return;
+  $('takeResult').textContent = 'در حال فرستادن…';
+  const ok = await giveSale(key, id, 't', q, x);
+  if (from) { const log = load('ef-sales', []); const row = log.find(r => r.code === from); if (row) row.taken = true; store('ef-sales', log); }
+  showOwner();
+  $('takeResult').textContent = ok ? 'فرستاده شد ✓ وقتی بازیکن بازی را آنلاین باز کند، کم می‌شود.' : 'انترنت وصل نیست؛ دوباره بزنید.';
+}
+function setupTake() {
+  $('takeWhat').onchange = e => $('takeQty').hidden = e.target.value !== 'c';
+  $('takeSend').onclick = () => {
+    const id = latin($('takeId').value), x = $('takeWhat').value, q = Number(latin($('takeQty').value));
+    if (id.length !== 8) return toast('آیدی ۸ رقم است.');
+    if (x === 'c' && !(q >= 1 && q <= 100000)) return toast('تعداد سکه را بنویسید (۱ تا ۱۰۰۰۰۰).');
+    takeBack(id, x, x === 'c' ? q : 0);
+  };
+  $('ownMine').onclick = () => { $('ownId').value = fid; };
+}
+
+/* ---------- ربات پرسش‌وپاسخ ---------- */
+const CAPITALS = Object.fromEntries('افغانستان:کابل,ایران:تهران,پاکستان:اسلام‌آباد,هند:دهلی نو,هندوستان:دهلی نو,چین:پکن,تاجیکستان:دوشنبه,ازبکستان:تاشکند,ترکمنستان:عشق‌آباد,قزاقستان:آستانه,قرغیزستان:بیشکک,آذربایجان:باکو,ارمنستان:ایروان,گرجستان:تفلیس,ترکیه:انقره,عراق:بغداد,سوریه:دمشق,عربستان:ریاض,امارات:ابوظبی,قطر:دوحه,کویت:شهر کویت,عمان:مسقط,یمن:صنعا,اردن:عَمّان,لبنان:بیروت,مصر:قاهره,روسیه:مسکو,جاپان:توکیو,ژاپن:توکیو,کوریا:سئول,اندونیزیا:جاکارتا,مالیزیا:کوالالمپور,تایلند:بانکوک,بنگلادش:داکا,نیپال:کاتماندو,سریلانکا:کلمبو,انگلستان:لندن,بریتانیا:لندن,فرانسه:پاریس,آلمان:برلین,ایتالیا:روم,اسپانیا:مادرید,پرتگال:لیسبون,هالند:آمستردام,بلجیم:بروکسل,سویس:برن,سویدن:استکهلم,ناروی:اسلو,فنلند:هلسینکی,دنمارک:کوپنهاگن,یونان:آتن,اتریش:وین,پولند:وارسا,اوکراین:کی‌یف,امریکا:واشنگتن,آمریکا:واشنگتن,کانادا:اوتاوا,مکزیک:مکزیکو سیتی,برازیل:برازیلیا,ارجنتاین:بوینس آیرس,استرالیا:کانبرا,نیوزیلند:ولینگتون,مراکش:رباط,الجزایر:الجزیره,تونس:شهر تونس,لیبیا:طرابلس,سودان:خرطوم,ایتوپیا:آدیس آبابا,کینیا:نایروبی'.split(',').map(x => x.split(':')));
+const words_ = t => String(t).split(/[\s,،.!؟?:؛«»"']+/).filter(Boolean);
+const phrase = (list, ...any) => { const t = ' ' + list.join(' ') + ' '; return any.some(p => t.includes(' ' + p.split(' ').map(norm).join(' ') + ' ')); };
+const faWords = c => (BANK[c] ? BANK[c].split(' ') : []).concat(customWords(c), sharedWords(c));
+const catOf = list => CATS.findIndex(n => ['', 'ی', 'ای', 'ها'].some(s => phrase(list, n + s)));
+const some = (list, n) => list.slice().sort(() => Math.random() - .5).slice(0, n);
+const liveRound = () => joined && S.ph === 'play' && !submitted;
+const mayHint = () => !liveRound() || (!S.challenge && helperLeft() > 0);
+const NO_HINT = 'حالا وسط دور است؛ واژه نمی‌گویم 😄 ربات کمکی داشته باشید تا کمک کنم.';
+const FALLBACK = 'این را بلد نیستم. دربارهٔ بازی، واژه‌ها، پایتخت‌ها، حساب و ساعت بپرسید، یا فرمان بدهید: «پر کن»، «تمام»، «فروشگاه».';
+function calc(s) {
+  let i = 0;
+  const one = () => {
+    if (s[i] === '-') { i++; return -one(); }
+    if (s[i] === '(') { i++; const v = sum(); if (s[i++] !== ')') throw 0; return v; }
+    const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; return Number(m[0]);
+  };
+  const prod = () => { let v = one(); while (s[i] === '*' || s[i] === '/') { const op = s[i++], w = one(); v = op === '*' ? v * w : v / w; } return v; };
+  const sum = () => { let v = prod(); while (s[i] === '+' || s[i] === '-') { const op = s[i++], w = prod(); v = op === '+' ? v + w : v - w; } return v; };
+  const v = sum(); if (i < s.length) throw 0; return v;
+}
+function mathOf(text) {
+  const s = text.replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/به ?علاوه(ی)?|جمع با/g, '+').replace(/منهای|منفی/g, '-').replace(/ضرب ?در|ضرب/g, '*').replace(/تقسیم بر|تقسیم/g, '/').replace(/[×xX]/g, '*').replace(/÷/g, '/')
+    .replace(/چند|می‌?شود|است|حساب کن|مساوی|[=؟?]/g, '').replace(/\s+/g, '');
+  if (!/^[\d+\-*/().]+$/.test(s) || !/\d[+\-*/]\(?-?\d/.test(s)) return null;
+  try { const v = calc(s); return Number.isFinite(v) ? `جواب: ${Math.round(v * 1000) / 1000}` : 'تقسیم بر صفر نمی‌شود.'; } catch (_) { return null; }
+}
+// پرسش‌های دقیق: حساب، پایتخت، ساعت، تاریخ و واژه‌ها
+function facts(text) {
+  const w = words_(text).map(norm), math = mathOf(text); if (math) return math;
+  const flat = norm(text);
+  if (phrase(w, 'پایتخت')) {
+    if (phrase(w, 'کشور', 'کدام', 'کجا', 'کجاست') ) {
+      const back = Object.entries(CAPITALS).find(([, city]) => flat.includes(norm(city)));
+      if (back) return `${back[1]} پایتخت ${back[0]} است.`;
+    }
+    const land = Object.keys(CAPITALS).sort((a, b) => b.length - a.length).find(k => flat.includes(norm(k)));
+    if (land) return `پایتخت ${land}، ${CAPITALS[land]} است.`;
+  }
+  if (phrase(w, 'ساعت چند', 'ساعت چنده', 'ساعت')&& w.length <= 5) return 'ساعت ' + new Date().toLocaleTimeString('fa-AF', { hour: '2-digit', minute: '2-digit' }) + ' است.';
+  if (phrase(w, 'تاریخ') || phrase(w, 'امروز') && phrase(w, 'چندم', 'روز', 'چند')) return 'امروز ' + new Date().toLocaleDateString('fa-AF', { weekday: 'long', day: 'numeric', month: 'long' }) + ' است.';
+  const c = catOf(words_(text).map(norm));
+  const m = /(?:^|\s)با\s+(?:حرف\s+)?[«"']?(\p{L})[»"']?(?=\s|$|[؟?.!])/u.exec(text);
+  if (m) {
+    if (!mayHint()) return NO_HINT;
+    const letter = norm(m[1]), cats = c >= 0 ? [c] : [0, 2, 4, 5];
+    const found = cats.flatMap(i => some(faWords(i).filter(x => startsOk(x, letter)), c >= 0 ? 5 : 1).map(x => c >= 0 ? x : `${CATS[i]}: ${x}`));
+    return found.length ? found.join('، ') : `واژه‌ای با «${m[1]}» ندارم.`;
+  }
+  if (c >= 0) {
+    const skip = ['آیا', 'است', 'هست', 'یک', 'واقعا', 'نام', 'اسم', 'در', 'فهرست', 'درست', 'دسته'].map(norm);
+    if (phrase(w, 'آیا') || /(است|هست)\s*[؟?]?\s*$/.test(text)) {
+      const word = words_(text).filter(x => !skip.includes(norm(x)) && !norm(x).startsWith(norm(CATS[c]))).join(' ');
+      if (word) {
+        if (!mayHint()) return NO_HINT;
+        return faWords(c).some(x => norm(x) === norm(word)) ? `بلی، «${word}» در دستهٔ ${CATS[c]} ✓ دارد.` : `«${word}» در فهرست دستهٔ ${CATS[c]} من نیست.`;
+      }
+    }
+    if (phrase(w, 'مثال', 'بگو', 'نام ببر') && !(joined && S.ph === 'play')) return some(faWords(c), 5).join('، ') || null;
+  }
+  return null;
+}
+const TOPICS = [
+  [['سلام', 'salam'], 'سلام! 😊 چطور کمک کنم؟'],
+  [['خوبی', 'چطوری', 'چه طوری', 'خوب استی', 'خوب هستی'], 'خوبم، تشکر! تو چطوری؟'],
+  [['تشکر', 'ممنون', 'مرسی', 'مننه'], 'خواهش می‌کنم 🌹'],
+  [['خداحافظ', 'بای'], 'خداحافظ! باز بیا.'],
+  [['تو کی', 'کی هستی', 'کی استی', 'اسمت', 'نامت'], 'من ربات «اسم فامیل» هستم؛ ساده‌ام ولی زود جواب می‌دهم 🤖'],
+  [['امتیاز', 'تیک'], 'جواب درستِ یکتا ۱۰ و تکراری ۵ امتیاز دارد. واژه‌ای که ✓ نداشته باشد امتیاز نمی‌گیرد.'],
+  [['نجات'], 'نجات خانه‌های خالی را پر می‌کند: بار اول ۱۰۰، بعد ۲۰۰، بعد ۳۰۰ سکه.'],
+  [['ربات کمکی'], 'ربات کمکی جواب می‌نویسد، پاک و عوض می‌کند و فرمان‌های شما را انجام می‌دهد. از «اشتراک» درخواست بدهید.'],
+  [['سکه'], 'سکه از بردن مسابقه، جایزهٔ روزانه و گردونه می‌آید، یا از «اشتراک» می‌خرید.'],
+  [['اشتراک', 'پول', 'قیمت', 'بخرم', 'خرید'], 'صفحهٔ «اشتراک» را باز کنید، بسته را انتخاب و درخواست را برای مدیر (Rahmat) بفرستید.'],
+  [['دوست'], 'در «دوستان و دعوت» آیدی دوست را اضافه کنید، یا اتاق بسازید و دعوت بفرستید.'],
+  [['اتاق', 'کد'], '«بازی با دوستان» ← «ساختن اتاق»، بعد کد را برای دوستان بفرستید.'],
+  [['انترنت', 'اینترنت', 'هاتسپوت', 'وای فای'], 'بدون انترنت: در اپ، یک تلفن هات‌سپات روشن کند و میزبان شود.'],
+  [['مسابقه', 'مسابقات', 'چالش', 'قرعه'], 'در «مسابقات» چالش‌ها و مسابقه‌های رسمی است؛ شرکت رایگان است.'],
+  [['صدا', 'مایک'], 'روی 🎤 بزنید و واژه را بگویید. در اتاق، پیام صوتی و گفتگوی زنده هم هست.'],
+  [['بازی', 'قانون', 'چطور', 'راهنما'], 'یک حرف می‌آید؛ برای هر دسته واژه‌ای با همان حرف بنویسید و «تمام!» بزنید.']
+];
+// حرف‌های عادی و راهنمای بازی؛ mine=false یعنی در چت اتاق است
+function chatter(text, mine) {
+  const w = words_(text).map(norm);
+  if (mine && phrase(w, 'سکه') && phrase(w, 'من', 'دارم')) return `شما ${wallet().coins} سکه دارید.`;
+  if (mine && phrase(w, 'امتیاز من', 'امتیازم', 'برد من', 'چند برد')) {
+    const me = joined && S.pl.find(p => p.id === myId), st = stats();
+    return me ? `امتیاز شما در این بازی: ${me.score}` : `مسابقه‌ها: ${st.games}، بردها: ${st.wins}، بهترین امتیاز: ${st.best}`;
+  }
+  const hit = TOPICS.find(([keys]) => phrase(w, ...keys));
+  return hit ? hit[1] : null;
+}
+
+/* ---------- فرمان‌های صاحب ربات ---------- */
+let helpStop = false, pendingCmd = '', navigated = false;
+const setField = (f, v) => { f.value = v; f.oninput && f.oninput(); f.onchange && f.onchange(); };
+const full = () => fields().length && fields().every(f => startsOk(f.value, S.letter));
+const HELP_FIRST = 'این کار ربات کمکی می‌خواهد؛ از «اشتراک» درخواست بدهید.';
+const go = (fn, reply) => { navigated = true; fn(); return reply || 'باشه ✓'; };
+// اگر فرمان باشد انجام می‌دهد و جواب می‌دهد؛ اگر نه، null
+function command(text) {
+  const raw = words_(text), w = raw.map(norm), has = (...any) => phrase(w, ...any), short = w.length <= 6;
+  const note_ = /^\s*(?:پیام|در چت بنویس|در گفتگو بنویس|به همه بگو)\s*[:：]?\s+(.+)$/.exec(text);
+  if (note_) {
+    const x = clean(note_[1], 120);
+    if (joined && !offline) return talkSend({ t: 'chat', x }) ? 'فرستادم ✓' : 'ارتباط قطع است.';
+    if (LAN) return 'اول وارد یک اتاق شوید.';
+    hallPub({ t: 'say', x }); return 'در گفتگوی همگانی فرستادم ✓';
+  }
+  if (has('صدا') && has('خاموش', 'قطع', 'روشن', 'وصل')) { if (soundOn === has('خاموش', 'قطع')) $('soundToggle').click(); return soundOn ? 'صدا روشن شد ✓' : 'صدا خاموش شد ✓'; }
+  if (has('موسیقی', 'آهنگ') && has('خاموش', 'قطع', 'روشن', 'وصل')) { if (musicOn === has('خاموش', 'قطع')) toggleMusic(); return musicOn ? 'موسیقی روشن شد ✓' : 'موسیقی خاموش شد ✓'; }
+
+  if (has('ربات', 'روبات') && has('اضافه', 'بیار', 'بیاور', 'زیاد')) return isHost && joined && S.ph === 'lobby' ? (addBot() ? (botsChanged(), 'یک ربات آمد ✓') : 'اتاق پر است.') : 'ربات را سازندهٔ اتاق، پیش از شروع اضافه می‌کند.';
+  if (has('ربات', 'روبات', 'ربات ها', 'روبات ها') && has('بیرون', 'حذف', 'ببر')) { if (!(isHost && joined && S.ph === 'lobby')) return 'ربات را سازندهٔ اتاق، پیش از شروع بیرون می‌کند.'; $('noBots').click(); return 'ربات‌ها رفتند ✓'; }
+  if (short && has('خروج', 'بیرون شو', 'برو بیرون') && joined) return go(() => leave(''), 'از اتاق بیرون شدیم.');
+  if (short && has('شروع', 'شروع کن', 'start') && joined) return isHost && S.ph === 'lobby' ? go(() => startGame(), 'شروع کردم!') : 'شروع را سازندهٔ اتاق در اتاق انتظار می‌زند.';
+  if (short && has('دور بعد', 'دور بعدی', 'بعدی')) return isHost && S.ph === 'review' ? go(() => commitRound(), 'دور بعد ✓') : 'حالا دور بعدی نیست.';
+  if (short && has('دوباره') && joined && S.ph === 'end') return isHost ? go(() => $('again').click(), 'دوباره بازی می‌کنیم ✓') : 'سازندهٔ اتاق دوباره شروع می‌کند.';
+  if (has('حرف') && has('دیگر', 'دیگه', 'عوض', 'تازه', 'رد', 'letter')) return isHost && joined && S.ph === 'play' ? (skipLetter(), 'باشه.') : 'حرف را فقط سازندهٔ اتاق در وسط دور عوض می‌کند.';
+  if (short && has('وقت', 'زمان', 'time')) return isHost && joined && S.ph === 'play' ? (addTime(), 'وقت زیاد شد ✓') : 'وقت را فقط سازندهٔ اتاق در وسط دور زیاد می‌کند.';
+  if (short && has('مکث', 'توقف', 'ایست', 'pause')) return isHost && joined && S.ph === 'play' ? (S.paused || togglePause(), 'مکث شد ⏸') : 'مکث فقط برای سازندهٔ اتاق است.';
+  if (short && has('ادامه')) return isHost && joined && S.ph === 'play' ? (S.paused && togglePause(), 'ادامه ▶️') : 'حالا مکثی نیست.';
+
+  const inGame = joined && S.ph === 'play', cats = inGame ? S.cats : [...CATS.keys()];
+  const named = cats.map((c, i) => ['', 'ی', 'ای', 'ها'].some(s => has(CATS[c] + s, tr(CATS[c]) + s)) ? i : -1).filter(i => i >= 0);
+  const writes = has('پر', 'پر کن', 'بنویس', 'بنویسید', 'جواب', 'پاک', 'عوض', 'تغییر', 'پیشنهاد', 'تمام', 'خلاص', 'خودکار', 'fill', 'clear', 'stop', 'all', 'one')
+    || (inGame && (named.length || has('همه', 'یک', 'یکی', 'بگو', 'واژه', 'کلمه')));
+  if (!writes) {
+    const nav = [
+      [['فروشگاه'], () => $('shopBtn').click()], [['گفتگو', 'چت'], () => joined ? openTalk() : openHall('hall')], [['بازیکنان'], () => openHall('players')],
+      [['دوستان'], () => openFriends()], [['جایزه', 'گردونه'], () => $('giftBtn').click()], [['برترین', 'جدول'], () => $('boardBtn').click()], [['نشان'], () => $('badgeBtn').click()],
+      [['مسابقه', 'مسابقات'], () => $('evBtn').click()], [['اشتراک'], () => $('vipBtn').click()], [['خانه', 'صفحه اصلی'], () => show('home')],
+      [['اتاق بساز', 'ساختن اتاق'], () => createRoom()], [['بازی سریع', 'بازی کنیم', 'بازی کن'], () => quickPlay()], [['با ربات', 'با روبات'], () => $('vsBot').click()],
+      [['تمرین'], () => $('practice').click()], [['چالش'], () => $('challenge').click()]
+    ].find(([keys]) => short && has(...keys));
+    if (!nav) return null;
+    return joined ? (nav[0][0] === 'گفتگو' ? go(nav[1], 'گفتگو باز شد ✓') : 'وسط بازی‌ایم؛ اول بگویید «خروج».') : go(nav[1]);
+  }
+
+  if (helperLeft() <= 0) return HELP_FIRST;
+  if (has('خودکار')) {
+    helpAuto = !has('خاموش', 'نکن', 'قطع'); helpStop = helpAuto && has('تمام'); helpRound = '';
+    $('helpAuto').checked = helpAuto; try { localStorage.setItem('ef-helpauto', helpAuto ? '1' : '0'); } catch (_) {}
+    return !helpAuto ? 'دیگر خودکار پر نمی‌کنم.' : helpStop ? 'هر دور پر می‌کنم و «تمام!» می‌زنم ✓' : 'هر دور خودم پر می‌کنم ✓';
+  }
+  if (joined && S.challenge) return 'در چالش و مسابقهٔ رسمی کمک نمی‌کنم.';
+  if (!inGame) { pendingCmd = text; return 'باشه، دور که شروع شد انجام می‌دهم ✓'; }
+  if (submitted) return 'جواب‌ها ثبت شده؛ در دور بعد.';
+  if (S.paused) return 'بازی مکث است؛ بگویید «ادامه».';
+  const f = fields(), all = f.map((_, i) => i), others = f => named.length ? named : f;
+  if (has('پاک', 'clear')) { others(all).forEach(i => setField(f[i], '')); return 'پاک کردم ✓'; }
+  const stopAfter = has('تمام', 'خلاص', 'stop');
+  const finish = () => full() ? (setTimeout(() => $('stop').click(), 150), 'تمام! ⏱') : 'هنوز همهٔ خانه‌ها پر نیست.';
+  if (has('عوض', 'تغییر')) {
+    let n = 0;
+    others(all.filter(i => f[i].value)).forEach(i => { const list = bankWords(S.cats[i], S.letter).filter(x => norm(x) !== norm(f[i].value)); if (list.length) { setField(f[i], pick(list)); n++; } });
+    if (n) helped = roundKey();
+    return n ? 'عوض کردم ✓' : 'واژهٔ دیگری ندارم.';
+  }
+  if (has('بگو', 'پیشنهاد')) {
+    const list = others(all.filter(i => !startsOk(f[i].value, S.letter))).map(i => { const x = bankWords(S.cats[i], S.letter); return x.length ? `${CATS[S.cats[i]]}: ${pick(x)}` : ''; }).filter(Boolean);
+    return list.join('، ') || 'پیشنهادی ندارم.';
+  }
+  if (has('بنویس', 'بنویسید', 'بنویسی') && named.length === 1) {
+    const skip = ['بنویس', 'بنویسید', 'بنویسی', 'در', 'را', 'رو', 'خانه', 'خانهٔ', 'دسته', 'دستهٔ', 'جای', 'جا', 'برای', 'کن', 'لطفا', 'کلمه', 'واژه', 'ربات'].map(norm);
+    const own = CATS[S.cats[named[0]]], mine = raw.filter(x => !skip.includes(norm(x)) && !['', 'ی', 'ای', 'ها'].some(s => norm(x) === norm(own + s)));
+    if (mine.length) {
+      const value = clean(mine.join(' '), 24); setField(f[named[0]], value); helped = roundKey();
+      return startsOk(value, S.letter) ? `«${value}» را نوشتم ✓` : `نوشتم، ولی «${value}» با «${S.letter}» شروع نمی‌شود.`;
+    }
+  }
+  const except = has('غیر', 'به غیر', 'بدون', 'به جز', 'بجز');
+  let list = null;
+  if (named.length) list = except ? all.filter(i => !named.includes(i)) : named;
+  else if (has('یک', 'یکی', 'one')) list = [firstEmpty()];
+  else if (!has('پر', 'همه', 'جواب', 'بنویس', 'fill', 'all')) return stopAfter ? finish() : null;
+  const done = helperFill(list);
+  if (stopAfter) return finish();
+  return done ? `${done} جواب نوشتم ✓` : 'خانهٔ خالی‌ای که بلد باشم نیست.';
+}
+// هر حرف یا فرمان صاحب ربات
+function robotDo(input) {
+  const text = clean(input, 120); if (!text) return '';
+  navigated = false;
+  const exact = facts(text); if (exact) return exact;
+  const asking = /[؟?]\s*$/.test(text) || /(^|\s)(چطور|چگونه|چیست|چیه|چرا|کجا|چند|آیا|چی|کیست)(\s|$)/.test(text);
+  return (asking ? chatter(text, true) || command(text) : command(text) || chatter(text, true)) || FALLBACK;
+}
+function helperDo(text) { const r = robotDo(text); if (r) robotSay(r, 'ربات کمکی'); }
+
+/* ---------- پنجرهٔ پرسیدن و صدا ---------- */
+function dictate(input, button, done) {
+  if (rec) { const same = recInput === input; stopVoice(); if (same) return; }
+  const r = new Speech(); r.lang = 'fa-IR'; r.interimResults = false; r.continuous = false; r.maxAlternatives = 1;
+  rec = r; recInput = input; button.classList.add('on'); stopMusic(); micHeld = true; micApply();
+  r.onresult = e => { if (rec === r) { input.value = clean(e.results[0][0].transcript, 120); done(); } };
+  r.onerror = () => { if (rec === r) toast('صدایی شنیده نشد؛ دوباره بزنید.'); };
+  r.onend = () => { if (rec === r) { rec = null; voiceDone(); } };
+  try { r.start(); } catch (_) { rec = null; voiceDone(); toast('مایک آماده نشد؛ دوباره بزنید.'); }
+}
+function askLine(text, mine) {
+  const row = el('div', null, 'q' + (mine ? ' mine' : '')); if (!mine) row.append(art('🤖'));
+  row.append(el('span', text)); $('askLog').append(row); $('askLog').scrollTop = 1e6;
+  while ($('askLog').children.length > 40) $('askLog').firstChild.remove();
+}
+function askRobot(text) {
+  const x = clean(text, 120); if (!x) return;
+  askLine(x, true); const r = robotDo(x); askLine(r, false); botVoice(tr(r));
+  if (navigated) setTimeout(() => $('robotAsk').hidden = true, 700);
+}
+function openAsk() {
+  $('robotAsk').hidden = false;
+  if (!$('askLog').children.length) askLine('سلام! بپرسید یا فرمان بدهید. مثلاً: «میوه با س»، «پایتخت جاپان»، «فروشگاه».', false);
+}
+function setupAsk() {
+  const send = () => { askRobot($('askIn').value); $('askIn').value = ''; };
+  $('askBtn').onclick = openAsk; $('askClose').onclick = () => { stopVoice(); $('robotAsk').hidden = true; };
+  $('robotAsk').onclick = e => { if (e.target === $('robotAsk')) $('askClose').onclick(); };
+  $('askSend').onclick = send; $('askIn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); send(); } };
+  ['میوه با س', 'پایتخت افغانستان', 'ساعت چند است؟', 'نجات چیست؟'].forEach(q => { const b = el('button', q, 'chip'); b.onclick = () => askRobot(q); $('askChips').append(b); });
+  if (Speech) { $('askMic').onclick = () => dictate($('askIn'), $('askMic'), send); $('helpMic').onclick = () => dictate($('helpCmd'), $('helpMic'), () => { helperDo($('helpCmd').value); $('helpCmd').value = ''; }); }
+  else $('askMic').hidden = $('helpMic').hidden = true;
+}
+
+/* ---------- حرف زدن ربات‌ها و کارنامهٔ مسابقه ---------- */
+let sayQueue = [], sayTimer = 0, botSeen = '', stopSaid = '';
+const rightTally = new Map();
+const CHIRP = [[520, 0], [390, .07], [660, .14], [440, .21]];
+function robotSay(text, who) {
+  if (sayQueue.length > 5) return;
+  sayQueue.push([who || 'ربات', text]); if (!sayTimer) nextSay();
+}
+function nextSay() {
+  const item = sayQueue.shift(), box = $('botSay');
+  if (!item) { sayTimer = 0; box.hidden = true; return; }
+  box.querySelector('b').textContent = item[0]; box.querySelector('span').textContent = item[1]; box.hidden = false;
+  botVoice(tr(item[1]));
+  sayTimer = setTimeout(nextSay, Math.min(5000, 1800 + item[1].length * 55));
+}
+// اگر گوشی صدای فارسی داشته باشد می‌خواند، وگرنه صدای رباتی «بیپ‌بیپ»
+function botVoice(text) {
+  if (!soundOn) return;
+  try {
+    const v = speechSynthesis.getVoices().find(x => (LANG === 'en' ? /^en/i : /^(fa|ps)/i).test(x.lang));
+    if (v) { const u = new SpeechSynthesisUtterance(text.replace(/[^\p{L}\p{M}\p{N}\s!?؟.،؛\u200c]/gu, '')); u.voice = v; u.lang = v.lang; u.pitch = 1.5; speechSynthesis.cancel(); speechSynthesis.speak(u); return; }
+  } catch (_) {}
+  if (audio()) { const t = audioCtx.currentTime; for (const [f, d] of CHIRP) note(f, t + d, .07, .025, 'square'); }
+}
+function hush() { clearTimeout(sayTimer); sayTimer = 0; sayQueue = []; $('botSay').hidden = true; try { speechSynthesis.cancel(); } catch (_) {} }
+function botWatch() {
+  if (!joined) { if (botSeen) { botSeen = ''; hush(); } return; }
+  const robot = S.pl.find(p => p.bot), key = [session, S.game, S.round, S.deal, S.ph].join(':');
+  if (S.ph === 'review') rightTally.set(session + ':' + S.game + ':' + S.round, new Map(S.pl.map(p => [p.id, (S.pts[p.id] || []).filter(x => x > 0).length])));
+  if (S.ph === 'end') showReport();
+  if (key === botSeen) {
+    if (S.ph === 'play' && robot && isBot(S.stopBy) && stopSaid !== key) { stopSaid = key; robotSay('تمام! عجله کنید ⏱', robot.name); }
+    return;
+  }
+  botSeen = key;
+  if (S.ph !== 'collect') hush();
+  if (S.ph === 'play' && robot && !S.challenge) robotSay(pick([`حرف «${S.letter}»! من آماده‌ام 😎`, `حرف «${S.letter}»؛ ببینیم کی تیزتر است!`]), robot.name);
+  if (S.ph === 'review' && !S.challenge) judge(robot);
+  if (S.ph === 'end' && robot && S.pl.length > 1) {
+    const top = S.pl.slice().sort((a, b) => b.score - a.score)[0];
+    robotSay(isBot(top.id) ? 'این بار من بردم! 😄 دوباره بازی کنیم؟' : `تبریک ${top.name}! خوب بازی کردی 👏`, robot.name);
+  }
+}
+// داور (یا ربات) جواب‌های بدون ✓ را اعلان می‌کند
+function judge(robot) {
+  const who = robot ? robot.name : 'داور', bad = [];
+  if (strictOn()) S.cats.forEach((c, ci) => S.pl.forEach(p => {
+    const w = clean((S.ans[p.id] || [])[ci], 24);
+    if (w && startsOk(w, S.letter) && !verified(c, w) && !num((S.pts[p.id] || [])[ci], 40)) bad.push([p.name, w]);
+  }));
+  bad.slice(0, 3).forEach(([n, w]) => robotSay(`${n}: «${w}» ✓ ندارد؛ امتیاز نمی‌گیرد.`, who));
+  if (bad.length > 3) robotSay(`${bad.length - 3} جواب دیگر هم ✓ ندارد.`, who);
+  else if (!bad.length && robot && Object.values(S.ans).some(a => Array.isArray(a) && a.some(Boolean))) robotSay('آفرین! همهٔ جواب‌ها ✓ داشت 👏', who);
+}
+function botReply(x) {
+  const known_ = facts(x) || (/[؟?]|چطور|چیست|چیه|کی (هستی|استی)|تو کی/.test(x) && chatter(x, false)); if (known_) return known_;
+  if (/سلام|salam/i.test(x)) return 'سلام! آمادهٔ بازی هستی؟ 😄';
+  if (/خوبی|چطور|چه طور/.test(x)) return 'خوبم، تشکر! تو چطوری؟';
+  if (/آفرین|خوب بود|عالی/.test(x)) return 'تشکر! تو هم خوب بازی می‌کنی 👏';
+  if (/می‌?برم|برنده/.test(x)) return 'ببینیم! من هم می‌خواهم ببرم 😎';
+  if (/خداحافظ|بای\b/.test(x)) return 'خداحافظ! باز بیا.';
+  if (/کمک|نجات/.test(x)) return 'دکمهٔ «🛟 نجات» را امتحان کن.';
+  return pick(['ها! درست است 🤖', 'من ربات هستم؛ بیا بازی کنیم!', 'زود باش، وقت می‌گذرد ⏱', 'این دور را خوب بازی کن!']);
+}
+function botAnswerChat(m) {
+  if (!isHost || offline || isBot(m.id)) return;
+  const bot = S.pl.find(p => p.bot), room = session; if (!bot) return;
+  setTimeout(() => { if (room === session && S.pl.some(p => p.id === bot.id)) hostTalk({ t: 'chat', id: bot.id, x: botReply(m.x) }); }, 1200);
+}
+function showReport() {
+  const sum = new Map(), game = session + ':' + S.game + ':';
+  for (const [k, row] of rightTally) if (k.startsWith(game)) for (const [id, n] of row) sum.set(id, (sum.get(id) || 0) + n);
+  const list = S.pl.map(p => [p, sum.get(p.id) || 0]).sort((a, b) => b[1] - a[1]), key = JSON.stringify(list.map(([p, n]) => [p.name, n]));
+  const box = $('report'); box.hidden = !sum.size;
+  if (box.dataset.key === key) return; box.dataset.key = key;
+  box.replaceChildren(el('h3', '📊 کارنامه'), ...list.map(([p, n]) => { const row = el('p'); row.append(el('b', p.name, 'name'), el('span', `${n} جواب درست`)); return row; }));
 }
 
 /* ---------- گفتگوی همگانی و بازیکنان آنلاین ---------- */
@@ -4378,31 +4878,72 @@ function hallOpen() {
     .catch(() => { hallDialing = null; hallStatus(true); return null; });
   return hallDialing;
 }
-function hallStatus(failed) { $('hallState').textContent = hall ? '' : failed ? 'وصل نشد. انترنت را ببینید.' : 'در حال وصل شدن…'; }
+function hallStatus(failed) { $('hallState').textContent = hall ? `🟢 ${hallPeople().length + 1} نفر آنلاین` : failed ? 'وصل نشد. انترنت را ببینید.' : 'در حال وصل شدن…'; }
 async function hallPub(obj) { const c = await hallOpen(); if (c) c.pub(HALL, { ...obj, ...hallMe() }); return !!c; }
 function hallGot(m) {
-  if (!m || typeof m.from !== 'string' || !/^\d{8}$/.test(m.from) || m.from === fid && m.t !== 'say' || hallBlocked.has(m.from)) return;
+  if (!m || typeof m.from !== 'string' || !/^\d{8}$/.test(m.from) || m.from === fid && m.t !== 'say' && m.t !== 'vm' || hallBlocked.has(m.from)) return;
   const who = { id: m.from, name: niceName(clean(m.n, 14) || 'بازیکن'), av: AVATARS.includes(m.av) ? m.av : AVATARS[0] };
   if (m.from !== fid) { const fresh = !hallSeen.has(m.from); hallSeen.set(m.from, { ...who, at: Date.now() }); if (fresh && m.t === 'here' && hall) hall.pub(HALL, { t: 'here', ...hallMe() }); }
   if (m.t === 'bye') hallSeen.delete(m.from);
   if (m.t === 'say') hallMessage(who, m.x);
+  if (m.t === 'vm') hallVoice(who, m);
   if ((m.t === 'duel' || m.t === 'friend' || m.t === 'friendok') && m.to === fid) hallAsk(who, m);
   showPlayers();
 }
 function hallMessage(who, text) {
   const x = polite(clean(text, 120)); if (!x || Date.now() - (hallRate.get(who.id) || 0) < 1200) return;
-  hallRate.set(who.id, Date.now());
-  const row = el('div', null, 'hm'), body = el('div'); row.dataset.from = who.id;
-  body.append(el('b', who.name, 'name'), el('span', x, 'msgtext')); row.append(el('span', who.av), body);
+  hallRate.set(who.id, Date.now()); hallRow(who, el('span', x, 'msgtext'));
+}
+function hallRow(who, node, url) {
+  const row = el('div', null, 'hm'), body = el('div'); row.dataset.from = who.id; if (url) row.dataset.url = url;
+  body.append(el('b', who.name, 'name'), node); row.append(artIn(el('span'), who.av), body);
   if (who.id !== fid) { const no = el('button', '🚫', 'block'); no.setAttribute('aria-label', 'مسدود کردن'); no.onclick = () => hallBlock(who); row.append(no); }
   $('hallMsgs').append(row);
-  while ($('hallMsgs').children.length > 60) $('hallMsgs').firstChild.remove();
+  while ($('hallMsgs').children.length > 60) dropRow($('hallMsgs').firstChild);
   $('hallMsgs').scrollTop = $('hallMsgs').scrollHeight;
+}
+function dropRow(row) { if (row.dataset.url) URL.revokeObjectURL(row.dataset.url); row.remove(); }
+// پیام صوتیِ همگانی خودش پخش نمی‌شود؛ باید دکمه‌اش را زد
+function hallVoice(who, m) {
+  const v = cleanTalk({ t: 'vm', id: who.id, d: m.d, m: m.m, s: m.s });
+  if (!v || Date.now() - (hallRate.get('v' + who.id) || 0) < 4000) return;
+  hallRate.set('v' + who.id, Date.now());
+  let url; try { url = URL.createObjectURL(new Blob([Uint8Array.from(atob(v.d), c => c.charCodeAt(0))], { type: v.m })); } catch (_) { return; }
+  const play = el('button', `▶ صدا (${v.s} ثانیه)`, 'hv'); play.onclick = () => playVoice(url);
+  hallRow(who, play, url);
+}
+let hallRecorder = null, hallRecBusy = false;
+async function hallRecord() {
+  if (hallRecorder) return hallRecorder.stop();
+  if (hallRecBusy || !micReady()) return;
+  hallRecBusy = true; let stream;
+  try { stream = await openMic(); } catch (_) { hallRecBusy = false; return micDenied(); }
+  hallRecBusy = false;
+  const release = () => stream.getTracks().forEach(t => t.stop());
+  if (!$('hall').classList.contains('on')) return release();
+  const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find(t => MediaRecorder.isTypeSupported(t));
+  const parts = [], began = Date.now(), button = $('hallRec');
+  let r;
+  try { r = new MediaRecorder(stream, type ? { mimeType: type, audioBitsPerSecond: 16000 } : {}); r.start(); }
+  catch (_) { release(); return toast('ضبط صدا در این گوشی کار نکرد.'); }
+  hallRecorder = r; stopMusic(); button.classList.add('on'); button.textContent = '⏹';
+  const limit = setTimeout(() => { if (r.state === 'recording') r.stop(); }, 10000);
+  r.ondataavailable = e => { if (e.data.size) parts.push(e.data); };
+  r.onstop = async () => {
+    clearTimeout(limit); release(); if (hallRecorder === r) hallRecorder = null;
+    button.classList.remove('on'); button.textContent = '🎤'; startMusic();
+    if (r.dropped || !$('hall').classList.contains('on')) return;
+    const seconds = (Date.now() - began) / 1000;
+    if (seconds < .7) return toast('خیلی کوتاه بود؛ بزنید، حرف بزنید، دوباره بزنید.');
+    const mime = (r.mimeType || type || 'audio/webm').split(';')[0], d = await toBase64(new Blob(parts, { type: mime }));
+    if (d.length > 220000) return toast('پیام صوتی بزرگ است؛ کوتاه‌تر بگویید.');
+    await hallPub({ t: 'vm', d, m: mime, s: Math.max(1, Math.round(seconds)) });
+  };
 }
 function hallBlock(who) {
   if (!confirm(`${who.name} مسدود شود؟ دیگر پیام‌هایش را نمی‌بینید.`)) return;
   hallBlocked.add(who.id); store('ef-hallblock', [...hallBlocked].slice(-200)); hallSeen.delete(who.id);
-  document.querySelectorAll('#hallMsgs .hm').forEach(r => { if (r.dataset.from === who.id) r.remove(); });
+  document.querySelectorAll('#hallMsgs .hm').forEach(r => { if (r.dataset.from === who.id) dropRow(r); });
   showPlayers();
 }
 function hallAsk(who, m) {
@@ -4437,12 +4978,12 @@ function showPlayers() {
     const row = el('div', null, 'pr'), game = el('button', '🎮 مسابقه', 'green'), friend = el('button', '➕ دوست', 'blue'), no = el('button', '🚫', 'block');
     game.onclick = () => duel(p); friend.onclick = () => befriend(p); no.onclick = () => hallBlock(p); no.setAttribute('aria-label', 'مسدود کردن');
     friend.hidden = friends.some(f => f.id === p.id);
-    row.append(el('span', p.av), el('b', p.name, 'name'), game, friend, no); return row;
+    row.append(artIn(el('span'), p.av), el('b', p.name, 'name'), game, friend, no); return row;
   }));
 }
 function hallTick() {
   if (!hallWanted()) { if (hall) { hall.pub(HALL, { t: 'bye', ...hallMe() }); hall.close(); hall = null; hallSeen.clear(); hallKey = ''; } return; }
-  hallOpen().then(c => { if (c && Date.now() - hallBeat > 6000) { hallBeat = Date.now(); c.pub(HALL, { t: 'here', ...hallMe() }); } });
+  hallOpen().then(c => { if (c && Date.now() - hallBeat > 6000) { hallBeat = Date.now(); c.pub(HALL, { t: 'here', ...hallMe() }); } hallStatus(!c); });
   showPlayers();
 }
 function openHall(id) { if (joined) return; stopBrowsing(); hallKey = ''; show(id); hallStatus(); hallBeat = 0; hallTick(); showPlayers(); }
@@ -4454,7 +4995,9 @@ function setupHall() {
   listMe = !!load('ef-listme', false); $('listMe').checked = listMe;
   $('listMe').onchange = e => { listMe = e.target.checked; store('ef-listme', listMe); hallTick(); };
   $('hallBtn').onclick = () => openHall('hall'); $('playersBtn').onclick = () => openHall('players');
-  $('hallBack').onclick = $('playersBack').onclick = () => { show('home'); hallTick(); };
+  $('hallBack').onclick = $('playersBack').onclick = () => { if (hallRecorder) { hallRecorder.dropped = true; hallRecorder.stop(); } show('home'); hallTick(); };
+  $('hallRec').onclick = hallRecord;
+  document.querySelectorAll('#hallPhrases button').forEach(b => b.onclick = () => hallPub({ t: 'say', x: b.textContent.trim() }));
   $('hallSend').onclick = sendHall; $('hallIn').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); sendHall(); } };
   $('addBot').onclick = () => { if (addBot()) botsChanged(); };
   $('fillBots').onclick = () => { let n = 0; while (addBot()) n++; if (n) botsChanged(); };
@@ -4467,7 +5010,7 @@ const ICON_BTN = {"joinBtn": "door", "start": "play", "again": "replay", "tourOk
 const ICON_RULES = [['.leave', 'exit'], ['#board .tabs button', 'calendar'], ['#plans button', 'gem'], ['#packs button', 'coin'], ['.inv', 'send'], ['#cats button:not(.letter)', 'plus'], ['.mission button', 'gift'], ['.item button', 'play'], ['.ans button:not(.mic):not(.suggest)', 'close']];
 // متن دکمه همان می‌ماند؛ فقط شکلک‌ها به‌صورت عکس دیده می‌شوند
 function setupIcons() {
-  const SCOPE = 'button,summary,h2,h3,.coins', SKIP = '#face,#avatars,#framePick,#phrases,#logo,#rules,.msgtext,textarea';
+  const SCOPE = 'button,summary,h2,h3,.coins', SKIP = '#hallPhrases,#botSay,#face,#avatars,#framePick,#phrases,#logo,#rules,.msgtext,textarea';
   const re = new RegExp('(?:' + Object.keys(ICON_EMOJI).join('|') + ')\\uFE0F?', 'gu');
   const mk = (name, ch) => { const i = document.createElement('g-i'); i.className = 'gi gi-' + name; if (ch) i.textContent = ch; return i; };
   const text = t => {
@@ -4506,7 +5049,7 @@ function setupIcons() {
     }
   }).observe(document.body, { subtree: true, childList: true, characterData: true });
 }
-setupMoney(); showPremium(); setupOwner(); setupEvents(); setupHelper(); setupHall(); setupLang(); setupIcons();
+setupMoney(); showPremium(); setupOwner(); setupTake(); setupAsk(); setupEvents(); setupHelper(); setupHall(); setupLang(); setupIcons();
 $('avatars').children[AVATARS.indexOf(myAv)].classList.add('on');
 $('join').value = new URLSearchParams(location.search).get('room') || saved('ef-room') || '';
 if ($('join').value) say($('name').value ? 'برای برگشتن، «پیوستن به دوستان» را بزنید.' : 'نام خود را بنویسید و به اتاق بپیوندید.');
